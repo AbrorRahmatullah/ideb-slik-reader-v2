@@ -6,6 +6,7 @@ Consolidates CTE (Common Table Expression) and other query patterns.
 """
 
 import logging
+from typing import Tuple
 from helpers import MONTH_NAMES
 
 logger = logging.getLogger(__name__)
