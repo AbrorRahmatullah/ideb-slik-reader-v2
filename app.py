@@ -2353,6 +2353,209 @@ def upload_big_size_file():
         
 cleanup_old_tasks()
 
+# Helper: Build in-progress task rows from progress tracking
+def collect_in_progress_tasks():
+    """Collect in-progress task data and filenames being processed."""
+    in_progress_data = []
+    in_progress_filenames = set()
+    in_progress_tasks = {}
+
+    try:
+        with task_progress_lock:
+            # Get active task IDs from registry
+            active_task_ids = set()
+            with task_id_registry_lock:
+                for tid, info in task_id_registry.items():
+                    if info.get('status') == 'active':
+                        active_task_ids.add(tid)
+
+            # Collect progress snapshots for active tasks
+            snapshot = []
+            for tid in active_task_ids:
+                if tid in task_progress:
+                    snapshot.append((tid, task_progress[tid].copy()))
+
+        # Process snapshots and build HTML
+        for tid, progress_data in snapshot:
+            if progress_data.get('status') != 'processing' or 'temp_metadata' not in progress_data:
+                continue
+
+            meta = progress_data['temp_metadata'].copy()
+            progress = int(progress_data.get('progress', 0))
+            message = progress_data.get('message', '')
+            filename = meta.get('namaFileUpload', '')
+
+            # Track filename to prevent duplicates
+            if filename:
+                in_progress_filenames.add(filename)
+
+            # Store task info for frontend
+            in_progress_tasks[tid] = {
+                'filename': filename,
+                'upload_session': progress_data.get('upload_session', ''),
+                'progress': progress
+            }
+
+            # Generate progress bar HTML
+            animated_class = 'progress-bar-animated' if progress < 100 else ''
+            progress_text = f"{progress}%"
+            if message and progress < 100:
+                progress_text = f"{progress}% - {message}"
+
+            progress_html = f'''
+            <div class="progress" style="height:18px;">
+                <div id="progress-bar-{tid}"
+                     class="progress-bar progress-bar-striped {animated_class}"
+                     role="progressbar"
+                     style="width: {progress}%;"
+                     data-task-id="{tid}">
+                    {progress_text}
+                </div>
+            </div>
+            '''
+
+            # Generate download button HTML (disabled for in-progress)
+            download_html = f'''
+            <button id="download-btn-{tid}"
+                    class="btn btn-secondary btn-sm"
+                    data-task-id="{tid}"
+                    disabled>
+                <i class="fas fa-spinner fa-spin"></i> {progress}%
+            </button>
+            '''
+
+            in_progress_data.append([
+                filename or '-',
+                meta.get('periodeData', '-'),
+                meta.get('uploadDate', '-'),
+                progress_html,
+                download_html
+            ])
+
+        app.logger.info(f"📊 Collected {len(in_progress_data)} in-progress tasks")
+
+    except Exception as e:
+        app.logger.error(f"❌ Error collecting in-progress tasks: {e}")
+
+    return in_progress_data, in_progress_filenames, in_progress_tasks
+
+
+def build_download_buttons_html(item: dict, upload_date_raw) -> str:
+    """Build download button HTML for completed uploads."""
+    return f'''
+    <div class="btn-group">
+        <a href="{url_for('download_big_size',
+                          periodeData=item['periodeData'],
+                          username=item['username'],
+                          namaFileUpload=item['namaFileUpload'],
+                          uploadDate=str(upload_date_raw))}"
+           class="btn btn-outline-success btn-sm" title="Download Excel">
+            Excel <i class="fas fa-file-excel"></i>
+        </a>
+        <a href="{url_for('download_upload_zip',
+                          periodeData=item['periodeData'],
+                          username=item['username'],
+                          namaFileUpload=item['namaFileUpload'],
+                          uploadDate=str(upload_date_raw))}"
+           class="btn btn-outline-primary btn-sm" title="Download ZIP">
+            ZIP <i class="fas fa-file-archive"></i>
+        </a>
+    </div>
+    '''
+
+
+def query_completed_uploads(cursor, search_value: str, order_column: str, order_direction: str, start: int, length: int):
+    """Query completed uploads from database."""
+    base_query = """
+        SELECT periodeData, namaFileUpload, uploadFolderPath, username,
+               fullname, uploadDate
+        FROM slik_uploader WITH (NOLOCK)
+    """
+
+    where_clause = ""
+    params = []
+    if search_value:
+        where_clause = """ WHERE
+            namaFileUpload LIKE ? OR
+            periodeData LIKE ? OR
+            username LIKE ? OR
+            fullname LIKE ?
+        """
+        search_param = f'%{search_value}%'
+        params = [search_param] * 4
+
+    # Get total count
+    count_query = f"SELECT COUNT(*) FROM slik_uploader WITH (NOLOCK) {where_clause}"
+    cursor.execute(count_query, params)
+    total_records = cursor.fetchone()[0]
+
+    # Get paginated data
+    query = f"""
+        {base_query}
+        {where_clause}
+        ORDER BY {order_column} {order_direction.upper()}
+        OFFSET ? ROWS
+        FETCH NEXT ? ROWS ONLY
+    """
+    params_query = params.copy()
+    params_query.extend([start, length])
+
+    cursor.execute(query, params_query)
+    rows = cursor.fetchall()
+    columns = [col[0] for col in cursor.description]
+
+    return total_records, rows, columns
+
+
+def process_completed_uploads(rows, columns: list, excluded_filenames: set):
+    """Process completed upload rows, excluding in-progress files."""
+    db_data = []
+    skipped_count = 0
+
+    for row in rows:
+        item = dict(zip(columns, row))
+        filename = item.get('namaFileUpload', '')
+
+        # Skip if currently being processed
+        if filename in excluded_filenames:
+            skipped_count += 1
+            app.logger.debug(f"⏭️ Skipping '{filename}' - already in progress")
+            continue
+
+        # Parse date
+        try:
+            upload_date_obj = parser.parse(str(item.get("uploadDate")))
+            upload_date = upload_date_obj.strftime("%d %B %Y, %H:%M")
+            upload_date_raw = item.get("uploadDate")
+        except:
+            upload_date = "N/A"
+            upload_date_raw = ""
+
+        # Build row data with completed progress bar
+        progress_html = '''
+        <div class="progress" style="height:18px;">
+            <div class="progress-bar" role="progressbar" style="width: 100%;">
+                100%
+            </div>
+        </div>
+        '''
+
+        download_html = build_download_buttons_html(item, upload_date_raw)
+
+        db_data.append([
+            filename,
+            item['periodeData'],
+            upload_date,
+            progress_html,
+            download_html
+        ])
+
+    if skipped_count > 0:
+        app.logger.info(f"⏭️ Skipped {skipped_count} duplicate rows")
+
+    return db_data
+
+
 @app.route('/api/upload-data')
 @login_required
 def api_upload_data():
@@ -2361,15 +2564,10 @@ def api_upload_data():
     - NO DUPLICATE rows
     - Progress persistence
     - Fast queries
-    
-    FIXES:
-    - Gunakan Set untuk track filenames yang sudah ditampilkan
-    - Skip database rows jika file sedang di-process
-    - Return task_id dalam response untuk frontend tracking
     """
     MAX_QUERY_TIMEOUT = 5
     start_time = time.time()
-    
+
     try:
         # Get pagination parameters
         draw = int(request.args.get('draw', 1))
@@ -2378,105 +2576,14 @@ def api_upload_data():
         search_value = request.args.get('search[value]', '')
         order_column_index = int(request.args.get('order[0][column]', 2))
         order_direction = request.args.get('order[0][dir]', 'desc')
-        
-        column_map = {
-            0: 'namaFileUpload',
-            1: 'periodeData',
-            2: 'uploadDate'
-        }
+
+        column_map = {0: 'namaFileUpload', 1: 'periodeData', 2: 'uploadDate'}
         order_column = column_map.get(order_column_index, 'uploadDate')
 
-        in_progress_data = []
-        in_progress_filenames = set()  # Track filenames untuk avoid duplikat
-        in_progress_tasks = {}  # Track task details untuk frontend
-        
-        try:
-            with task_progress_lock:
-                # Get active tasks dari registry
-                active_task_ids = set()
-                with task_id_registry_lock:
-                    for tid, info in task_id_registry.items():
-                        if info.get('status') == 'active':
-                            active_task_ids.add(tid)
-                
-                # Collect progress untuk active tasks
-                snapshot = []
-                for tid in active_task_ids:
-                    if tid in task_progress:
-                        snapshot.append((tid, task_progress[tid].copy()))
-            
-            # Process snapshot
-            for tid, v in snapshot:
-                status = v.get('status', 'processing')
-                
-                if status == 'processing' and 'temp_metadata' in v:
-                    meta = v['temp_metadata'].copy()
-                    progress = int(v.get('progress', 0))
-                    upload_session = v.get('upload_session', '')
-                    message = v.get('message', '')
-                    
-                    filename = meta.get('namaFileUpload', '')
-                    
-                    # CRITICAL: Track filename untuk prevent duplikasi
-                    if filename:
-                        in_progress_filenames.add(filename)
-                    
-                    # CRITICAL: Store task info untuk frontend
-                    in_progress_tasks[tid] = {
-                        'filename': filename,
-                        'upload_session': upload_session,
-                        'progress': progress
-                    }
-                    
-                    # Generate HTML dengan task_id attribute
-                    animated_class = 'progress-bar-animated' if progress < 100 else ''
-                    progress_text = f"{progress}%"
-                    if message and progress < 100:
-                        progress_text = f"{progress}% - {message}"
-                    
-                    # PERBAIKAN: Gunakan format ID yang konsisten
-                    progress_bar_id = f"progress-bar-{tid}"
-                    
-                    progress_html = f'''
-                    <div class="progress" style="height:18px;">
-                        <div id="{progress_bar_id}" 
-                             class="progress-bar progress-bar-striped {animated_class}" 
-                             role="progressbar" 
-                             style="width: {progress}%;"
-                             data-task-id="{tid}"
-                             data-upload-session="{upload_session}"
-                             data-filename="{filename}">
-                            {progress_text}
-                        </div>
-                    </div>
-                    '''
-                    
-                    download_html = f'''
-                    <button id="download-btn-{tid}" 
-                            class="btn btn-secondary btn-sm" 
-                            data-task-id="{tid}"
-                            disabled>
-                        <i class="fas fa-spinner fa-spin"></i> {progress}%
-                    </button>
-                    '''
-                    
-                    in_progress_data.append([
-                        meta.get('namaFileUpload', '-'),
-                        meta.get('periodeData', '-'),
-                        meta.get('uploadDate', '-'),
-                        progress_html,
-                        download_html
-                    ])
-            
-            app.logger.info(
-                f"📊 Found {len(in_progress_data)} in-progress tasks: "
-                f"{list(in_progress_filenames)}"
-            )
-            
-        except Exception as cache_err:
-            app.logger.error(f"❌ Error collecting in-progress: {cache_err}")
-        
-        # Check timeout
+        # Collect in-progress tasks
+        in_progress_data, in_progress_filenames, in_progress_tasks = collect_in_progress_tasks()
+
+        # Check timeout - return in-progress only if taking too long
         elapsed = time.time() - start_time
         if elapsed > MAX_QUERY_TIMEOUT * 0.2:
             app.logger.warning(f"⏱️ Slow start, returning in-progress only")
@@ -2485,124 +2592,28 @@ def api_upload_data():
                 "recordsTotal": len(in_progress_data),
                 "recordsFiltered": len(in_progress_data),
                 "data": in_progress_data,
-                "inProgressTasks": list(in_progress_tasks.keys())  # Send task IDs
+                "inProgressTasks": list(in_progress_tasks.keys())
             })
-        
-        conn = None
-        cursor = None
+
+        # Query completed uploads
         db_data = []
         total_records = 0
-        
+
         try:
-            conn = get_db_connection()
-            conn.timeout = MAX_QUERY_TIMEOUT
-            cursor = conn.cursor()
-            
-            base_query = """
-                SELECT periodeData, namaFileUpload, uploadFolderPath, username, 
-                       fullname, uploadDate
-                FROM slik_uploader WITH (NOLOCK)
-            """
-            
-            where_clause = ""
-            params = []
-            if search_value:
-                where_clause = """ WHERE 
-                    namaFileUpload LIKE ? OR 
-                    periodeData LIKE ? OR 
-                    username LIKE ? OR 
-                    fullname LIKE ?
-                """
-                search_param = f'%{search_value}%'
-                params = [search_param] * 4
-            
-            # Count
-            count_query = f"SELECT COUNT(*) FROM slik_uploader WITH (NOLOCK) {where_clause}"
-            cursor.execute(count_query, params)
-            total_records = cursor.fetchone()[0]
-            
-            # Check timeout
-            elapsed = time.time() - start_time
-            if elapsed > MAX_QUERY_TIMEOUT * 0.6:
-                raise TimeoutError(f"Query timeout: {elapsed:.2f}s")
-            
-            # Get data
-            query = f"""
-                {base_query}
-                {where_clause}
-                ORDER BY {order_column} {order_direction.upper()}
-                OFFSET ? ROWS
-                FETCH NEXT ? ROWS ONLY
-            """
-            params_query = params.copy()
-            params_query.extend([start, length])
-            
-            cursor.execute(query, params_query)
-            rows = cursor.fetchall()
-            columns = [col[0] for col in cursor.description]
-            
-            # Process rows dengan SKIP duplikasi
-            skipped_count = 0
-            for row in rows:
-                item = dict(zip(columns, row))
-                filename = item.get('namaFileUpload', '')
-                if filename in in_progress_filenames:
-                    skipped_count += 1
-                    app.logger.debug(
-                        f"⏭️ Skipping '{filename}' - already in progress"
-                    )
-                    continue
-                
-                # Parse date
-                try:
-                    upload_date_obj = parser.parse(str(item.get("uploadDate")))
-                    upload_date = upload_date_obj.strftime("%d %B %Y, %H:%M")
-                    upload_date_raw = item.get("uploadDate")
-                except:
-                    upload_date = "N/A"
-                    upload_date_raw = ""
-                
-                # HTML untuk completed items
-                progress_html = '''
-                <div class="progress" style="height:18px;">
-                    <div class="progress-bar" role="progressbar" style="width: 100%;">
-                        100%
-                    </div>
-                </div>
-                '''
-                
-                download_html = f'''
-                <div class="btn-group">
-                    <a href="{url_for('download_big_size', 
-                                      periodeData=item['periodeData'], 
-                                      username=item['username'], 
-                                      namaFileUpload=item['namaFileUpload'], 
-                                      uploadDate=str(upload_date_raw))}" 
-                       class="btn btn-outline-success btn-sm" title="Download Excel">
-                        Excel <i class="fas fa-file-excel"></i>
-                    </a>
-                    <a href="{url_for('download_upload_zip', 
-                                      periodeData=item['periodeData'], 
-                                      username=item['username'], 
-                                      namaFileUpload=item['namaFileUpload'], 
-                                      uploadDate=str(upload_date_raw))}" 
-                       class="btn btn-outline-primary btn-sm" title="Download ZIP">
-                        ZIP <i class="fas fa-file-archive"></i>
-                    </a>
-                </div>
-                '''
-                
-                db_data.append([
-                    item['namaFileUpload'],
-                    item['periodeData'],
-                    upload_date,
-                    progress_html,
-                    download_html
-                ])
-            
-            if skipped_count > 0:
-                app.logger.info(f"⏭️ Skipped {skipped_count} duplicate rows")
-        
+            with get_db_cursor() as cursor:
+                cursor.connection.timeout = MAX_QUERY_TIMEOUT
+                total_records, rows, columns = query_completed_uploads(
+                    cursor, search_value, order_column, order_direction, start, length
+                )
+
+                # Check timeout
+                elapsed = time.time() - start_time
+                if elapsed > MAX_QUERY_TIMEOUT * 0.6:
+                    raise TimeoutError(f"Query timeout: {elapsed:.2f}s")
+
+                # Process rows
+                db_data = process_completed_uploads(rows, columns, in_progress_filenames)
+
         except TimeoutError as te:
             app.logger.warning(f"⏱️ Database timeout: {te}")
             return jsonify({
@@ -2613,7 +2624,7 @@ def api_upload_data():
                 "inProgressTasks": list(in_progress_tasks.keys()),
                 "warning": "Database timeout"
             })
-        
+
         except Exception as db_err:
             app.logger.error(f"❌ Database error: {db_err}")
             return jsonify({
@@ -2624,42 +2635,31 @@ def api_upload_data():
                 "inProgressTasks": list(in_progress_tasks.keys()),
                 "error": "Database error"
             })
-        
-        finally:
-            if cursor:
-                try:
-                    cursor.close()
-                except:
-                    pass
-            if conn:
-                try:
-                    conn.close()
-                except:
-                    pass
-        
+
+        # Combine and return results
         all_data = in_progress_data + db_data
-        
+
         elapsed = time.time() - start_time
         if elapsed > 2.0:
             app.logger.warning(f"⚠️ API took {elapsed:.2f}s")
-        
+
         app.logger.info(
             f"✅ API response: {len(in_progress_data)} in-progress + "
             f"{len(db_data)} completed = {len(all_data)} total"
         )
-        
+
         return jsonify({
             "draw": draw,
             "recordsTotal": total_records + len(in_progress_data),
             "recordsFiltered": total_records + len(in_progress_data),
             "data": all_data,
-            "inProgressTasks": list(in_progress_tasks.keys())  # CRITICAL untuk resume polling
+            "inProgressTasks": list(in_progress_tasks.keys())
         })
-    
+
     except Exception as e:
         app.logger.error(f"❌ Fatal error: {e}", exc_info=True)
         return jsonify({
-            "draw": draw if 'draw' in locals() else 1,
+            "draw": int(request.args.get('draw', 1)),
             "recordsTotal": 0,
             "recordsFiltered": 0,
             "data": [],
