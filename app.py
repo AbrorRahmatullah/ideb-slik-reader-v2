@@ -24,7 +24,6 @@ from werkzeug.datastructures import FileStorage
 from werkzeug.utils import secure_filename
 from io import BytesIO
 from dateutil import parser
-from devtools import debug
 from collections import defaultdict
 
 from config.database import get_db_connection
@@ -37,7 +36,7 @@ from utils.error_handler import ErrorHandler, AppError, ValidationError as AppVa
 from helpers import (
     FileValidator, DebtorDataExtractor, FacilityDataProcessor,
     FacilityStatusProcessor, Config, format_date, merge_npwp_columns,
-    ValidationError, EncodingError, JSONError, DataExtractionError
+    ValidationError, EncodingError, JSONError, DataExtractionError, MONTH_NAMES
 )
 
 app = Flask(__name__)
@@ -54,33 +53,8 @@ app.permanent_session_lifetime = app_config.PERMANENT_SESSION_LIFETIME
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-# Temporary storage for DataFrame
-uploaded_data = None
-uploaded_data_2 = None
-uploaded_data_3 = None
-uploaded_data_4 = None
-uploaded_data_5 = None
-uploaded_data_6 = None
-uploaded_data_7 = None
-uploaded_data_8 = None
-uploaded_data_9 = None
-uploaded_data_10 = None
-uploaded_data_11 = None
-
-data_available = False
-flag = ''
-
-active_facility_1 = None
-active_facility_2 = None
-active_facility_3 = None
-active_facility_4 = None
-active_facility_5 = None
-
-closed_facility_1 = None
-closed_facility_2 = None
-closed_facility_3 = None
-closed_facility_4 = None
-closed_facility_5 = None
+# Note: DataFrame storage is now task-scoped in task_progress[task_id]['dataframes']
+# Facility storage is now task-scoped in task_progress[task_id]['facilities']
 
 ALLOWED_EXTENSIONS = {'.txt'}
 # Available flags
@@ -101,8 +75,6 @@ task_id_registry_lock = threading.Lock()
 # Task ID registry to prevent reuse
 task_id_registry = {}  # Format: {task_id: {'created_at': timestamp, 'username': str, 'filename': str, 'status': str}}
 active_uploads = defaultdict(set)  # Format: {username: set(task_ids)}
-
-served_final_status = {}
 
 # Initialize database connection pool
 try:
@@ -366,8 +338,7 @@ def check_filename_exists(namaFileUpload):
         return count > 0
         
     except Exception as e:
-        print(f"Error checking filename: {e}")
-        traceback.print_exc()
+        logger.error(f"Error checking filename: {e}")
         return False
     finally:
         cursor.close()
@@ -387,7 +358,7 @@ def get_existing_filenames():
         return [row[0] for row in result]
         
     except Exception as e:
-        print(f"Error getting existing filenames: {e}")
+        logger.error(f"Error getting existing filenames: {e}")
         return []
 
 # --- Alternative: Jika menggunakan Flask dengan flash message ---
@@ -407,8 +378,7 @@ def save_file_metadata_to_db_flask(periodeData, namaFileUpload, uploadFolderPath
         return True
 
     except Exception as e:
-        print(f"Error saving to DB: {e}")
-        traceback.print_exc()
+        logger.error(f"Error saving to DB: {e}")
     finally:
         cursor.close()
         conn.close()
@@ -449,12 +419,6 @@ def process_files_worker():
                 f"User: {user_info.get('username')}, File: {user_info.get('nama_file')}"
             )
             
-            bulan_dict = {
-                1: "Januari", 2: "Februari", 3: "Maret", 4: "April",
-                5: "Mei", 6: "Juni", 7: "Juli", 8: "Agustus",
-                9: "September", 10: "Oktober", 11: "November", 12: "Desember"
-            }
-
             nama_file_upload = user_info.get("nama_file")
             upload_folder_path = create_upload_folder(nama_file_upload)
 
@@ -871,7 +835,7 @@ def check_filename():
         })
         
     except Exception as e:
-        print(f"Error checking filename: {e}")
+        logger.error(f"Error checking filename: {e}")
         return jsonify({'exists': False, 'message': 'Error checking filename'}), 500
 
 @app.route('/list_files')
@@ -940,7 +904,7 @@ def list_uploads():
         return jsonify(uploads)
         
     except Exception as e:
-        print(f"Error listing uploads: {e}")
+        logger.error(f"Error listing uploads: {e}")
         return jsonify({"error": "Terjadi kesalahan"}), 500
     finally:
         if 'cursor' in locals():
@@ -976,8 +940,7 @@ def download_upload_zip():
             conn.commit()
 
         except Exception as e:
-            print(f"Error saving to DB: {e}")
-            traceback.print_exc()
+            logger.error(f"Error saving to DB: {e}")
         
         # Ambil info upload dari database (menggunakan uploadFolderPath)
         cursor.execute("""
@@ -1012,8 +975,7 @@ def download_upload_zip():
         )
         
     except Exception as e:
-        print(f"Error downloading files: {e}")
-        traceback.print_exc()
+        logger.error(f"Error downloading files: {e}")
         return jsonify({"error": "Terjadi kesalahan saat mengunduh file"}), 500
     finally:
         if 'cursor' in locals():
@@ -1337,7 +1299,7 @@ def login():
             session['report_access'] = report_access
             session['upload_done'] = True
 
-            print(f"User '{username}' login dengan report_access = {report_access}")
+            logger.info(f"User '{username}' login dengan report_access = {report_access}")
 
             # Redirect berdasarkan level akses
             if report_access == 0:
@@ -1486,9 +1448,8 @@ def insert_data(cursor, table_name, data_item, columns_to_remove=None, extra_col
         cursor.execute(query, values)
 
     except Exception as e:
-        print(f"Error inserting data into {table_name}: {e}")
-        traceback.print_exc()
-        print(f"Item: {data_item}")
+        logger.error(f"Error inserting data into {table_name}: {e}")
+        logger.debug(f"Item: {data_item}")
 
 def generate_unique_task_id(username, filename):
     """
@@ -1687,13 +1648,8 @@ def process_uploaded_files(task_id, files, uploaded_files, user_info, uploaded_a
                             year = int(posisi_value[:4])
                             month = int(posisi_value[4:6])
                             # Convert to month name + year format (e.g., "November 2025")
-                            bulan_dict = {
-                                1: "Januari", 2: "Februari", 3: "Maret", 4: "April",
-                                5: "Mei", 6: "Juni", 7: "Juli", 8: "Agustus",
-                                9: "September", 10: "Oktober", 11: "November", 12: "Desember"
-                            }
                             if 1 <= month <= 12:
-                                metadata['periodeData'] = f"{bulan_dict[month]} {year}"
+                                metadata['periodeData'] = f"{MONTH_NAMES[month]} {year}"
                             else:
                                 metadata['periodeData'] = posisi_value
                         else:
@@ -2077,7 +2033,7 @@ def export_to_excel(periodeData, username, namaFileUpload, uploadDate):
         conn = get_db_connection()
         cur = conn.cursor()
     except Exception as e:
-        print(f"Error connecting to database: {e}")
+        logger.error(f"Error connecting to database: {e}")
         # Return empty workbook on connection error
         output = BytesIO()
         with pd.ExcelWriter(output, engine='xlsxwriter') as writer:
@@ -2198,7 +2154,7 @@ def export_to_excel(periodeData, username, namaFileUpload, uploadDate):
         header_format = workbook.add_format({'bold': True, 'border': 1})
         
         data_found = False
-        print(f"Periode: {periodeData} username: {username} and file: {namaFileUpload}")
+        logger.debug(f"Periode: {periodeData} username: {username} and file: {namaFileUpload}")
         for table in tables:
             try:
                 query = f"""
@@ -2210,7 +2166,7 @@ def export_to_excel(periodeData, username, namaFileUpload, uploadDate):
                 columns = [column[0] for column in cur.description]
                 rows = cur.fetchall()
                 df = pd.DataFrame.from_records(rows, columns=columns)
-                print(f"Found {len(df)} rows for table {table}")
+                logger.debug(f"Found {len(df)} rows for table {table}")
                 
                 # Drop kolom yang tidak perlu
                 drop_cols = ['periodeData', 'username', 'namaFileUpload', 'uploadDate', 'id']
@@ -2222,7 +2178,7 @@ def export_to_excel(periodeData, username, namaFileUpload, uploadDate):
                     if col in df.columns:
                         # Cek apakah semua nilai dalam kolom kosong (None, NaN, atau string kosong)
                         if df[col].isna().all() or (df[col].astype(str).str.strip() == '').all():
-                            print(f"Dropping column '{col}' - all values are empty")
+                            logger.debug(f"Dropping column '{col}' - all values are empty")
                             df.drop(columns=[col], inplace=True)
                 
                 # Tambahkan kolom No
@@ -2263,9 +2219,9 @@ def export_to_excel(periodeData, username, namaFileUpload, uploadDate):
                         worksheet.write(excel_row, col_idx, df.iloc[row_idx, col_idx], format_to_use)
                 
                 data_found = True
-                print(f"Wrote data to sheet {sheet_name}")
+                logger.debug(f"Wrote data to sheet {sheet_name}")
             except Exception as e:
-                print(f"Error on table {table}: {str(e)}")
+                logger.error(f"Error on table {table}: {str(e)}")
                 continue
         
         # Jika tidak ada data
@@ -2280,7 +2236,7 @@ def export_to_excel(periodeData, username, namaFileUpload, uploadDate):
         if conn:
             conn.close()
     except Exception as e:
-        print(f"Error closing database connection: {e}")
+        logger.error(f"Error closing database connection: {e}")
 
     output.seek(0)
     return output
@@ -2908,13 +2864,12 @@ def download_big_size():
             conn.commit()
 
         except Exception as e:
-            print(f"Error saving to DB: {e}")
-            traceback.print_exc()
+            logger.error(f"Error saving to DB: {e}")
         finally:
             if cursor: cursor.close()
             if conn: conn.close()
 
-        print(f"Downloading Excel with parameters: {periodeData}, {username}, {namaFileUpload}, {uploadDate}")
+        logger.info(f"Downloading Excel with parameters: {periodeData}, {username}, {namaFileUpload}, {uploadDate}")
         excel_file = export_to_excel(periodeData, username, namaFileUpload, uploadDate)
 
         return send_file(
@@ -2924,8 +2879,7 @@ def download_big_size():
             mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
         )
     except Exception as e:
-        print(f"Error in download_excel: {str(e)}")
-        traceback.print_exc()
+        logger.error(f"Error in download_excel: {str(e)}")
         return jsonify({"error": str(e)}), 500
 
 @app.route('/handle-upload-error/<task_id>')
