@@ -331,61 +331,43 @@ def save_file_to_local(content, filename, folder_path):
 
 # --- Check if file name exists ---
 def check_filename_exists(namaFileUpload):
+    """Check if a filename already exists in the database."""
     try:
-        conn = get_db_connection()
-        cursor = conn.cursor()
-        
-        query = "SELECT COUNT(*) FROM slik_uploader WHERE namaFileUpload = ?"
-        cursor.execute(query, (namaFileUpload,))
-        count = cursor.fetchone()[0]
-        
-        return count > 0
-        
+        with get_db_cursor() as cursor:
+            query = "SELECT COUNT(*) FROM slik_uploader WHERE namaFileUpload = ?"
+            cursor.execute(query, (namaFileUpload,))
+            count = cursor.fetchone()[0]
+            return count > 0
     except Exception as e:
         logger.error(f"Error checking filename: {e}")
         return False
-    finally:
-        cursor.close()
-        conn.close()
 
 def get_existing_filenames():
-    """
-    Fungsi untuk mengambil daftar nama file yang sudah ada
-    Sesuaikan dengan struktur database/storage Anda
-    """
+    """Get all existing filenames from the database."""
     try:
-        conn = get_db_connection()
-        cursor = conn.cursor()
-        
-        cursor.execute("SELECT DISTINCT namaFileUpload FROM slik_uploader")
-        result = cursor.fetchall()
-        return [row[0] for row in result]
-        
+        with get_db_cursor() as cursor:
+            cursor.execute("SELECT DISTINCT namaFileUpload FROM slik_uploader")
+            result = cursor.fetchall()
+            return [row[0] for row in result]
     except Exception as e:
         logger.error(f"Error getting existing filenames: {e}")
         return []
 
 # --- Alternative: Jika menggunakan Flask dengan flash message ---
 def save_file_metadata_to_db_flask(periodeData, namaFileUpload, uploadFolderPath, username, fullname, roleAccess, uploadDate):
+    """Save file metadata to database."""
     try:
-        
-        conn = get_db_connection()
-        cursor = conn.cursor()
-
-        query = """
-            INSERT INTO slik_uploader (periodeData, namaFileUpload, uploadFolderPath, username, fullname, roleAccess, uploadDate)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
-        """
-        cursor.execute(query, (periodeData, namaFileUpload, uploadFolderPath, username, fullname, roleAccess, uploadDate))
-        conn.commit()
-        
-        return True
-
+        with get_db_cursor() as cursor:
+            query = """
+                INSERT INTO slik_uploader (periodeData, namaFileUpload, uploadFolderPath, username, fullname, roleAccess, uploadDate)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+            """
+            cursor.execute(query, (periodeData, namaFileUpload, uploadFolderPath, username, fullname, roleAccess, uploadDate))
+            cursor.connection.commit()
+            return True
     except Exception as e:
         logger.error(f"Error saving to DB: {e}")
-    finally:
-        cursor.close()
-        conn.close()
+        return False
 
 # --- Background Worker ---
 def process_files_worker():
@@ -853,68 +835,60 @@ def list_files():
 def list_uploads():
     """List semua upload dengan info folder path dan tanggal"""
     try:
-        conn = get_db_connection()
-        cursor = conn.cursor()
-        
-        # Menggunakan uploadFolderPath sebagai pengganti fileContentBase64
-        cursor.execute("""
-            SELECT id, namaFileUpload, uploadFolderPath, uploadDate, username, periodeData
-            FROM slik_uploader 
-            ORDER BY uploadDate DESC
-        """)
-        
-        uploads = []
-        for row in cursor.fetchall():
-            upload_id, nama_file_upload, folder_path, upload_date, username, periode_data = row
-            
-            # Check if folder still exists and count files
-            folder_exists = os.path.exists(folder_path) if folder_path else False
-            file_count = 0
-            
-            if folder_exists:
-                try:
-                    file_count = len([f for f in os.listdir(folder_path) 
-                                    if os.path.isfile(os.path.join(folder_path, f))])
-                except:
-                    file_count = 0
-            
-            # Format tanggal untuk display yang lebih baik
-            formatted_date = upload_date
-            if upload_date:
-                try:
-                    # Jika upload_date adalah string, parse dulu
-                    if isinstance(upload_date, str):
-                        from datetime import datetime
-                        date_obj = datetime.strptime(upload_date, '%Y-%m-%d %H:%M:%S')
-                        formatted_date = date_obj.isoformat()
-                    else:
-                        # Jika sudah datetime object
-                        formatted_date = upload_date.isoformat()
-                except:
-                    formatted_date = str(upload_date)
-            
-            uploads.append({
-                "id": upload_id,
-                "nama_file": nama_file_upload,  # Sesuai dengan HTML template
-                "folder_path": folder_path,
-                "file_count": file_count,
-                "upload_date": formatted_date,
-                "username": username,
-                "periode": periode_data,  # Sesuai dengan HTML template
-                "folder_exists": folder_exists,
-                "download_url": f"/download_upload/{upload_id}" if folder_exists else None
-            })
-            
-        return jsonify(uploads)
-        
+        with get_db_cursor() as cursor:
+            # Query all uploads with folder information
+            cursor.execute("""
+                SELECT id, namaFileUpload, uploadFolderPath, uploadDate, username, periodeData
+                FROM slik_uploader
+                ORDER BY uploadDate DESC
+            """)
+
+            uploads = []
+            for row in cursor.fetchall():
+                upload_id, nama_file_upload, folder_path, upload_date, username, periode_data = row
+
+                # Check if folder still exists and count files
+                folder_exists = os.path.exists(folder_path) if folder_path else False
+                file_count = 0
+
+                if folder_exists:
+                    try:
+                        file_count = len([f for f in os.listdir(folder_path)
+                                        if os.path.isfile(os.path.join(folder_path, f))])
+                    except:
+                        file_count = 0
+
+                # Format tanggal untuk display yang lebih baik
+                formatted_date = upload_date
+                if upload_date:
+                    try:
+                        # Jika upload_date adalah string, parse dulu
+                        if isinstance(upload_date, str):
+                            date_obj = datetime.strptime(upload_date, '%Y-%m-%d %H:%M:%S')
+                            formatted_date = date_obj.isoformat()
+                        else:
+                            # Jika sudah datetime object
+                            formatted_date = upload_date.isoformat()
+                    except:
+                        formatted_date = str(upload_date)
+
+                uploads.append({
+                    "id": upload_id,
+                    "nama_file": nama_file_upload,
+                    "folder_path": folder_path,
+                    "file_count": file_count,
+                    "upload_date": formatted_date,
+                    "username": username,
+                    "periode": periode_data,
+                    "folder_exists": folder_exists,
+                    "download_url": f"/download_upload/{upload_id}" if folder_exists else None
+                })
+
+            return jsonify(uploads)
+
     except Exception as e:
         logger.error(f"Error listing uploads: {e}")
         return jsonify({"error": "Terjadi kesalahan"}), 500
-    finally:
-        if 'cursor' in locals():
-            cursor.close()
-        if 'conn' in locals():
-            conn.close()
 
 # --- Flask Routes untuk Download ---
 @app.route('/download_upload')
@@ -930,62 +904,56 @@ def download_upload_zip():
     downloadDate = datetime.now()
     
     try:
-        conn = get_db_connection()
-        cursor = conn.cursor()
-        
-        try:
-            # FIX: Query hanya memiliki 5 parameter, bukan 7
-            query = """
-                INSERT INTO slik_download_logging (periodeData, namaFileUpload, downloadType, username, downloadDate)
-                VALUES (?, ?, ?, ?, ?)
-            """
-            
-            cursor.execute(query, (periodeData, namaFileUpload, downloadType, username, downloadDate))
-            conn.commit()
+        with get_db_cursor() as cursor:
+            # Log download activity
+            try:
+                query = """
+                    INSERT INTO slik_download_logging (periodeData, namaFileUpload, downloadType, username, downloadDate)
+                    VALUES (?, ?, ?, ?, ?)
+                """
+                cursor.execute(query, (periodeData, namaFileUpload, downloadType, username, downloadDate))
+                cursor.connection.commit()
+            except Exception as e:
+                logger.error(f"Error saving to DB: {e}")
 
-        except Exception as e:
-            logger.error(f"Error saving to DB: {e}")
-        
-        # Ambil info upload dari database (menggunakan uploadFolderPath)
-        cursor.execute("""
-            SELECT uploadFolderPath, namaFileUpload 
-            FROM slik_uploader 
-            WHERE periodeData = ? AND namaFileUpload = ?
-        """, (periodeData, namaFileUpload))
-        
-        result = cursor.fetchone()
-        
-        if not result:
-            return jsonify({"error": "Upload tidak ditemukan"}), 404
-        
-        upload_folder_path, nama_file_upload = result
-        
-        # Pastikan folder masih ada
-        if not os.path.exists(upload_folder_path):
-            return jsonify({"error": "File tidak ditemukan di server"}), 404
-        
-        # Buat ZIP file
-        zip_file, zip_name = create_zip_from_folder(
-            upload_folder_path, 
-            f"{sanitize_folder_name(nama_file_upload)}.zip"
-        )
-        
-        # Return ZIP file
-        return send_file(
-            zip_file,
-            as_attachment=True,
-            download_name=zip_name,
-            mimetype='application/zip'
-        )
-        
+            # Get upload folder information
+            cursor.execute("""
+                SELECT uploadFolderPath, namaFileUpload
+                FROM slik_uploader
+                WHERE periodeData = ? AND namaFileUpload = ?
+            """, (periodeData, namaFileUpload))
+
+            result = cursor.fetchone()
+
+            if not result:
+                return jsonify({"error": "Upload tidak ditemukan"}), 404
+
+            upload_folder_path, nama_file_upload = result
+
+            # Ensure folder still exists
+            if not os.path.exists(upload_folder_path):
+                return jsonify({"error": "File tidak ditemukan di server"}), 404
+
+            # Create ZIP file
+            zip_file = create_zip_from_folder(
+                upload_folder_path,
+                f"{sanitize_folder_name(nama_file_upload)}.zip"
+            )
+
+            if not zip_file:
+                return jsonify({"error": "Gagal membuat file ZIP"}), 500
+
+            # Return ZIP file
+            return send_file(
+                zip_file,
+                as_attachment=True,
+                download_name=f"{sanitize_folder_name(nama_file_upload)}.zip",
+                mimetype='application/zip'
+            )
+
     except Exception as e:
         logger.error(f"Error downloading files: {e}")
         return jsonify({"error": "Terjadi kesalahan saat mengunduh file"}), 500
-    finally:
-        if 'cursor' in locals():
-            cursor.close()
-        if 'conn' in locals():
-            conn.close()
 
 @app.errorhandler(404)
 def not_found_error(error):
@@ -1033,35 +1001,30 @@ def user_management():
 def get_users():
     """Get all users"""
     try:
-        conn = get_db_connection()
-        cursor = conn.cursor()
-        
-        query = """
-            SELECT id, username, fullname, email, role_access, report_access, created_date
-            FROM [dbo].[users]
-            ORDER BY created_date DESC
-        """
-        
-        cursor.execute(query)
-        rows = cursor.fetchall()
-        
-        users = []
-        for row in rows:
-            users.append({
-                'id': row.id,
-                'username': row.username,
-                'fullname': row.fullname,
-                'email': row.email,
-                'role_access': row.role_access,
-                'report_access': row.report_access,
-                'created_date': row.created_date.isoformat() if row.created_date else None
-            })
-        
-        cursor.close()
-        conn.close()
-        
-        return jsonify(users)
-    
+        with get_db_cursor() as cursor:
+            query = """
+                SELECT id, username, fullname, email, role_access, report_access, created_date
+                FROM [dbo].[users]
+                ORDER BY created_date DESC
+            """
+
+            cursor.execute(query)
+            rows = cursor.fetchall()
+
+            users = []
+            for row in rows:
+                users.append({
+                    'id': row.id,
+                    'username': row.username,
+                    'fullname': row.fullname,
+                    'email': row.email,
+                    'role_access': row.role_access,
+                    'report_access': row.report_access,
+                    'created_date': row.created_date.isoformat() if row.created_date else None
+                })
+
+            return jsonify(users)
+
     except Exception as e:
         return jsonify({'success': False, 'message': str(e)}), 500
 
@@ -1070,38 +1033,31 @@ def get_users():
 def get_user(user_id):
     """Get single user by ID"""
     try:
-        conn = get_db_connection()
-        cursor = conn.cursor()
-        
-        query = """
-            SELECT id, username, fullname, email, role_access, report_access, created_date
-            FROM [dbo].[users]
-            WHERE id = ?
-        """
-        
-        cursor.execute(query, (user_id,))
-        row = cursor.fetchone()
-        
-        if not row:
-            cursor.close()
-            conn.close()
-            return jsonify({'success': False, 'message': 'User not found'}), 404
-        
-        user = {
-            'id': row.id,
-            'username': row.username,
-            'fullname': row.fullname,
-            'email': row.email,
-            'role_access': row.role_access,
-            'report_access': row.report_access,
-            'created_date': row.created_date.isoformat() if row.created_date else None
-        }
-        
-        cursor.close()
-        conn.close()
-        
-        return jsonify(user)
-    
+        with get_db_cursor() as cursor:
+            query = """
+                SELECT id, username, fullname, email, role_access, report_access, created_date
+                FROM [dbo].[users]
+                WHERE id = ?
+            """
+
+            cursor.execute(query, (user_id,))
+            row = cursor.fetchone()
+
+            if not row:
+                return jsonify({'success': False, 'message': 'User not found'}), 404
+
+            user = {
+                'id': row.id,
+                'username': row.username,
+                'fullname': row.fullname,
+                'email': row.email,
+                'role_access': row.role_access,
+                'report_access': row.report_access,
+                'created_date': row.created_date.isoformat() if row.created_date else None
+            }
+
+            return jsonify(user)
+
     except Exception as e:
         return jsonify({'success': False, 'message': str(e)}), 500
 
@@ -1140,38 +1096,29 @@ def create_user():
         if isinstance(password_hash, bytes):
             password_hash = password_hash.decode('utf-8')
 
-        conn = get_db_connection()
-        cursor = conn.cursor()
+        with get_db_cursor() as cursor:
+            # Check if username already exists
+            cursor.execute("SELECT id FROM [dbo].[users] WHERE username = ?", (username,))
+            if cursor.fetchone():
+                return jsonify({'success': False, 'message': 'Username already exists'}), 400
 
-        # Check if username already exists
-        cursor.execute("SELECT id FROM [dbo].[users] WHERE username = ?", (username,))
-        if cursor.fetchone():
-            cursor.close()
-            conn.close()
-            return jsonify({'success': False, 'message': 'Username already exists'}), 400
+            # Check if email already exists
+            cursor.execute("SELECT id FROM [dbo].[users] WHERE email = ?", (email,))
+            if cursor.fetchone():
+                return jsonify({'success': False, 'message': 'Email already exists'}), 400
 
-        # Check if email already exists
-        cursor.execute("SELECT id FROM [dbo].[users] WHERE email = ?", (email,))
-        if cursor.fetchone():
-            cursor.close()
-            conn.close()
-            return jsonify({'success': False, 'message': 'Email already exists'}), 400
+            # Insert new user
+            query = """
+                INSERT INTO [dbo].[users]
+                (username, password_hash, fullname, email, role_access, report_access, created_date)
+                VALUES (?, ?, ?, ?, ?, ?, GETDATE())
+            """
 
-        # Insert new user
-        query = """
-            INSERT INTO [dbo].[users]
-            (username, password_hash, fullname, email, role_access, report_access, created_date)
-            VALUES (?, ?, ?, ?, ?, ?, GETDATE())
-        """
+            cursor.execute(query, (username, password_hash, fullname, email, role_access, report_access))
+            cursor.connection.commit()
 
-        cursor.execute(query, (username, password_hash, fullname, email, role_access, report_access))
-        conn.commit()
-        
-        cursor.close()
-        conn.close()
-        
         return jsonify({'success': True, 'message': 'User created successfully'}), 201
-    
+
     except Exception as e:
         return jsonify({'success': False, 'message': str(e)}), 500
 
@@ -1197,46 +1144,35 @@ def update_user(user_id):
         # Validate email
         if not validate_email(email):
             return jsonify({'success': False, 'message': 'Invalid email format'}), 400
-        
-        conn = get_db_connection()
-        cursor = conn.cursor()
-        
-        # Check if user exists
-        cursor.execute("SELECT id FROM [dbo].[users] WHERE id = ?", (user_id,))
-        if not cursor.fetchone():
-            cursor.close()
-            conn.close()
-            return jsonify({'success': False, 'message': 'User not found'}), 404
-        
-        # Check if username already exists (excluding current user)
-        cursor.execute("SELECT id FROM [dbo].[users] WHERE username = ? AND id != ?", (username, user_id))
-        if cursor.fetchone():
-            cursor.close()
-            conn.close()
-            return jsonify({'success': False, 'message': 'Username already exists'}), 400
-        
-        # Check if email already exists (excluding current user)
-        cursor.execute("SELECT id FROM [dbo].[users] WHERE email = ? AND id != ?", (email, user_id))
-        if cursor.fetchone():
-            cursor.close()
-            conn.close()
-            return jsonify({'success': False, 'message': 'Email already exists'}), 400
-        
-        # Update user
-        query = """
-            UPDATE [dbo].[users]
-            SET username = ?, fullname = ?, email = ?, role_access = ?, report_access = ?
-            WHERE id = ?
-        """
-        
-        cursor.execute(query, (username, fullname, email, role_access, report_access, user_id))
-        conn.commit()
-        
-        cursor.close()
-        conn.close()
-        
+
+        with get_db_cursor() as cursor:
+            # Check if user exists
+            cursor.execute("SELECT id FROM [dbo].[users] WHERE id = ?", (user_id,))
+            if not cursor.fetchone():
+                return jsonify({'success': False, 'message': 'User not found'}), 404
+
+            # Check if username already exists (excluding current user)
+            cursor.execute("SELECT id FROM [dbo].[users] WHERE username = ? AND id != ?", (username, user_id))
+            if cursor.fetchone():
+                return jsonify({'success': False, 'message': 'Username already exists'}), 400
+
+            # Check if email already exists (excluding current user)
+            cursor.execute("SELECT id FROM [dbo].[users] WHERE email = ? AND id != ?", (email, user_id))
+            if cursor.fetchone():
+                return jsonify({'success': False, 'message': 'Email already exists'}), 400
+
+            # Update user
+            query = """
+                UPDATE [dbo].[users]
+                SET username = ?, fullname = ?, email = ?, role_access = ?, report_access = ?
+                WHERE id = ?
+            """
+
+            cursor.execute(query, (username, fullname, email, role_access, report_access, user_id))
+            cursor.connection.commit()
+
         return jsonify({'success': True, 'message': 'User updated successfully'})
-    
+
     except Exception as e:
         return jsonify({'success': False, 'message': str(e)}), 500
 
@@ -1245,26 +1181,19 @@ def update_user(user_id):
 def delete_user(user_id):
     """Delete user"""
     try:
-        conn = get_db_connection()
-        cursor = conn.cursor()
-        
-        # Check if user exists
-        cursor.execute("SELECT id FROM [dbo].[users] WHERE id = ?", (user_id,))
-        if not cursor.fetchone():
-            cursor.close()
-            conn.close()
-            return jsonify({'success': False, 'message': 'User not found'}), 404
-        
-        # Delete user
-        query = "DELETE FROM [dbo].[users] WHERE id = ?"
-        cursor.execute(query, (user_id,))
-        conn.commit()
-        
-        cursor.close()
-        conn.close()
-        
+        with get_db_cursor() as cursor:
+            # Check if user exists
+            cursor.execute("SELECT id FROM [dbo].[users] WHERE id = ?", (user_id,))
+            if not cursor.fetchone():
+                return jsonify({'success': False, 'message': 'User not found'}), 404
+
+            # Delete user
+            query = "DELETE FROM [dbo].[users] WHERE id = ?"
+            cursor.execute(query, (user_id,))
+            cursor.connection.commit()
+
         return jsonify({'success': True, 'message': 'User deleted successfully'})
-    
+
     except Exception as e:
         return jsonify({'success': False, 'message': str(e)}), 500
 
@@ -1342,23 +1271,16 @@ def change_password(user_id):
         if isinstance(password_hash, bytes):
             password_hash = password_hash.decode('utf-8')
 
-        conn = get_db_connection()
-        cursor = conn.cursor()
+        with get_db_cursor() as cursor:
+            # Check if user exists
+            cursor.execute("SELECT id FROM [dbo].[users] WHERE id = ?", (user_id,))
+            if not cursor.fetchone():
+                return jsonify({'success': False, 'message': 'User not found'}), 404
 
-        # Check if user exists
-        cursor.execute("SELECT id FROM [dbo].[users] WHERE id = ?", (user_id,))
-        if not cursor.fetchone():
-            cursor.close()
-            conn.close()
-            return jsonify({'success': False, 'message': 'User not found'}), 404
-
-        # Update password
-        query = "UPDATE [dbo].[users] SET password_hash = ? WHERE id = ?"
-        cursor.execute(query, (password_hash, user_id))
-        conn.commit()
-
-        cursor.close()
-        conn.close()
+            # Update password
+            query = "UPDATE [dbo].[users] SET password_hash = ? WHERE id = ?"
+            cursor.execute(query, (password_hash, user_id))
+            cursor.connection.commit()
 
         return jsonify({'success': True, 'message': 'Password changed successfully'})
 
@@ -1388,23 +1310,16 @@ def reset_password_user(user_id):
         if isinstance(password_hash, bytes):
             password_hash = password_hash.decode('utf-8')
 
-        conn = get_db_connection()
-        cursor = conn.cursor()
+        with get_db_cursor() as cursor:
+            # Check if user exists
+            cursor.execute("SELECT id FROM [dbo].[users] WHERE id = ?", (user_id,))
+            if not cursor.fetchone():
+                return jsonify({'success': False, 'message': 'User not found'}), 404
 
-        # Check if user exists
-        cursor.execute("SELECT id FROM [dbo].[users] WHERE id = ?", (user_id,))
-        if not cursor.fetchone():
-            cursor.close()
-            conn.close()
-            return jsonify({'success': False, 'message': 'User not found'}), 404
-
-        # Update password
-        query = "UPDATE [dbo].[users] SET password_hash = ? WHERE id = ?"
-        cursor.execute(query, (password_hash, user_id))
-        conn.commit()
-
-        cursor.close()
-        conn.close()
+            # Update password
+            query = "UPDATE [dbo].[users] SET password_hash = ? WHERE id = ?"
+            cursor.execute(query, (password_hash, user_id))
+            cursor.connection.commit()
 
         return jsonify({'success': True, 'message': 'Password reset successfully'})
 
