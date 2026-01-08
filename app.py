@@ -1903,44 +1903,159 @@ def get_progress_status(task_id):
             'timestamp': float(time.time())
         }), 500
         
-# Fungsi untuk mengekspor data tabel ke Excel (versi sederhana)
-def export_to_excel(periodeData, username, namaFileUpload, uploadDate):
+# Helper function: Get column name mappings for each sheet type
+def get_slik_column_mapping(sheet_name: str) -> dict:
+    """Get column name mapping for sheet (base + specific)."""
+    # Base mapping applies to all sheets
+    base_mapping = {
+        'No': 'No',
+        'namaDebitur': 'Nama Debitur/Calon Debitur',
+        'npwp': 'Nomor Identitas',
+        'nomorIdentitas': 'Nomor Identitas',
+        'alamat': 'Alamat',
+        'ljkKet': 'Kreditur/Pelapor',
+        'kreditur': 'Kreditur/Pelapor',
+        'plafon': 'Plafon',
+        'kualitas': 'Kode Kolektibilitas Saat ini',
+        'kodeKolektibilitas': 'Kode Kolektibilitas Saat ini',
+        'kualitasKet': 'Kolektibilitas Saat ini',
+        'kolektibilitas': 'Kolektibilitas Saat ini',
+        'tahunBulan24': 'Periode Pelaporan Terakhir',
+        'urutanFile': 'File ke',
+        'tglAktaPendirian': 'Tanggal Pendirian',
+        'tanggalLahir': 'Tanggal Lahir',
+        'kodeValuta': 'Valuta',
+        'valuta': 'Valuta',
+        'valutaKode': 'Valuta',
+        'jumlahHariTunggakan': 'Hari Keterlambatan'
+    }
 
-    # Format tanggal untuk query
-    uploadDate_str = uploadDate
-    if 'T' in uploadDate:
-        uploadDate_str = uploadDate.replace('T', ' ')
+    # Sheet-specific mappings
+    specific_mappings = {
+        'Rangkuman': {
+            'nomorLaporan': 'Nomor Laporan',
+            'jenisPembiayaan': 'Jenis Kredit/Pembiayaan'
+        },
+        'Kredit Pembiaya': {
+            'jenisKreditPembiayaanKet': 'Jenis Kredit/Pembiayaan',
+            'jenisPenggunaanKet': 'Jenis Penggunaan',
+            'bakiDebet': 'Oustanding/Baki Debet',
+            'tunggakanPokok': 'Tunggakan Pokok',
+            'tunggakanBunga': 'Tunggakan Bunga',
+            'denda': 'Denda'
+        },
+        'LC': {
+            'jenisLcKet': 'Jenis L/C',
+            'tujuanLcKet': 'Tujuan L/C',
+            'nominalLc': 'Oustanding/Baki Debet',
+            'tanggalWanPrestasi': 'Tanggal Wan prestasi'
+        },
+        'Bank Garansi': {
+            'jenisGaransiKet': 'Jenis Garansi',
+            'tujuanGaransiKet': 'Tujuan Garansi',
+            'nominalBg': 'Oustanding/Baki Debet',
+            'tanggalWanPrestasi': 'Tanggal Wan Prestasi'
+        },
+        'Lainnya': {
+            'jenisFasilitasKet': 'Jenis Fasilitas',
+            'nominalJumlahKwajibanIDR': 'Oustanding/Baki Debet'
+        },
+        'Surat Berharga': {
+            'jenisSuratBerharga': 'Jenis Surat Berharga',
+            'nilaiPasar': 'Nilai Pasar',
+            'nilaiPerolehan': 'Nilai Perolehan',
+            'nominalSb': 'Outstanding/Baki Debet'
+        }
+    }
 
-    # Get database connection
-    conn = None
-    cur = None
+    # Find and merge sheet-specific mapping
+    specific = {}
+    for key, mapping in specific_mappings.items():
+        if key in sheet_name:
+            specific = mapping
+            break
+
+    return {**base_mapping, **specific}
+
+
+def clean_dataframe_for_export(df: pd.DataFrame) -> pd.DataFrame:
+    """Clean DataFrame for Excel export (remove metadata cols, drop empty date cols)."""
+    # Drop metadata columns
+    drop_cols = ['periodeData', 'username', 'namaFileUpload', 'uploadDate', 'id']
+    df = df.drop(columns=[col for col in drop_cols if col in df.columns], errors='ignore')
+
+    # Drop date columns if all values are empty
+    date_cols = ['tglAktaPendirian', 'tanggalLahir']
+    for col in date_cols:
+        if col in df.columns:
+            if df[col].isna().all() or (df[col].astype(str).str.strip() == '').all():
+                logger.debug(f"Dropping empty date column: {col}")
+                df = df.drop(columns=[col])
+
+    # Add row number column
+    df.insert(0, 'No', range(1, len(df) + 1))
+
+    return df
+
+
+def write_excel_sheet(worksheet, df: pd.DataFrame, workbook, highlight_col_name: str = 'Kode Kolektibilitas Saat ini'):
+    """Write DataFrame to Excel worksheet with formatting."""
+    # Create format objects
+    header_format = workbook.add_format({'bold': True, 'border': 1})
+    normal_format = workbook.add_format({'border': 1})
+    highlight_format = workbook.add_format({'bg_color': '#FFFF00', 'border': 1})
+
+    # Write header
+    for col_idx, col_name in enumerate(df.columns):
+        worksheet.write(0, col_idx, col_name, header_format)
+
+    # Find highlight column index
+    highlight_col_idx = None
+    for i, col_name in enumerate(df.columns):
+        if col_name == highlight_col_name:
+            highlight_col_idx = i
+            break
+
+    # Write data with conditional formatting
+    for row_idx, row in df.iterrows():
+        need_highlight = False
+        if highlight_col_idx is not None:
+            value = row.iloc[highlight_col_idx]
+            if pd.notna(value) and str(value) != '1':
+                need_highlight = True
+
+        format_to_use = highlight_format if need_highlight else normal_format
+        excel_row = row_idx + 1
+
+        for col_idx in range(len(df.columns)):
+            worksheet.write(excel_row, col_idx, row.iloc[col_idx], format_to_use)
+
+
+def query_slik_table_data(cursor, periodeData: str, namaFileUpload: str, table: str) -> pd.DataFrame:
+    """Query and return DataFrame from SLIK table."""
     try:
-        conn = get_db_connection()
-        cur = conn.cursor()
-    except Exception as e:
-        logger.error(f"Error connecting to database: {e}")
-        # Return empty workbook on connection error
-        output = BytesIO()
-        with pd.ExcelWriter(output, engine='xlsxwriter') as writer:
-            pd.DataFrame({'Error': [f'Database connection failed: {e}']}).to_excel(writer, sheet_name='Error', index=False)
-        output.seek(0)
-        return output
+        query = f"SELECT * FROM {table} WHERE periodeData = ? AND namaFileUpload = ?"
+        cursor.execute(query, (periodeData, namaFileUpload))
 
-    # Definisikan tabel dan nama sheet
-    tables = [
-        'slik_summary_fasilitas_aktif',
-        'slik_fasilitas_aktif_kredit_pembiayaan',
-        'slik_fasilitas_aktif_bank_garansi',
-        'slik_fasilitas_aktif_lainnya',
-        'slik_fasilitas_aktif_lc',
-        'slik_fasilitas_aktif_surat_berharga',
-        'slik_fasilitas_lunas_kredit_pembiayaan',
-        'slik_fasilitas_lunas_bank_garansi',
-        'slik_fasilitas_lunas_lainnya',
-        'slik_fasilitas_lunas_lc',
-        'slik_fasilitas_lunas_surat_berharga'
-    ]
-    
+        columns = [col[0] for col in cursor.description]
+        rows = cursor.fetchall()
+
+        if not rows:
+            return None
+
+        df = pd.DataFrame.from_records(rows, columns=columns)
+        logger.debug(f"Fetched {len(df)} rows from {table}")
+        return df
+
+    except Exception as e:
+        logger.error(f"Error querying {table}: {str(e)}")
+        return None
+
+
+def export_to_excel(periodeData, username, namaFileUpload, uploadDate):
+    """Export SLIK data to Excel workbook with multiple sheets."""
+
+    # Table to sheet name mapping
     sheet_name_mapping = {
         'slik_summary_fasilitas_aktif': 'Rangkuman Fasilitas Aktif',
         'slik_fasilitas_aktif_kredit_pembiayaan': 'Fasilitas Aktif Kredit Pembiayaan',
@@ -1954,174 +2069,53 @@ def export_to_excel(periodeData, username, namaFileUpload, uploadDate):
         'slik_fasilitas_lunas_lc': 'Fasilitas Lunas LC',
         'slik_fasilitas_lunas_surat_berharga': 'Fasilitas Lunas Surat Berharga'
     }
-    
-    # Mapping kolom yang umum digunakan di semua sheet
-    def get_column_mapping(sheet_name):
-        # Base mapping yang berlaku untuk semua sheet
-        base_mapping = {
-            'No': 'No',
-            'namaDebitur': 'Nama Debitur/Calon Debitur',
-            'npwp': 'Nomor Identitas',
-            'nomorIdentitas': 'Nomor Identitas',
-            'alamat': 'Alamat',
-            'ljkKet': 'Kreditur/Pelapor',
-            'kreditur': 'Kreditur/Pelapor',
-            'plafon': 'Plafon',
-            'kualitas': 'Kode Kolektibilitas Saat ini',
-            'kodeKolektibilitas': 'Kode Kolektibilitas Saat ini',
-            'kualitasKet': 'Kolektibilitas Saat ini',
-            'kolektibilitas': 'Kolektibilitas Saat ini',
-            'tahunBulan24': 'Periode Pelaporan Terakhir',
-            'urutanFile': 'File ke',
-            'tglAktaPendirian': 'Tanggal Pendirian',
-            'tanggalLahir': 'Tanggal Lahir',
-            'kodeValuta': 'Valuta',
-            'valuta': 'Valuta',
-            'valutaKode': 'Valuta',
-            'jumlahHariTunggakan': 'Hari Keterlambatan'
-        }
-        
-        # Mapping spesifik berdasarkan jenis sheet
-        if 'Rangkuman' in sheet_name:
-            specific_mapping = {
-                'nomorLaporan': 'Nomor Laporan',
-                'jenisPembiayaan': 'Jenis Kredit/Pembiayaan'
-            }
-        elif 'Kredit Pembiaya' in sheet_name:
-            specific_mapping = {
-                'jenisKreditPembiayaanKet': 'Jenis Kredit/Pembiayaan',
-                'jenisPenggunaanKet': 'Jenis Penggunaan',
-                'bakiDebet': 'Oustanding/Baki Debet',
-                'tunggakanPokok': 'Tunggakan Pokok',
-                'tunggakanBunga': 'Tunggakan Bunga',
-                'denda': 'Denda'
-            }
-        elif 'LC' in sheet_name:
-            specific_mapping = {
-                'jenisLcKet': 'Jenis L/C',
-                'tujuanLcKet': 'Tujuan L/C',
-                'nominalLc': 'Oustanding/Baki Debet',
-                'tanggalWanPrestasi': 'Tanggal Wan prestasi'
-            }
-        elif 'Bank Garansi' in sheet_name:
-            specific_mapping = {
-                'jenisGaransiKet': 'Jenis Garansi',
-                'tujuanGaransiKet': 'Tujuan Garansi',
-                'nominalBg': 'Oustanding/Baki Debet',
-                'tanggalWanPrestasi': 'Tanggal Wan Prestasi'
-            }
-        elif 'Lainnya' in sheet_name:
-            specific_mapping = {
-                'jenisFasilitasKet': 'Jenis Fasilitas',
-                'nominalJumlahKwajibanIDR': 'Oustanding/Baki Debet'
-            }
-        elif 'Surat Berharga' in sheet_name:
-            specific_mapping = {
-                'jenisSuratBerharga': 'Jenis Surat Berharga',
-                'nilaiPasar': 'Nilai Pasar',
-                'nilaiPerolehan': 'Nilai Perolehan',
-                'nominalSb': 'Outstanding/Baki Debet'
-            }
-        else:
-            specific_mapping = {}
-        
-        # Gabungkan base mapping dengan specific mapping
-        return {**base_mapping, **specific_mapping}
-    
-    # Buat Excel workbook
+
     output = BytesIO()
-    with pd.ExcelWriter(output, engine='xlsxwriter') as writer:
-        workbook = writer.book
-        
-        # Format untuk highlight baris kuning
-        highlight_format = workbook.add_format({'bg_color': '#FFFF00', 'border': 1})
-        normal_format = workbook.add_format({'border': 1})
-        header_format = workbook.add_format({'bold': True, 'border': 1})
-        
-        data_found = False
-        logger.debug(f"Periode: {periodeData} username: {username} and file: {namaFileUpload}")
-        for table in tables:
-            try:
-                query = f"""
-                    SELECT * FROM {table}
-                    WHERE periodeData = ? AND namaFileUpload = ?
-                """
-                cur.execute(query, (periodeData, namaFileUpload))
+    data_found = False
 
-                columns = [column[0] for column in cur.description]
-                rows = cur.fetchall()
-                df = pd.DataFrame.from_records(rows, columns=columns)
-                logger.debug(f"Found {len(df)} rows for table {table}")
-                
-                # Drop kolom yang tidak perlu
-                drop_cols = ['periodeData', 'username', 'namaFileUpload', 'uploadDate', 'id']
-                df.drop(columns=[col for col in drop_cols if col in df.columns], errors='ignore', inplace=True)
-
-                # Validasi khusus untuk kolom tanggal - drop jika semua nilai kosong
-                date_cols_to_check = ['tglAktaPendirian', 'tanggalLahir']
-                for col in date_cols_to_check:
-                    if col in df.columns:
-                        # Cek apakah semua nilai dalam kolom kosong (None, NaN, atau string kosong)
-                        if df[col].isna().all() or (df[col].astype(str).str.strip() == '').all():
-                            logger.debug(f"Dropping column '{col}' - all values are empty")
-                            df.drop(columns=[col], inplace=True)
-                
-                # Tambahkan kolom No
-                df.insert(0, 'No', range(1, len(df) + 1))
-
-                sheet_name = sheet_name_mapping.get(table, table)[:31]
-                
-                # Rename kolom
-                mapping = get_column_mapping(sheet_name)
-                rename_dict = {old: new for old, new in mapping.items() if old in df.columns}
-                df.rename(columns=rename_dict, inplace=True)
-                
-                # Buat worksheet
-                worksheet = workbook.add_worksheet(sheet_name)
-                
-                # Tulis header
-                for col_idx, col_name in enumerate(df.columns):
-                    worksheet.write(0, col_idx, col_name, header_format)
-                
-                # Cari kolom untuk highlight
-                highlight_col = None
-                for i, col_name in enumerate(df.columns):
-                    if col_name == 'Kode Kolektibilitas Saat ini':
-                        highlight_col = i
-                        break
-                
-                # Tulis data dengan format kondisional
-                for row_idx in range(len(df)):
-                    need_highlight = False
-                    if highlight_col is not None:
-                        value = df.iloc[row_idx, highlight_col]
-                        if pd.notna(value) and str(value) != '1':
-                            need_highlight = True
-                    
-                    format_to_use = highlight_format if need_highlight else normal_format
-                    excel_row = row_idx + 1
-                    for col_idx in range(len(df.columns)):
-                        worksheet.write(excel_row, col_idx, df.iloc[row_idx, col_idx], format_to_use)
-                
-                data_found = True
-                logger.debug(f"Wrote data to sheet {sheet_name}")
-            except Exception as e:
-                logger.error(f"Error on table {table}: {str(e)}")
-                continue
-        
-        # Jika tidak ada data
-        if not data_found:
-            pd.DataFrame({'Message': ['No data found for the specified criteria']}).to_excel(
-                writer, sheet_name='No Data', index=False)
-
-    # Close database connection
     try:
-        if cur:
-            cur.close()
-        if conn:
-            conn.close()
+        with get_db_cursor() as cursor:
+            with pd.ExcelWriter(output, engine='xlsxwriter') as writer:
+                workbook = writer.book
+                logger.debug(f"Exporting period: {periodeData}, user: {username}, file: {namaFileUpload}")
+
+                for table, sheet_display_name in sheet_name_mapping.items():
+                    try:
+                        # Query data
+                        df = query_slik_table_data(cursor, periodeData, namaFileUpload, table)
+                        if df is None or df.empty:
+                            continue
+
+                        # Clean data
+                        df = clean_dataframe_for_export(df)
+
+                        # Map column names
+                        mapping = get_slik_column_mapping(sheet_display_name)
+                        df = df.rename(columns={old: new for old, new in mapping.items() if old in df.columns})
+
+                        # Create worksheet and write data
+                        worksheet = workbook.add_worksheet(sheet_display_name[:31])
+                        write_excel_sheet(worksheet, df, workbook)
+
+                        data_found = True
+                        logger.debug(f"Wrote {len(df)} rows to sheet {sheet_display_name}")
+
+                    except Exception as e:
+                        logger.error(f"Error processing {table}: {str(e)}")
+                        continue
+
+                # Add "no data" sheet if nothing found
+                if not data_found:
+                    pd.DataFrame({'Message': ['No data found for the specified criteria']}).to_excel(
+                        writer, sheet_name='No Data', index=False)
+                    logger.info("No data found, added placeholder sheet")
+
     except Exception as e:
-        logger.error(f"Error closing database connection: {e}")
+        logger.error(f"Error in export_to_excel: {str(e)}")
+        # Return error workbook
+        with pd.ExcelWriter(output, engine='xlsxwriter') as writer:
+            pd.DataFrame({'Error': [f'Database error: {str(e)}']}).to_excel(
+                writer, sheet_name='Error', index=False)
 
     output.seek(0)
     return output
