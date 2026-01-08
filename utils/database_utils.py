@@ -38,11 +38,15 @@ def get_db_cursor(use_pool: bool = True):
     cursor = None
     try:
         if use_pool:
-            conn = get_db_connection_context()
+            # get_db_connection_context() is itself a context manager, so use it properly
+            with get_db_connection_context() as pool_conn:
+                conn = pool_conn
+                cursor = conn.cursor()
+                yield cursor
         else:
             conn = get_db_connection()
-        cursor = conn.cursor()
-        yield cursor
+            cursor = conn.cursor()
+            yield cursor
     finally:
         if cursor:
             try:
