@@ -1,184 +1,266 @@
 """
-File operations module for SLIK Reader application.
+File Operations Module
 
-Contains all file handling logic for:
-- File uploads and storage
-- ZIP file creation
-- Directory management
-- File cleanup
+Provides file validation, handling, and storage utilities.
+Consolidates file-related functions from app.py.
 """
 
 import os
 import shutil
 import zipfile
 from io import BytesIO
-from datetime import datetime
-from typing import Tuple, Optional
+from pathlib import Path
+from typing import Optional, Tuple
+import logging
+
+from werkzeug.utils import secure_filename
+
+logger = logging.getLogger(__name__)
 
 
-class FileManager:
-    """Manages file operations"""
+# File validation constants
+ALLOWED_EXTENSIONS = {'.txt'}
+ALLOWED_MIME_TYPES = {'text/plain', 'application/octet-stream'}
+UPLOAD_BASE_DIR = "uploads"
 
-    def __init__(self, upload_base_dir: str = "uploads"):
-        """
-        Initialize FileManager.
 
-        Args:
-            upload_base_dir: Base directory for uploads
-        """
-        self.upload_base_dir = upload_base_dir
-        self.ensure_upload_dir()
+def is_allowed_file(filename: str, mimetype: str) -> bool:
+    """
+    Check if file is allowed for upload.
 
-    def ensure_upload_dir(self) -> None:
-        """Ensure upload directory exists"""
-        if not os.path.exists(self.upload_base_dir):
-            os.makedirs(self.upload_base_dir)
+    Args:
+        filename (str): Original filename
+        mimetype (str): MIME type of file
 
-    @staticmethod
-    def sanitize_folder_name(nama_file: str) -> str:
-        """
-        Convert file name to valid folder name.
+    Returns:
+        bool: True if file is allowed, False otherwise
+    """
+    if not filename:
+        return False
 
-        Args:
-            nama_file: Original file name
+    # Check extension
+    _, ext = os.path.splitext(filename.lower())
+    if ext not in ALLOWED_EXTENSIONS:
+        logger.warning(f"File rejected: invalid extension {ext}")
+        return False
 
-        Returns:
-            Sanitized folder name
-        """
-        return nama_file.lower().replace(" ", "_").replace("-", "_")
+    # Check MIME type
+    if mimetype not in ALLOWED_MIME_TYPES:
+        logger.warning(f"File rejected: invalid MIME type {mimetype}")
+        return False
 
-    def create_upload_folder(self, nama_file_upload: str) -> str:
-        """
-        Create folder for upload session.
+    return True
 
-        Args:
-            nama_file_upload: Name of the uploaded file
 
-        Returns:
-            Path to created folder
-        """
-        self.ensure_upload_dir()
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        folder_name = self.sanitize_folder_name(nama_file_upload)
-        folder_name = f"{folder_name}_{timestamp}"
-        upload_path = os.path.join(self.upload_base_dir, folder_name)
+def is_txt_file(filename: str) -> bool:
+    """
+    Check if file is a .txt file.
 
-        os.makedirs(upload_path, exist_ok=True)
-        return upload_path
+    Args:
+        filename (str): Filename to check
 
-    @staticmethod
-    def save_file_to_local(content: bytes, filename: str, folder_path: str) -> str:
-        """
-        Save file content to local folder.
+    Returns:
+        bool: True if .txt file, False otherwise
+    """
+    return filename.lower().endswith('.txt')
 
-        Args:
-            content: File content (bytes)
-            filename: Name of the file
-            folder_path: Path to save folder
 
-        Returns:
-            Full path to saved file
+def sanitize_folder_name(nama_file: str, max_length: int = 200) -> str:
+    """
+    Sanitize folder name for safe file system storage.
 
-        Raises:
-            Exception: If save fails
-        """
-        try:
-            os.makedirs(folder_path, exist_ok=True)
-            file_path = os.path.join(folder_path, filename)
+    Removes/replaces problematic characters, limits length.
 
-            with open(file_path, 'wb') as f:
-                f.write(content)
+    Args:
+        nama_file (str): Original folder name
+        max_length (int): Maximum folder name length
 
-            return file_path
+    Returns:
+        str: Sanitized folder name
+    """
+    if not nama_file:
+        return "upload"
 
-        except Exception as e:
-            raise Exception(f"Error saving file {filename}: {str(e)}")
+    # Remove invalid characters
+    invalid_chars = r'<>:"/\|?*'
+    sanitized = nama_file
+    for char in invalid_chars:
+        sanitized = sanitized.replace(char, '_')
 
-    @staticmethod
-    def create_zip_from_folder(folder_path: str, zip_name: Optional[str] = None) -> Tuple[BytesIO, str]:
-        """
-        Create ZIP file from all files in folder.
+    # Limit length
+    if len(sanitized) > max_length:
+        sanitized = sanitized[:max_length]
 
-        Args:
-            folder_path: Path to folder containing files
-            zip_name: Name for ZIP file (optional)
+    # Remove trailing dots/spaces (Windows doesn't allow)
+    sanitized = sanitized.rstrip('. ')
 
-        Returns:
-            Tuple of (BytesIO object, zip filename)
+    return sanitized or "upload"
 
-        Raises:
-            FileNotFoundError: If folder doesn't exist
-        """
+
+def ensure_upload_dir(upload_path: str) -> bool:
+    """
+    Ensure upload directory exists, create if needed.
+
+    Args:
+        upload_path (str): Path to upload directory
+
+    Returns:
+        bool: True if directory exists or was created, False on error
+    """
+    try:
+        Path(upload_path).mkdir(parents=True, exist_ok=True)
+        return True
+    except Exception as e:
+        logger.error(f"Error creating upload directory {upload_path}: {e}")
+        return False
+
+
+def create_upload_folder(username: str, upload_session: str) -> str:
+    """
+    Create user-specific upload folder for session.
+
+    Args:
+        username (str): Username
+        upload_session (str): Unique session ID
+
+    Returns:
+        str: Path to created upload folder
+    """
+    try:
+        folder_path = os.path.join(UPLOAD_BASE_DIR, username, upload_session)
+        ensure_upload_dir(folder_path)
+        logger.debug(f"Created upload folder: {folder_path}")
+        return folder_path
+    except Exception as e:
+        logger.error(f"Error creating upload folder: {e}")
+        return ""
+
+
+def save_file_to_local(upload_session: str, file_obj, filename: str) -> str:
+    """
+    Save uploaded file to local storage.
+
+    Args:
+        upload_session (str): Unique session ID
+        file_obj: Flask FileStorage object
+        filename (str): Filename to save as
+
+    Returns:
+        str: Full path to saved file, empty string on error
+    """
+    try:
+        if not file_obj or not filename:
+            logger.warning("Invalid file or filename")
+            return ""
+
+        session_folder = os.path.join(UPLOAD_BASE_DIR, upload_session)
+        ensure_upload_dir(session_folder)
+
+        safe_filename = secure_filename(filename)
+        if not safe_filename:
+            logger.warning(f"Could not secure filename: {filename}")
+            return ""
+
+        file_path = os.path.join(session_folder, safe_filename)
+        file_obj.save(file_path)
+        logger.debug(f"Saved file: {file_path}")
+        return file_path
+
+    except Exception as e:
+        logger.error(f"Error saving file to local: {e}")
+        return ""
+
+
+def create_zip_from_folder(folder_path: str, zip_name: str = "upload") -> BytesIO:
+    """
+    Create ZIP file from folder contents.
+
+    Args:
+        folder_path (str): Path to folder to zip
+        zip_name (str): Name for the ZIP file (without .zip)
+
+    Returns:
+        BytesIO: ZIP file as bytes buffer, or None on error
+    """
+    try:
         if not os.path.exists(folder_path):
-            raise FileNotFoundError(f"Folder {folder_path} tidak ditemukan")
+            logger.warning(f"Folder does not exist: {folder_path}")
+            return None
 
-        if zip_name is None:
-            zip_name = f"{os.path.basename(folder_path)}.zip"
-
-        # Create ZIP file in memory
         memory_file = BytesIO()
-
-        with zipfile.ZipFile(memory_file, 'w', zipfile.ZIP_DEFLATED) as zipf:
+        with zipfile.ZipFile(memory_file, 'w', zipfile.ZIP_DEFLATED) as zf:
             for root, dirs, files in os.walk(folder_path):
                 for file in files:
                     file_path = os.path.join(root, file)
-                    # Add file to ZIP with relative path
                     arcname = os.path.relpath(file_path, folder_path)
-                    zipf.write(file_path, arcname)
+                    zf.write(file_path, arcname)
 
         memory_file.seek(0)
-        return memory_file, zip_name
+        logger.info(f"Created ZIP: {zip_name}.zip from {folder_path}")
+        return memory_file
 
-    @staticmethod
-    def delete_folder(folder_path: str) -> bool:
-        """
-        Delete folder and all contents.
+    except Exception as e:
+        logger.error(f"Error creating ZIP from folder: {e}")
+        return None
 
-        Args:
-            folder_path: Path to folder to delete
 
-        Returns:
-            True if successful, False otherwise
-        """
-        try:
-            if os.path.exists(folder_path):
-                shutil.rmtree(folder_path)
+def delete_folder(folder_path: str) -> bool:
+    """
+    Delete a folder and all its contents.
+
+    Args:
+        folder_path (str): Path to folder to delete
+
+    Returns:
+        bool: True if successful, False otherwise
+    """
+    try:
+        if os.path.exists(folder_path):
+            shutil.rmtree(folder_path)
+            logger.debug(f"Deleted folder: {folder_path}")
             return True
-        except Exception:
-            return False
+        return False
+    except Exception as e:
+        logger.error(f"Error deleting folder {folder_path}: {e}")
+        return False
 
-    @staticmethod
-    def get_folder_size(folder_path: str) -> int:
-        """
-        Calculate total size of folder in bytes.
 
-        Args:
-            folder_path: Path to folder
+def get_file_size(file_path: str) -> int:
+    """
+    Get file size in bytes.
 
-        Returns:
-            Total size in bytes
-        """
+    Args:
+        file_path (str): Path to file
+
+    Returns:
+        int: File size in bytes, 0 if error
+    """
+    try:
+        if os.path.exists(file_path):
+            return os.path.getsize(file_path)
+        return 0
+    except Exception as e:
+        logger.error(f"Error getting file size: {e}")
+        return 0
+
+
+def get_folder_size(folder_path: str) -> int:
+    """
+    Get total size of all files in folder.
+
+    Args:
+        folder_path (str): Path to folder
+
+    Returns:
+        int: Total size in bytes, 0 if error
+    """
+    try:
         total_size = 0
         for dirpath, dirnames, filenames in os.walk(folder_path):
             for filename in filenames:
                 filepath = os.path.join(dirpath, filename)
-                if os.path.exists(filepath):
-                    total_size += os.path.getsize(filepath)
+                total_size += os.path.getsize(filepath)
         return total_size
-
-    @staticmethod
-    def count_files_in_folder(folder_path: str) -> int:
-        """
-        Count files in folder (non-recursive).
-
-        Args:
-            folder_path: Path to folder
-
-        Returns:
-            Number of files
-        """
-        try:
-            return len([f for f in os.listdir(folder_path)
-                       if os.path.isfile(os.path.join(folder_path, f))])
-        except Exception:
-            return 0
+    except Exception as e:
+        logger.error(f"Error getting folder size: {e}")
+        return 0

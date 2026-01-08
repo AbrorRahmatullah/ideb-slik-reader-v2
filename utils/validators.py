@@ -1,171 +1,205 @@
 """
-Validators module for SLIK Reader application.
+Validators Module
 
-Contains all validation logic for:
-- Password validation
-- Email validation
-- File validation
-- Input validation
+Provides input validation functions for passwords, emails, and dates.
 """
 
 import re
-import os
+from datetime import datetime
 from typing import Tuple
+import logging
+
+from dateutil import parser
+
+logger = logging.getLogger(__name__)
 
 
-class PasswordValidator:
-    """Validates password strength"""
+def validate_password(password: str) -> Tuple[bool, str]:
+    """
+    Validate password strength.
 
-    MIN_LENGTH = 9
-    REQUIRES_UPPERCASE = True
-    REQUIRES_NUMBER = True
-    REQUIRES_SPECIAL = True
-    SPECIAL_CHARS = '@$!%*?&'
+    Requirements:
+    - Minimum 9 characters
+    - At least one uppercase letter
+    - At least one digit
+    - At least one special character (@$!%*?&)
 
-    @classmethod
-    def validate(cls, password: str) -> Tuple[bool, str]:
-        """
-        Validate password strength.
+    Args:
+        password (str): Password to validate
 
-        Args:
-            password: Password string to validate
+    Returns:
+        Tuple[bool, str]: (is_valid, error_message)
+    """
+    if not password:
+        return False, "Password cannot be empty"
 
-        Returns:
-            Tuple of (is_valid, message)
-        """
-        if len(password) < cls.MIN_LENGTH:
-            return False, f"Password must be at least {cls.MIN_LENGTH} characters long"
+    if len(password) < 9:
+        return False, "Password must be at least 9 characters long"
 
-        if cls.REQUIRES_UPPERCASE and not re.search(r'[A-Z]', password):
-            return False, "Password must contain at least one uppercase letter"
+    if not re.search(r'[A-Z]', password):
+        return False, "Password must contain at least one uppercase letter"
 
-        if cls.REQUIRES_NUMBER and not re.search(r'\d', password):
-            return False, "Password must contain at least one number"
+    if not re.search(r'\d', password):
+        return False, "Password must contain at least one digit"
 
-        if cls.REQUIRES_SPECIAL and not re.search(rf'[{re.escape(cls.SPECIAL_CHARS)}]', password):
-            return False, f"Password must contain at least one special character ({cls.SPECIAL_CHARS})"
+    if not re.search(r'[@$!%*?&]', password):
+        return False, "Password must contain at least one special character (@$!%*?&)"
 
-        return True, "Password is valid"
-
-
-class EmailValidator:
-    """Validates email addresses"""
-
-    PATTERN = r'^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$'
-
-    @classmethod
-    def validate(cls, email: str) -> bool:
-        """
-        Validate email format.
-
-        Args:
-            email: Email address to validate
-
-        Returns:
-            True if valid, False otherwise
-        """
-        return re.match(cls.PATTERN, email) is not None
+    return True, "Password is valid"
 
 
-class FileValidator:
-    """Validates file uploads"""
+def validate_email(email: str) -> bool:
+    """
+    Validate email format.
 
-    ALLOWED_EXTENSIONS = {'.txt'}
-    ALLOWED_MIMETYPES = ['text/plain', 'application/octet-stream']
-    MAX_FILE_SIZE = 10 * 1024 * 1024  # 10MB
-    MAX_FILE_BIG_SIZE = 200 * 1024 * 1024  # 200MB
+    Args:
+        email (str): Email address to validate
 
-    @classmethod
-    def is_allowed_file(cls, filename: str, mimetype: str = None) -> bool:
-        """
-        Check if file is allowed (.txt and correct MIME type).
+    Returns:
+        bool: True if valid email format, False otherwise
+    """
+    if not email:
+        return False
 
-        Args:
-            filename: Name of the file
-            mimetype: MIME type of the file
+    pattern = r'^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$'
+    return re.match(pattern, email) is not None
 
-        Returns:
-            True if file is allowed, False otherwise
-        """
-        # Check extension
-        if not any(filename.lower().endswith(ext) for ext in cls.ALLOWED_EXTENSIONS):
+
+def try_parse_upload_date(date_str: str) -> datetime:
+    """
+    Try to parse upload date string in various formats.
+
+    Supports:
+    - "01 January 2025, 10:30"
+    - "2025-01-01 10:30:00"
+    - "2025/01/01"
+    - ISO format
+    - Other common formats via dateutil.parser
+
+    Args:
+        date_str (str): Date string to parse
+
+    Returns:
+        datetime: Parsed datetime object, or current time if parse fails
+    """
+    if not date_str:
+        logger.warning("Empty date string provided")
+        return datetime.now()
+
+    try:
+        # Try parsing with dateutil (handles most formats)
+        dt_obj = parser.parse(date_str)
+        logger.debug(f"Parsed date: {date_str} -> {dt_obj}")
+        return dt_obj
+    except Exception as e:
+        logger.warning(f"Could not parse date '{date_str}': {e}")
+        return datetime.now()
+
+
+def validate_dataframe_columns(df, required_cols: list) -> bool:
+    """
+    Validate that DataFrame has all required columns.
+
+    Args:
+        df: pandas DataFrame to validate
+        required_cols (list): List of required column names
+
+    Returns:
+        bool: True if all columns present, False otherwise
+    """
+    if df is None or df.empty:
+        logger.warning("DataFrame is None or empty")
+        return False
+
+    missing_cols = [col for col in required_cols if col not in df.columns]
+    if missing_cols:
+        logger.warning(f"Missing columns: {missing_cols}")
+        return False
+
+    return True
+
+
+def validate_period_format(periode: str) -> bool:
+    """
+    Validate period format (YYYYMM).
+
+    Args:
+        periode (str): Period string to validate
+
+    Returns:
+        bool: True if valid YYYYMM format, False otherwise
+    """
+    if not periode or len(periode) != 6 or not periode.isdigit():
+        logger.warning(f"Invalid period format: {periode}")
+        return False
+
+    year = int(periode[:4])
+    month = int(periode[4:6])
+
+    if not (1900 <= year <= 2100):
+        logger.warning(f"Invalid year in period: {year}")
+        return False
+
+    if not (1 <= month <= 12):
+        logger.warning(f"Invalid month in period: {month}")
+        return False
+
+    return True
+
+
+def sanitize_string(value: str, max_length: int = 255) -> str:
+    """
+    Sanitize string input.
+
+    - Strips whitespace
+    - Removes null bytes
+    - Limits length
+    - Handles None values
+
+    Args:
+        value (str): String to sanitize
+        max_length (int): Maximum string length
+
+    Returns:
+        str: Sanitized string
+    """
+    if value is None:
+        return ""
+
+    if not isinstance(value, str):
+        value = str(value)
+
+    # Strip whitespace
+    value = value.strip()
+
+    # Remove null bytes
+    value = value.replace('\x00', '')
+
+    # Limit length
+    value = value[:max_length]
+
+    return value
+
+
+def validate_numeric_range(value: float, min_val: float = None, max_val: float = None) -> bool:
+    """
+    Validate numeric value is within range.
+
+    Args:
+        value (float): Value to validate
+        min_val (float): Minimum allowed value
+        max_val (float): Maximum allowed value
+
+    Returns:
+        bool: True if value in valid range, False otherwise
+    """
+    try:
+        num = float(value)
+        if min_val is not None and num < min_val:
             return False
-
-        # Check MIME type if provided
-        if mimetype and mimetype not in cls.ALLOWED_MIMETYPES:
+        if max_val is not None and num > max_val:
             return False
-
         return True
-
-    @classmethod
-    def is_txt_file(cls, filename: str) -> bool:
-        """Check if file has .txt extension"""
-        ext = os.path.splitext(filename)[1].lower()
-        return ext in cls.ALLOWED_EXTENSIONS
-
-    @classmethod
-    def validate_size(cls, file_size: int, max_size: int = None) -> Tuple[bool, str]:
-        """
-        Validate file size.
-
-        Args:
-            file_size: Size of file in bytes
-            max_size: Maximum allowed size (defaults to MAX_FILE_BIG_SIZE)
-
-        Returns:
-            Tuple of (is_valid, message)
-        """
-        if max_size is None:
-            max_size = cls.MAX_FILE_BIG_SIZE
-
-        if file_size > max_size:
-            max_mb = max_size / (1024 * 1024)
-            actual_mb = file_size / (1024 * 1024)
-            return False, f"File too large: {actual_mb:.1f}MB > {max_mb:.1f}MB"
-
-        return True, "File size is valid"
-
-
-class InputValidator:
-    """Validates user input"""
-
-    @staticmethod
-    def validate_required_fields(data: dict, required_fields: list) -> Tuple[bool, str]:
-        """
-        Validate that all required fields are present and non-empty.
-
-        Args:
-            data: Dictionary containing data to validate
-            required_fields: List of required field names
-
-        Returns:
-            Tuple of (is_valid, message)
-        """
-        for field in required_fields:
-            if field not in data or data[field] == '' or data[field] is None:
-                return False, f"{field} is required"
-        return True, "All required fields present"
-
-    @staticmethod
-    def sanitize_string(value: str, max_length: int = None) -> str:
-        """
-        Sanitize string input.
-
-        Args:
-            value: String to sanitize
-            max_length: Maximum allowed length
-
-        Returns:
-            Sanitized string
-        """
-        if not isinstance(value, str):
-            return str(value)
-
-        # Strip whitespace
-        value = value.strip()
-
-        # Truncate if needed
-        if max_length and len(value) > max_length:
-            value = value[:max_length]
-
-        return value
+    except (ValueError, TypeError):
+        logger.warning(f"Could not convert to numeric: {value}")
+        return False
