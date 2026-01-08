@@ -204,7 +204,7 @@ def login_required(f):
     """Decorator to require login for view function"""
     @wraps(f)
     def decorated_function(*args, **kwargs):
-        if 'user_id' not in session:
+        if 'username' not in session:
             if request.is_json or 'application/json' in request.accept_mimetypes:
                 return jsonify({'error': 'Authentication required'}), 401
             abort(401)
@@ -216,7 +216,7 @@ def admin_required(f):
     """Decorator to require admin role"""
     @wraps(f)
     def decorated_function(*args, **kwargs):
-        if 'user_id' not in session:
+        if 'username' not in session:
             abort(401)
         # Check admin role (assumes role stored in session)
         if session.get('role') != 'admin':

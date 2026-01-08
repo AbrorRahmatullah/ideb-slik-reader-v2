@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$\\(cat <<''EOF''\nPhase 3b: Replace database patterns with get_db_cursor context manager\n\nRefactored all 9 database connection patterns to use the new context manager:\n- check_filename_exists\\(\\)\n- get_existing_filenames\\(\\)\n- save_file_metadata_to_db_flask\\(\\)\n- list_uploads\\(\\)\n- download_upload_zip\\(\\)\n- get_users\\(\\)\n- get_user\\(\\)\n- create_user\\(\\)\n- update_user\\(\\)\n- delete_user\\(\\)\n- change_password\\(\\)\n- reset_password_user\\(\\)\n\nBenefits:\n- Eliminated 15+ duplicate try-finally blocks\n- Improved resource management with automatic cleanup\n- Thread-safe connection pooling\n- Consistent error handling\n- Reduced app.py by ~40 lines\n\nCo-Authored-By: Claude Haiku 4.5 <noreply@anthropic.com>\nEOF\n\\)\")",
+      "Bash(python -m py_compile:*)"
+    ]
+  }
+}
