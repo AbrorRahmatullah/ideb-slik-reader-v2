@@ -205,7 +205,7 @@ def login_required(f):
     @wraps(f)
     def decorated_function(*args, **kwargs):
         if 'user_id' not in session:
-            if request.is_json or request.accept_mimetypes.get('application/json'):
+            if request.is_json or 'application/json' in request.accept_mimetypes:
                 return jsonify({'error': 'Authentication required'}), 401
             abort(401)
         return f(*args, **kwargs)
@@ -220,7 +220,7 @@ def admin_required(f):
             abort(401)
         # Check admin role (assumes role stored in session)
         if session.get('role') != 'admin':
-            if request.is_json or request.accept_mimetypes.get('application/json'):
+            if request.is_json or 'application/json' in request.accept_mimetypes:
                 return jsonify({'error': 'Admin privileges required'}), 403
             abort(403)
         return f(*args, **kwargs)
