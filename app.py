@@ -2,7 +2,6 @@ import numbers
 import os
 import re
 import time
-from arrow import get
 import numpy as np
 import openpyxl
 from openpyxl.styles import Border, Side, numbers
@@ -30,6 +29,11 @@ from collections import defaultdict
 
 from config.database import get_db_connection
 from functions.popup_notification import render_alert
+from helpers import (
+    FileValidator, DebtorDataExtractor, FacilityDataProcessor,
+    FacilityStatusProcessor, Config, format_date, merge_npwp_columns,
+    ValidationError, EncodingError, JSONError, DataExtractionError
+)
 
 app = Flask(__name__)
 app.secret_key = 'supersecretkey'
@@ -1565,1652 +1569,310 @@ def process_uploaded_files(task_id, files, uploaded_files, user_info, uploaded_a
     """
     Process uploaded files with task-scoped variables (not global).
     This prevents race conditions when multiple uploads happen simultaneously.
+
+    REFACTORED VERSION: Modular, testable, maintainable.
+
+    Args:
+        task_id: Unique task identifier
+        files: File metadata
+        uploaded_files: List of werkzeug FileStorage objects
+        user_info: User metadata {username, nama_file, ...}
+        uploaded_at: Upload timestamp
+
+    Returns:
+        dict: {list_table_data: [...]} on success
+        dict: {error: True, message: "..."} on failure
     """
-    
-    # ========== TASK-SCOPED VARIABLES (NOT GLOBAL) ==========
-    # All variables are local to this task to prevent concurrent upload conflicts
-    
-    uploaded_data = None
-    uploaded_data_2 = None
-    uploaded_data_3 = None
-    uploaded_data_4 = None
-    uploaded_data_5 = None
-    uploaded_data_6 = None
-    uploaded_data_7 = None
-    uploaded_data_8 = None
-    uploaded_data_9 = None
-    uploaded_data_10 = None
-    uploaded_data_11 = None
-    
-    flag = ''
+    from datetime import datetime
+    from dateutil import parser
 
-    active_facility_1 = None
-    active_facility_2 = None
-    active_facility_3 = None
-    active_facility_4 = None
-    active_facility_5 = None
-
-    closed_facility_1 = None
-    closed_facility_2 = None
-    closed_facility_3 = None
-    closed_facility_4 = None
-    closed_facility_5 = None
-    
-    columns_to_remove = ['agunan', 'penjamin']
-    
-    all_uploaded_data = []
-    list_debitur = []
-    list_uploaded_data_6 = []
-    list_uploaded_data_7 = []
-    list_uploaded_data_8 = []
-    list_uploaded_data_9 = []
-    list_uploaded_data_10 = []
-    
-    table_data = None
-    list_table_data = []
     conn = None
+    list_table_data = []
 
-    json_header = None
-    json_individual = None
-    json_perusahaan = None
-    json_paramPencarian = None
-    json_dpdebitur = None
-    json_kPengurusPemilik = None
-    json_rFasilitas = None
-    json_fKreditPembiayan = None
-    json_fSuratBerharga = None
-    json_fLC = None
-    json_fGaransi = None
-    json_fFasilitasLain = None
-
-    df_kPengurusPemilik = None
-    df_temp = None
-    data_temp = None
-    df_expanded = None
-
-    # ========== CRITICAL: TASK-SCOPED IDENTITAS & NPWP ==========
-    # These must be local to prevent cross-task contamination
-    task_session_identitas = None  # Validasi identitas untuk task ini
-    task_session_npwp = None       # Validasi NPWP untuk task ini
-    
-    jenis_surat_berharga = [
-        {
-            "Jenis Surat Berharga": "Sertifikat Bank Indonesia (SBI)",
-            "Kode": "F0401"
-        },
-        {
-            "Jenis Surat Berharga": "Sertifikat Deposito Bank Indonesia (SDBI)",
-            "Kode": "F0403"
-        },
-        {
-            "Jenis Surat Berharga": "Surat Berharga Bank Indonesia (SBBI) dalam",
-            "Kode": "F0404"
-        },
-        {
-            "Jenis Surat Berharga": "Surat Perbendaharaan Negara (SPN)",
-            "Kode": "F040501"
-        },
-        {
-            "Jenis Surat Berharga": "Surat Perbendaharaan Negara Syariah",
-            "Kode": "F040502"
-        },
-        {
-            "Jenis Surat Berharga": "(SIMA)",
-            "Kode": "F0406"
-        },
-        {
-            "Jenis Surat Berharga": "Promes/Aksep",
-            "Kode": "F0408"
-        },
-        {
-            "Jenis Surat Berharga": "Wesel - Wesel Ekspor",
-            "Kode": "F040901"
-        },
-        {
-            "Jenis Surat Berharga": "(SKBDN)",
-            "Kode": "F040902"
-        },
-        {
-            "Jenis Surat Berharga": "Wesel - Lainnya",
-            "Kode": "F040999"
-        },
-        {
-            "Jenis Surat Berharga": "Surat Berharga Komersial",
-            "Kode": "F0410"
-        },
-        {
-            "Jenis Surat Berharga": "Medium Term Notes (MTN)",
-            "Kode": "F041101"
-        },
-        {
-            "Jenis Surat Berharga": "Medium Term Notes (MTN) Syariah",
-            "Kode": "F041102"
-        },
-        {
-            "Jenis Surat Berharga": "Floating Rate Notes (FRN)",
-            "Kode": "F0412"
-        },
-        {
-            "Jenis Surat Berharga": "Credit Linked Notes",
-            "Kode": "F0413"
-        },
-        {
-            "Jenis Surat Berharga": "Reksadana",
-            "Kode": "F041401"
-        },
-        {
-            "Jenis Surat Berharga": "Reksadana Syariah",
-            "Kode": "F041402"
-        },
-        {
-            "Jenis Surat Berharga": "Reksadana Dana Pendapatan Tetap",
-            "Kode": "F041403"
-        },
-        {
-            "Jenis Surat Berharga": "Obligasi Dalam rangka program rekapitalisasi",
-            "Kode": "F04150101"
-        },
-        {
-            "Jenis Surat Berharga": "Obligasi Negara (ON)",
-            "Kode": "F04150102"
-        },
-        {
-            "Jenis Surat Berharga": "Obligasi Ritel Indonesia (ORI)",
-            "Kode": "F04150103"
-        },
-        {
-            "Jenis Surat Berharga": "Obligasi Korporasi - Subordinasi",
-            "Kode": "F0415010501"
-        },
-        {
-            "Jenis Surat Berharga": "Obligasi Korporasi - Non Subordinasi",
-            "Kode": "F0415010602"
-        },
-        {
-            "Jenis Surat Berharga": "Obligasi Lainnya",
-            "Kode": "F04150199"
-        },
-        {
-            "Jenis Surat Berharga": "Sukuk Bank Indonesia",
-            "Kode": "F04150201"
-        },
-        {
-            "Jenis Surat Berharga": "Sukuk Negara",
-            "Kode": "F04150203"
-        },
-        {
-            "Jenis Surat Berharga": "Sukuk Ritel",
-            "Kode": "F04150204"
-        },
-        {
-            "Jenis Surat Berharga": "Tjarah Fixed Rate",
-            "Kode": "F04150205"
-        },
-        {
-            "Jenis Surat Berharga": "Sukuk Korporasi - Subordinasi",
-            "Kode": "F0415020601"
-        },
-        {
-            "Jenis Surat Berharga": "Sukuk Korporasi - Non Subordinasi",
-            "Kode": "F0415020602"
-        },
-        {
-            "Jenis Surat Berharga": "Project Based Sukuk (PBS)",
-            "Kode": "F04150207"
-        },
-        {
-            "Jenis Surat Berharga": "Sukuk Valas Bank Indonesia (SUVBI)",
-            "Kode": "F04150208"
-        },
-        {
-            "Jenis Surat Berharga": "Sukuk Lainnya",
-            "Kode": "F04150299"
-        },
-        {
-            "Jenis Surat Berharga": "Dana Investasi Real Estate (DIRE)",
-            "Kode": "F0416"
-        },
-        {
-            "Jenis Surat Berharga": "Efek Beragun Aset",
-            "Kode": "F041701"
-        },
-        {
-            "Jenis Surat Berharga": "Efek Beragun Aset Syariah",
-            "Kode": "F041702"
-        },
-        {
-            "Jenis Surat Berharga": "Sekuritas Rupiah Bank Indonesia (SRBI)",
-            "Kode": "F0422"
-        },
-        {
-            "Jenis Surat Berharga": "Sekuritas Valas Bank Indonesia (SVBI)",
-            "Kode": "F0423"
-        },
-        {
-            "Jenis Surat Berharga": "Surat Berharga Lainnya",
-            "Kode": "F0499"
-        }
-    ]
-
-    username = user_info['username']
-    nama_file = user_info['nama_file']
-    current_datetime = datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")[:-3]
-    total_files = len(files)
-    
-    identitas = None
-    
-    npwp = None
-    
     try:
+        # Prepare metadata
+        current_datetime = datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")[:-3]
+
+        metadata = {
+            'periodeData': 'Processing',
+            'username': user_info['username'],
+            'namaFileUpload': user_info['nama_file'],
+            'uploadDate': current_datetime
+        }
+
+        total_files = len(uploaded_files)
+
+        # Get database connection
         conn = get_db_connection()
         cur = conn.cursor()
         conn.autocommit = False
-        
+
+        # Process each file
         for idx, uploaded_file in enumerate(uploaded_files, start=1):
             progress = 10 + int(70 * (idx / total_files))
             if task_id in task_progress:
                 task_progress[task_id]['progress'] = progress
-            
-            filename = uploaded_file.filename
-            if not filename.lower().endswith('.txt'):
-                # Set error status dan stop processing
-                task_progress[task_id]['status'] = 'error'
+
+            try:
+                # Validate file
+                FileValidator.validate_file(uploaded_file)
+
+                # Decode file content
+                content = FileValidator.decode_file(uploaded_file)
+
+                # Parse JSON
+                data = FileValidator.parse_json(content)
+
+                # Validate header exists
+                if 'header' not in data:
+                    raise DataExtractionError("JSON must contain 'header' field")
+
+                # Insert header
+                insert_header_data(cur, data['header'], metadata)
+
+                # Extract debtor data
+                debtor = DebtorDataExtractor.extract_from_data(data)
+
+                # Extract posisiDataTerakhir for date formatting
+                entity = debtor['entity_data']
+                if 'posisiDataTerakhir' in entity:
+                    try:
+                        date_obj = parser.parse(entity['posisiDataTerakhir'])
+                        metadata['periodeData'] = format_date(date_obj)
+                    except:
+                        pass
+
+                # Insert entity and related data
+                insert_entity_data(cur, debtor, metadata)
+
+                # Process facilities
+                process_facilities(cur, debtor, metadata, idx)
+
+            except (ValidationError, EncodingError, JSONError, DataExtractionError) as e:
+                app.logger.warning(f"[{task_id}] File processing error: {str(e)}")
+                if task_id in task_progress:
+                    task_progress[task_id]['status'] = 'error'
                 return {
                     "error": True,
                     "error_type": "validation_error",
-                    "message": f"File {filename} must have a .txt extension",
+                    "message": str(e),
                     "redirect_url": "/upload-big-size"
                 }
-                
-            if uploaded_file.mimetype != 'text/plain':
-                # Set error status dan stop processing
-                task_progress[task_id]['status'] = 'error'
-                return {
-                    "error": True,
-                    "error_type": "validation_error", 
-                    "message": f"File {filename} must be a plain text (.txt) file",
-                    "redirect_url": "/upload-big-size"
-                }
-            
-            if uploaded_file:
-                try:
-                    encodings = ['utf-8', 'utf-16', 'latin-1', 'ascii']
-                    content = None
-                    file_content = uploaded_file.stream.read()
-                    
-                    for encoding in encodings:
-                        try:
-                            uncleaned_content = file_content.decode(encoding, errors='ignore').strip()
-                            content = re.sub(r'[^\x20-\x7E\t\r\n]', '', uncleaned_content)
-                            break  # Jika berhasil, keluar dari loop
-                        except (UnicodeDecodeError, LookupError):
-                            continue  # Jika gagal, coba encoding berikutnya
-                    
-                    if content is None or len(content) == 0:
-                        task_progress[task_id]['status'] = 'error'
-                        return {
-                            "error": True,
-                            "error_type": "validation_error",
-                            "message": f"Could not decode file {filename} with supported encodings",
-                            "redirect_url": "/upload-big-size"
-                        }
 
-                    # Parse JSON dari konten
-                    try:
-                        data = json.loads(content)
-                    except json.JSONDecodeError as e:
-                        # Set error status dan stop processing
-                        task_progress[task_id]['status'] = 'error'
-                        return {
-                            "error": True,
-                            "error_type": "validation_error",
-                            "message": f"Invalid JSON file {filename}: {str(e)}",
-                            "redirect_url": "/upload-big-size"
-                        }
-                    
-                    bulan_dict = {
-                        1: "Januari", 2: "Februari", 3: "Maret", 4: "April",
-                        5: "Mei", 6: "Juni", 7: "Juli", 8: "Agustus",
-                        9: "September", 10: "Oktober", 11: "November", 12: "Desember"
-                    }
-                    
-                    json_header = data['header']
-                    if 'perusahaan' in data and isinstance(data['perusahaan'], dict) and data['perusahaan'].get('posisiDataTerakhir'):
-                        data_perusahaan = data['perusahaan']
-                        posisiDataTerakhir = data_perusahaan['posisiDataTerakhir']
-                        json_paramPencarian = data_perusahaan.get('parameterPencarian', {})
-                        npwp = json_paramPencarian.get('npwp', '')
-                        app.logger.debug(f"[{task_id}] Get NPWP: {npwp}")
-                        
-                        # Validasi NPWP untuk sesi upload (task-scoped)
-                        if task_session_npwp is None:
-                            # File pertama - simpan NPWP sebagai referensi
-                            task_session_npwp = npwp
-                            app.logger.info(f"[{task_id}] Task session NPWP set to: {npwp}")
-                        elif npwp != task_session_npwp:
-                            error_msg = f"File yang diupload tidak konsisten. File pertama: {task_session_npwp}, File ke-{idx}: {npwp}. Pastikan semua file dalam satu sesi upload memiliki NPWP yang sama."
-                            app.logger.warning(f"[{task_id}] {error_msg}")
-                            return {
-                                "error": True,
-                                "error_type": "validation_error",
-                                "message": error_msg,
-                                "redirect_url": "/upload-big-size"
-                            }
-                    elif 'individual' in data and isinstance(data['individual'], dict) and data['individual'].get('posisiDataTerakhir'):
-                        data_individual = data['individual']
-                        posisiDataTerakhir = data_individual['posisiDataTerakhir']
-                        json_paramPencarian = data_individual.get('parameterPencarian', {})
-                        identitas = json_paramPencarian.get('noIdentitas', '')
-                        
-                        # Validasi identitas untuk sesi upload
-                        if task_session_identitas is None:
-                            # File pertama - simpan identitas sebagai referensi
-                            task_session_identitas = identitas
-                            app.logger.info(f"[{task_id}] Task session identitas set to: {identitas}")
-                        elif identitas != task_session_identitas:
-                            # File kedua dan seterusnya - bandingkan dengan identitas file pertama
-                            error_msg = f"File yang diupload tidak konsisten. File pertama: {task_session_identitas}, File ke-{idx}: {identitas}. Pastikan semua file dalam satu sesi upload memiliki Nomor Identitas yang sama."
-                            app.logger.warning(f"[{task_id}] {error_msg}")
-                            return {
-                                "error": True,
-                                "error_type": "validation_error",
-                                "message": error_msg,
-                                "redirect_url": "/upload-big-size"
-                            }
-                                
-                    date_obj = datetime.strptime(posisiDataTerakhir, "%Y%m")
-                    json_posisiDataTerakhir = f"{bulan_dict[date_obj.month]} {date_obj.year}"
-                    
-                    if json_header:
-                        try:
-                            # Buat salinan tanpa key yang tidak dibutuhkan
-                            filtered_item = {k: v for k, v in json_header.items() if k not in columns_to_remove}
-
-                            # Siapkan nama kolom tambahan
-                            base_columns = ['periodeData', 'username', 'namaFileUpload', 'uploadDate']
-                            base_values = [json_posisiDataTerakhir, username, nama_file, current_datetime]
-
-                            # Gabungkan kolom dan nilai tambahan dengan hasil filter
-                            all_columns = base_columns + list(filtered_item.keys())
-                            all_values = tuple(base_values + list(filtered_item.values()))
-
-                            # Buat string kolom dan placeholders
-                            columns = ', '.join(all_columns)
-                            placeholders = ', '.join(['?'] * len(all_columns))
-                            
-
-                            # Query insert akhir
-                            query = f"""
-                                INSERT INTO slik_header ({columns})
-                                VALUES ({placeholders})
-                            """
-
-                            cur.execute(query, all_values)
-
-                        except Exception as e:
-                            print(f"Error inserting data: {e}")
-                            traceback.print_exc()
-                            print(f"Item: {json_header}")
-                            
-                    uploaded_data = pd.DataFrame(json_header, index=[0])
-                    table_data = uploaded_data.to_html(classes="table table-striped", index=False)
-                    
-                    if 'individual' in data:
-                        
-                        json_individual = data['individual']
-                        json_paramPencarian = json_individual.get('parameterPencarian', {})
-                        json_dpdebitur = json_individual.get('dataPokokDebitur', [])
-                        json_rFasilitas = json_individual.get('ringkasanFasilitas', {})
-                        fasilitas = json_individual.get('fasilitas', {})
-                        json_fKreditPembiayan = fasilitas.get('kreditPembiayan', [])
-                        json_fLC = fasilitas.get('lc', [])
-                        json_fGaransi = fasilitas.get('garansiYgDiberikan', [])
-                        json_fFasilitasLain = fasilitas.get('fasilitasLain', [])
-                        nomor_laporan = json_individual.get('nomorLaporan')
-
-                        # Hapus key yang ada saja
-                        for key in ['dataPokokDebitur', 'parameterPencarian', 'ringkasanFasilitas', 'fasilitas']:
-                            json_individual.pop(key, None)
-
-                        uploaded_data_2 = pd.DataFrame(json_individual, index=[0]).fillna('')
-                        uploaded_data_3 = pd.DataFrame(json_paramPencarian, index=[0]).fillna('')
-                        uploaded_data_4 = pd.DataFrame(json_dpdebitur).fillna('')
-                        uploaded_data_5 = pd.DataFrame(json_rFasilitas, index=[0]).fillna('')
-                        
-                        extra = {
-                            'periodeData': json_posisiDataTerakhir,
-                            'username': user_info['username'],
-                            'namaFileUpload': user_info['nama_file'],
-                            'uploadDate': current_datetime
-                        }
-                        
-                        # Insert data ke database dengan pengecekan yang konsisten
-                        if json_individual:
-                            json_individual_clean = clean_data_for_sql(pd.DataFrame([json_individual])).to_dict('records')[0]
-                            insert_data(cur, "slik_perusahaan", json_individual_clean, columns_to_remove, extra_columns=extra)
-
-                        if json_paramPencarian:
-                            json_paramPencarian_clean = clean_data_for_sql(pd.DataFrame([json_paramPencarian])).to_dict('records')[0]
-                            insert_data(cur, "slik_parameter_pencarian", json_paramPencarian_clean, columns_to_remove, extra_columns=extra)
-
-                        if json_dpdebitur:
-                            for item in json_dpdebitur:
-                                item_clean = clean_data_for_sql(pd.DataFrame([item])).to_dict('records')[0]
-                                insert_data(cur, "slik_data_pokok_debitur", item_clean, columns_to_remove, extra_columns=extra)
-
-                        if json_rFasilitas:
-                            json_rFasilitas_clean = clean_data_for_sql(pd.DataFrame([json_rFasilitas])).to_dict('records')[0]
-                            insert_data(cur, "slik_ringkasan_fasilitas", json_rFasilitas_clean, columns_to_remove, extra_columns=extra)
-                        
-                        if len(uploaded_files) > 1:
-                        # table_data_6 = uploaded_data_6.to_html(classes="table table-striped", index=False)
-                            all_uploaded_data.append(uploaded_data_2)
-                            all_uploaded_data.append(uploaded_data_3)
-                            all_uploaded_data.append(uploaded_data_4)
-                            all_uploaded_data.append(uploaded_data_5)
-                            # all_uploaded_data.append(uploaded_data_6)
-                            
-                            for data in all_uploaded_data:
-                                table_html = data.to_html(classes="table table-striped", index=False).strip()
-                                list_table_data.append(table_html)
-                        
-                        # Fasilitas Kredit Pembiayaan
-                        if json_fKreditPembiayan:
-                            for item in json_fKreditPembiayan:
-                                item_clean = clean_data_for_sql(pd.DataFrame([item])).to_dict('records')[0]
-                                insert_data(cur, "slik_fasilitas_kredit_pembiayaan", item_clean, columns_to_remove, extra_columns=extra)
-
-                            uploaded_data_6 = pd.DataFrame(json_fKreditPembiayan)
-                            uploaded_data_6.drop(columns=[col for col in columns_to_remove if col in uploaded_data_6.columns], inplace=True)
-                            if len(uploaded_data_6) > 0:
-                                uploaded_data_6 = uploaded_data_6.assign(**{'urutanFile': idx})
-                            list_uploaded_data_6.append(uploaded_data_6)
-
-                        # Fasilitas LC
-                        if json_fLC:
-                            for item in json_fLC:
-                                item_clean = clean_data_for_sql(pd.DataFrame([item])).to_dict('records')[0]
-                                insert_data(cur, "slik_fasilitas_lc", item_clean, columns_to_remove, extra_columns=extra)
-
-                            uploaded_data_7 = pd.DataFrame(json_fLC)
-                            uploaded_data_7.drop(columns=[col for col in columns_to_remove if col in uploaded_data_7.columns], inplace=True)
-                            if len(uploaded_data_7) > 0:
-                                uploaded_data_7 = uploaded_data_7.assign(**{'urutanFile': idx})
-                            list_uploaded_data_7.append(uploaded_data_7)
-
-                        # Fasilitas Garansi
-                        if json_fGaransi:
-                            for item in json_fGaransi:
-                                item_clean = clean_data_for_sql(pd.DataFrame([item])).to_dict('records')[0]
-                                insert_data(cur, "slik_fasilitas_garansi", item_clean, columns_to_remove, extra_columns=extra)
-
-                            uploaded_data_8 = pd.DataFrame(json_fGaransi)
-                            uploaded_data_8.drop(columns=[col for col in columns_to_remove if col in uploaded_data_8.columns], inplace=True)
-                            if len(uploaded_data_8) > 0:
-                                uploaded_data_8 = uploaded_data_8.assign(**{'urutanFile': idx})
-                            list_uploaded_data_8.append(uploaded_data_8)
-
-                        # Fasilitas Lainnya
-                        if json_fFasilitasLain:
-                            for item in json_fFasilitasLain:
-                                item_clean = clean_data_for_sql(pd.DataFrame([item])).to_dict('records')[0]
-                                insert_data(cur, "slik_fasilitas_lainnya", item_clean, columns_to_remove, extra_columns=extra)
-
-                            uploaded_data_9 = pd.DataFrame(json_fFasilitasLain)
-                            uploaded_data_9.drop(columns=[col for col in columns_to_remove if col in uploaded_data_9.columns], inplace=True)
-                            if len(uploaded_data_9) > 0:
-                                uploaded_data_9 = uploaded_data_9.assign(**{'urutanFile': idx})
-                            list_uploaded_data_9.append(uploaded_data_9)
-                            
-                        # Set session data availability
-                        if has_request_context():
-                            session['data_available'] = True
-
-                    elif 'perusahaan' in data:
-                        
-                        json_perusahaan = data['perusahaan']
-                        json_paramPencarian = json_perusahaan.get('parameterPencarian', {})
-                        json_dpdebitur = json_perusahaan.get('dataPokokDebitur', [])
-                        json_rFasilitas = json_perusahaan.get('ringkasanFasilitas', {})
-                        fasilitas = json_perusahaan.get('fasilitas', {})
-                        
-                        json_fKreditPembiayan = fasilitas.get('kreditPembiayan', [])
-                        json_fSuratBerharga = fasilitas.get('suratBerharga', [])
-                        json_fLC = fasilitas.get('lc', [])
-                        json_fGaransi = fasilitas.get('garansiYgDiberikan', [])
-                        json_fFasilitasLain = fasilitas.get('fasilitasLain', [])
-                        json_kPengurusPemilik = json_perusahaan.get('kelompokPengurusPemilik', None)
-                        nomor_laporan = json_perusahaan.get('nomorLaporan')
-
-                        # Hapus key yang ada saja
-                        for key in ['dataPokokDebitur', 'parameterPencarian', 'ringkasanFasilitas', 'fasilitas', 'kelompokPengurusPemilik']:
-                            json_perusahaan.pop(key, None)
-                        
-                        uploaded_data_2 = pd.DataFrame(json_perusahaan, index=[0]).fillna('')
-                        uploaded_data_3 = pd.DataFrame(json_paramPencarian, index=[0]).fillna('')
-                        uploaded_data_4 = pd.DataFrame(json_dpdebitur).fillna('')
-                        uploaded_data_5 = pd.DataFrame(json_rFasilitas, index=[0]).fillna('')
-                        
-                        extra = {
-                            'periodeData': json_posisiDataTerakhir,
-                            'username': user_info['username'],
-                            'namaFileUpload': user_info['nama_file'],
-                            'uploadDate': current_datetime
-                        }
-                        
-                        if json_perusahaan:
-                            json_perusahaan_clean = clean_data_for_sql(pd.DataFrame([json_perusahaan])).to_dict('records')[0]
-                            insert_data(cur, "slik_perusahaan", {
-                                "nomorLaporan": json_perusahaan_clean.get("nomorLaporan"),
-                                "posisiDataTerakhir": json_perusahaan_clean.get("posisiDataTerakhir"),
-                                "tanggalPermintaan": json_perusahaan_clean.get("tanggalPermintaan")
-                            }, extra_columns=extra)
-
-                        if json_paramPencarian:
-                            json_paramPencarian_clean = clean_data_for_sql(pd.DataFrame([json_paramPencarian])).to_dict('records')[0]
-                            insert_data(cur, "slik_parameter_pencarian", json_paramPencarian_clean, columns_to_remove, extra_columns=extra)
-
-                        if json_dpdebitur:
-                            for item in json_dpdebitur:
-                                item_clean = clean_data_for_sql(pd.DataFrame([item])).to_dict('records')[0]
-                                insert_data(cur, "slik_data_pokok_debitur", item_clean, columns_to_remove, extra_columns=extra)
-
-                        if json_kPengurusPemilik:
-                            for kelompok in json_kPengurusPemilik:
-                                kelompok_clean = clean_data_for_sql(pd.DataFrame([kelompok])).to_dict('records')[0]
-                                for pengurus in kelompok["pengurusPemilik"]:
-                                    pengurus_clean = clean_data_for_sql(pd.DataFrame([pengurus])).to_dict('records')[0]
-                                    full_item = {
-                                        "kodeLJK": kelompok_clean["kodeLJK"],
-                                        "namaLJK": kelompok_clean["namaLJK"],
-                                        **pengurus_clean
-                                    }
-                                    insert_data(cur, "slik_kelompok_pengurus_pemilik", full_item, columns_to_remove, extra_columns=extra)
-
-                        if json_rFasilitas:
-                            json_rFasilitas_clean = clean_data_for_sql(pd.DataFrame([json_rFasilitas])).to_dict('records')[0]
-                            insert_data(cur, "slik_ringkasan_fasilitas", json_rFasilitas_clean, columns_to_remove, extra_columns=extra)
-                            
-                        if len(uploaded_files) > 1:
-                            all_uploaded_data.append(uploaded_data_2)
-                            all_uploaded_data.append(uploaded_data_3)
-                            all_uploaded_data.append(uploaded_data_4)
-                            all_uploaded_data.append(uploaded_data_5)
-                            
-                            for data in all_uploaded_data:
-                                table_html = data.to_html(classes="table table-striped", index=False).strip()
-                                list_table_data.append(table_html)
-                        
-                        if json_fKreditPembiayan:
-                            for item in json_fKreditPembiayan:
-                                item_clean = clean_data_for_sql(pd.DataFrame([item])).to_dict('records')[0]
-                                insert_data(cur, "slik_fasilitas_kredit_pembiayaan", item_clean, columns_to_remove, extra_columns=extra)
-
-                            uploaded_data_6 = pd.DataFrame(json_fKreditPembiayan)
-                            uploaded_data_6.drop(columns=[col for col in columns_to_remove if col in uploaded_data_6.columns], inplace=True)
-                            if len(uploaded_data_6) > 0:
-                                uploaded_data_6 = uploaded_data_6.assign(**{'urutanFile': idx})
-                            list_uploaded_data_6.append(uploaded_data_6)
-
-                        # Fasilitas LC
-                        if json_fLC:
-                            for item in json_fLC:
-                                item_clean = clean_data_for_sql(pd.DataFrame([item])).to_dict('records')[0]
-                                insert_data(cur, "slik_fasilitas_lc", item_clean, columns_to_remove, extra_columns=extra)
-
-                            uploaded_data_7 = pd.DataFrame(json_fLC)
-                            uploaded_data_7.drop(columns=[col for col in columns_to_remove if col in uploaded_data_7.columns], inplace=True)
-                            if len(uploaded_data_7) > 0:
-                                uploaded_data_7 = uploaded_data_7.assign(**{'urutanFile': idx})
-                            list_uploaded_data_7.append(uploaded_data_7)
-
-                        # Fasilitas Garansi
-                        if json_fGaransi:
-                            for item in json_fGaransi:
-                                item_clean = clean_data_for_sql(pd.DataFrame([item])).to_dict('records')[0]
-                                insert_data(cur, "slik_fasilitas_garansi", item_clean, columns_to_remove, extra_columns=extra)
-
-                            uploaded_data_8 = pd.DataFrame(json_fGaransi)
-                            uploaded_data_8.drop(columns=[col for col in columns_to_remove if col in uploaded_data_8.columns], inplace=True)
-                            if len(uploaded_data_8) > 0:
-                                uploaded_data_8 = uploaded_data_8.assign(**{'urutanFile': idx})
-                            list_uploaded_data_8.append(uploaded_data_8)
-
-                        # Fasilitas Lainnya
-                        if json_fFasilitasLain:
-                            for item in json_fFasilitasLain:
-                                item_clean = clean_data_for_sql(pd.DataFrame([item])).to_dict('records')[0]
-                                insert_data(cur, "slik_fasilitas_lainnya", item_clean, columns_to_remove, extra_columns=extra)
-
-                            uploaded_data_9 = pd.DataFrame(json_fFasilitasLain)
-                            uploaded_data_9.drop(columns=[col for col in columns_to_remove if col in uploaded_data_9.columns], inplace=True)
-                            if len(uploaded_data_9) > 0:
-                                uploaded_data_9 = uploaded_data_9.assign(**{'urutanFile': idx})
-                            list_uploaded_data_9.append(uploaded_data_9)
-
-                        # Surat Berharga
-                        if json_fSuratBerharga:
-                            for item in json_fSuratBerharga:
-                                item_clean = clean_data_for_sql(pd.DataFrame([item])).to_dict('records')[0]
-                                insert_data(cur, "slik_fasilitas_surat_berharga", item_clean, columns_to_remove, extra_columns=extra)
-
-                            uploaded_data_10 = pd.DataFrame(json_fSuratBerharga)
-                            uploaded_data_10.drop(columns=[col for col in columns_to_remove if col in uploaded_data_10.columns], inplace=True)
-                            if len(uploaded_data_10) > 0:
-                                uploaded_data_10 = uploaded_data_10.assign(**{'urutanFile': idx})
-                            list_uploaded_data_10.append(uploaded_data_10)      
-                                            
-                        if json_kPengurusPemilik:
-                            df_kPengurusPemilik = pd.DataFrame(json_kPengurusPemilik) 
-                            data_temp = {'kodeLJK': ['1', '2', '3'], 'namaLJK': ['A', 'B', 'C'], 'pengurusPemilik': ['X', 'Y', 'Z']}
-                            df_temp = pd.DataFrame(data_temp)
-                            df_expanded = df_temp.head(0)
-
-                            for row in df_kPengurusPemilik.itertuples(index=False):
-                                for x in row.pengurusPemilik:
-                                    df_expanded.loc[len(df_expanded)] = [row.kodeLJK, row.namaLJK, x]
-                        
-                            df_expanded = df_expanded.join(pd.json_normalize(df_expanded.pop('pengurusPemilik')))
-
-                            uploaded_data_11 = df_expanded
-                    if has_request_context():
-                        session['data_available'] = True
-                    
-                except Exception as e:
-                    app.logger.error(f"[{task_id}] Error processing file {filename}: {str(e)}")
-                    return {
-                        "error": True,
-                        "error_type": "system_error",
-                        "message": f"Error processing file {filename}: {str(e)}",
-                        "redirect_url": "/upload-big-size"
-                    }
-            else:
-                # task_progress[task_id]['status'] = 'error'
-                return {
-                    "error": True,
-                    "error_type": "validation_error",
-                    "message": "Please upload a valid Text file",
-                    "redirect_url": "/upload-big-size"
-                }
-        
-        task_progress[task_id]['progress'] = 90
-        
-        if len(list_uploaded_data_6) > 0:
-            missing_ljk = [i for i, df in enumerate(list_uploaded_data_6) if 'ljk' not in df.columns]
-            if not missing_ljk:
-                uploaded_data_4_dedup = uploaded_data_4.drop_duplicates(subset=['pelapor', 'pelaporKet'])
-                combined_data_6 = pd.concat(list_uploaded_data_6, ignore_index=True)
-                merged_fKP = combined_data_6.merge(
-                    uploaded_data_4,
-                    left_on=['ljk', 'ljkKet'],
-                    right_on=['pelapor', 'pelaporKet'],
-                    how='left'
-                )
-                
-                if 'npwp' in merged_fKP.columns and 'noIdentitas' in merged_fKP.columns:
-                    if 'individual' in data:
-                        # Untuk individual: prioritas noIdentitas, fallback ke npwp
-                        merged_fKP['npwp'] = merged_fKP.apply(
-                            lambda row: row['noIdentitas'] if pd.notna(row['noIdentitas']) and str(row['noIdentitas']).strip() != '' 
-                                    else (row['npwp'] if pd.notna(row['npwp']) and str(row['npwp']).strip() != '' else None),
-                            axis=1
-                        )
-                    elif 'perusahaan' in data:
-                        # Untuk perusahaan: prioritas npwp, fallback ke noIdentitas
-                        merged_fKP['npwp'] = merged_fKP.apply(
-                            lambda row: row['npwp'] if pd.notna(row['npwp']) and str(row['npwp']).strip() != '' 
-                                    else (row['noIdentitas'] if pd.notna(row['noIdentitas']) and str(row['noIdentitas']).strip() != '' else None),
-                            axis=1
-                        )
-                elif 'noIdentitas' in merged_fKP.columns and 'npwp' not in merged_fKP.columns:
-                    # Jika hanya ada noIdentitas, rename ke npwp
-                    merged_fKP = merged_fKP.rename(columns={'noIdentitas': 'npwp'})
-                
-                # ACTIVE FACILITY (Kondisi == '00')
-                active_fKP = merged_fKP[merged_fKP['kondisi'].isin(['00', '03', '13', '16'])]
-            
-                if not active_fKP.empty:
-                    # Daftar kolom yang dibutuhkan
-                    columns = [
-                        'namaDebitur', 'npwp', 'alamat', 'ljkKet',
-                        'jenisKreditPembiayaanKet', 'jenisPenggunaanKet', 'plafon',
-                        'bakiDebet', 'tunggakanPokok', 'tunggakanBunga', 'denda',
-                        'jumlahHariTunggakan', 'kualitas', 'kualitasKet', 'tahunBulan24', 'urutanFile'
-                    ]
-
-                    # Tambahkan kolom opsional jika tersedia
-                    if 'tglAktaPendirian' in active_fKP.columns:
-                        columns.insert(2, 'tglAktaPendirian')
-                    elif 'tanggalLahir' in active_fKP.columns:
-                        base_columns.insert(2, 'tanggalLahir')
-                        
-                    if 'valutaKode' in active_fKP.columns:
-                        columns.insert(12, 'valutaKode')
-
-                    # Filter kolom yang ada
-                    available_columns = [col for col in columns if col in active_fKP.columns]
-                    active_facility_1 = active_fKP[available_columns].copy()
-                    active_facility_1 = clean_data_for_sql(active_facility_1)
-                    
-                    # Tambahkan kolom metadata
-                    active_facility_1['periodeData'] = json_posisiDataTerakhir
-                    active_facility_1['username'] = username
-                    active_facility_1['namaFileUpload'] = nama_file
-                    active_facility_1['uploadDate'] = current_datetime
-                    
-                    # Rename dict untuk tampilan HTML
-                    rename_dict = {
-                        'namaDebitur': 'Nama Debitur/Calon Debitur',
-                        'npwp': 'Nomor Identitas',
-                        'alamat': 'Alamat',
-                        'ljkKet': 'Kreditur/Pelapor',
-                        'jenisKreditPembiayaanKet': 'Jenis Kredit/Pembiayaan',
-                        'jenisPenggunaanKet': 'Jenis Penggunaan',
-                        'plafon': 'Plafon',
-                        'bakiDebet': 'Oustanding/Baki Debet',
-                        'tunggakanPokok': 'Tunggakan Pokok',
-                        'tunggakanBunga': 'Tunggakan Bunga',
-                        'denda': 'Denda',
-                        'jumlahHariTunggakan': 'Hari Keterlambatan',
-                        'kualitas': 'Kode Kolektibilitas Saat ini',
-                        'kualitasKet': 'Kolektibilitas Saat ini',
-                        'tahunBulan24': 'Periode Pelaporan Terakhir',
-                        'urutanFile': 'File ke'
-                    }
-                    if 'tglAktaPendirian' in active_fKP.columns:
-                        rename_dict['tglAktaPendirian'] = 'Tanggal Pendirian'
-                    elif 'tanggalLahir' in active_fKP.columns:
-                        rename_dict['tanggalLahir'] = 'Tanggal Lahir'
-
-                    
-                    if 'valutaKode' in active_fKP.columns:
-                        rename_dict['valutaKode'] = 'Valuta'
-                    
-                    # === Persiapkan data summary ===
-                    summary_columns = [
-                        'periodeData', 'username', 'namaFileUpload', 'uploadDate',
-                        'namaDebitur', 'nomorLaporan', 'nomorIdentitas', 'kreditur',
-                        'jenisPembiayaan', 'kodeKolektibilitas', 'kolektibilitas'
-                    ]
-
-                    # Buat dictionary untuk pemetaan kolom
-                    summary_map = {
-                        'periodeData': 'periodeData', 
-                        'username': 'username',
-                        'namaFileUpload': 'namaFileUpload', 
-                        'uploadDate': 'uploadDate',
-                        'namaDebitur': 'namaDebitur', 
-                        'nomorLaporan': None,
-                        'nomorIdentitas': 'npwp', 
-                        'kreditur': 'ljkKet',
-                        'jenisPembiayaan': 'jenisKreditPembiayaanKet', 
-                        'kodeKolektibilitas': 'kualitas',
-                        'kolektibilitas': 'kualitasKet'
-                    }
-                    
-                    # Buat DataFrame summary baru
-                    summary_data = pd.DataFrame()
-                    for target_col, source_col in summary_map.items():
-                        if source_col is None:
-                            if target_col == 'nomorLaporan':
-                                summary_data[target_col] = nomor_laporan
-                        elif source_col in active_facility_1.columns:
-                            summary_data[target_col] = active_facility_1[source_col]
-                        else:
-                            summary_data[target_col] = None
-                    
-                    # Konversi NaN ke None untuk semua DataFrame
-                    summary_data = clean_data_for_sql(summary_data)
-                    
-                    # Insert data summary
-                    try:
-                        summary_columns_sql = ', '.join(summary_columns)
-                        summary_placeholders = ', '.join(['?'] * len(summary_columns))
-                        summary_query = f"""
-                            INSERT INTO slik_summary_fasilitas_aktif ({summary_columns_sql})
-                            VALUES ({summary_placeholders})
-                        """
-                        
-                        summary_values = list(summary_data.itertuples(index=False, name=None))
-                        if summary_values:
-                            print(f"Inserting {len(summary_values)} records into slik_summary_fasilitas_aktif")
-                            cur.executemany(summary_query, summary_values)
-                            print("Data summary berhasil di-insert!")
-                        else:
-                            print("Tidak ada data summary untuk di-insert!")
-                    except Exception as e:
-                        print(f"Error saat insert data summary: {str(e)}")
-                    
-                    # Insert ke tabel fasilitas aktif
-                    try:
-                        columns_af = ', '.join(active_facility_1.columns)
-                        placeholders = ', '.join(['?'] * len(active_facility_1.columns))
-                        query = f"""
-                            INSERT INTO slik_fasilitas_aktif_kredit_pembiayaan ({columns_af})
-                            VALUES ({placeholders})
-                        """
-                        
-                        data_insert = list(active_facility_1.itertuples(index=False, name=None))  # ← GANTI NAMA
-                        if data_insert:  # ← GANTI NAMA
-                            cur.executemany(query, data_insert)  # ← GANTI NAMA
-                            print("Data aktif berhasil di-insert!")
-                        else:
-                            print("Data fasilitas aktif kosong!")
-                    except Exception as e:
-                        print(f"Error saat insert data aktif: {str(e)}")
-
-                    # Persiapkan data untuk tabel HTML
-                    active_facility_display = active_facility_1.copy()
-                    active_facility_display = active_facility_display.rename(columns=rename_dict)
-                    active_facility_display.insert(1, 'Nomor Laporan', nomor_laporan)
-                    active_facility_display = active_facility_display.reset_index(names='No')
-                    active_facility_display['No'] = active_facility_display.index + 1
-                    active_facility_display = active_facility_display.drop(columns=['periodeData', 'username', 'namaFileUpload', 'uploadDate'], errors='ignore')
-
-                # CLOSED FACILITY (Kondisi == '02')
-                closed_fKP = merged_fKP[merged_fKP['kondisi'].isin(['01', '02', '04', '05', '06', '07', '08', '09', '12', '17'])]
-                columns_closed = [
-                    'namaDebitur', 'npwp', 'alamat', 'ljkKet',
-                    'jenisKreditPembiayaanKet', 'jenisPenggunaanKet', 'plafon',
-                    'bakiDebet', 'tunggakanPokok', 'tunggakanBunga', 'denda',
-                    'jumlahHariTunggakan', 'kualitas', 'kualitasKet', 'tahunBulan24', 'urutanFile'
-                ]
-                
-                if 'npwp' not in closed_fKP.columns and 'noIdentitas' in closed_fKP.columns:
-                    closed_fKP = closed_fKP.rename(columns={'noIdentitas': 'npwp'})
-                elif 'identitas' in closed_fKP.columns and 'npwp' not in closed_fKP.columns:
-                    closed_fKP = closed_fKP.rename(columns={'identitas': 'npwp'})
-
-                if 'tglAktaPendirian' in closed_fKP.columns:
-                    columns_closed.insert(2, 'tglAktaPendirian')
-                elif 'tanggalLahir' in closed_fKP.columns:    
-                    columns_closed.insert(2, 'tanggalLahir')
-                    
-                if 'valutaKode' in closed_fKP.columns:
-                    columns_closed.insert(12, 'valutaKode')  # Fixed here - was using 'columns' instead of 'columns_closed'
-
-                available_columns_closed = [col for col in columns_closed if col in closed_fKP.columns]
-                closed_facility_1 = closed_fKP[available_columns_closed].copy()
-                closed_facility_1 = clean_data_for_sql(closed_facility_1)
-                rename_dict_closed = {
-                    'namaDebitur': 'Nama Debitur/Calon Debitur',
-                    'npwp': 'Nomor Identitas',
-                    'alamat': 'Alamat',
-                    'ljkKet': 'Kreditur/Pelapor',
-                    'jenisKreditPembiayaanKet': 'Jenis Kredit/Pembiayaan',
-                    'jenisPenggunaanKet': 'Jenis Penggunaan',
-                    'plafon': 'Plafon',
-                    'bakiDebet': 'Oustanding/Baki Debet',
-                    'tunggakanPokok': 'Tunggakan Pokok',
-                    'tunggakanBunga': 'Tunggakan Bunga',
-                    'denda': 'Denda',
-                    'jumlahHariTunggakan': 'Hari Keterlambatan',
-                    'kualitas': 'Kode Kolektibilitas Saat ini',
-                    'kualitasKet': 'Kolektibilitas Saat ini',
-                    'tahunBulan24': 'Periode Pelaporan Terakhir',
-                    'urutanFile': 'File ke'
-                }
-
-                if 'tglAktaPendirian' in closed_fKP.columns:
-                    rename_dict_closed['tglAktaPendirian'] = 'Tanggal Pendirian'
-                elif 'tanggalLahir' in closed_fKP.columns:
-                    rename_dict_closed['tanggalLahir'] = 'Tanggal Lahir'
-                    
-                if 'valutaKode' in closed_fKP.columns:
-                    rename_dict_closed['valutaKode'] = 'Valuta'  # Fixed here - was using 'rename_dict' instead of 'rename_dict_closed'
-                    
-                if 'tanggalLahir' in closed_facility_1.columns:
-                    closed_facility_1 = closed_facility_1.rename(columns={'tanggalLahir': 'tglAktaPendirian'})
-                
-                closed_facility_1['periodeData'] = json_posisiDataTerakhir
-                closed_facility_1['username'] = username
-                closed_facility_1['namaFileUpload'] = nama_file
-                closed_facility_1['uploadDate'] = current_datetime
-                
-                # Ambil nama kolom dari DataFrame
-                columns_cf = ', '.join(closed_facility_1.columns)  # Changed variable name to avoid conflict
-
-                # Placeholder SQL Server pakai '?'
-                placeholders = ', '.join(['?'] * len(closed_facility_1.columns))
-
-                # Buat query insert
-                query = f"""
-                    INSERT INTO slik_fasilitas_lunas_kredit_pembiayaan ({columns_cf})
-                    VALUES ({placeholders})
-                """
-                # Ubah DataFrame ke list of tuple tanpa index
-                data_closed = list(closed_facility_1.itertuples(index=False, name=None))  # ← GANTI NAMA
-
-                # Jalankan batch insert
-                if data_closed:  # ← GANTI NAMA
-                    cur.executemany(query, data_closed)  # ← GANTI NAMA
-                else:
-                    print("Data kosong!")
-                
-                closed_facility_1 = closed_facility_1.rename(columns=rename_dict_closed)
-                closed_facility_1.insert(1, 'Nomor Laporan', nomor_laporan, allow_duplicates=False)  # Added this line to match active_facility_1 treatment
-                closed_facility_1 = closed_facility_1.reset_index(names='No')
-                closed_facility_1['No'] = closed_facility_1.index + 1
-                closed_facility_1 = closed_facility_1.drop(columns=['periodeData', 'username', 'namaFileUpload', 'uploadDate'], errors='ignore')
-        
-        if len(list_uploaded_data_7) > 0:
-            # Periksa apakah semua DataFrame dalam list memiliki kolom 'ljk'
-            missing_ljk = [i for i, df in enumerate(list_uploaded_data_7) if 'ljk' not in df.columns]
-            if not missing_ljk:
-                # Proses data umum
-                def process_data(df_filtered, table_name, summary_table=None):
-                    # Kolom dasar yang dibutuhkan
-                    base_columns = [
-                        'namaDebitur', 'npwp', 'alamat',
-                        'ljkKet', 'jenisLcKet', 'tujuanLcKet', 'plafon', 'nominalLc',
-                        'tanggalWanPrestasi', 'kualitas', 'kualitasKet',
-                        'tahunBulan24', 'urutanFile'
-                    ]
-                    
-                    if 'tanggalLahir' in df_filtered.columns:
-                        df_filtered = df_filtered.rename(columns={'tanggalLahir': 'tglAktaPendirian'})
-                    
-                    if 'tglAktaPendirian' in df_filtered.columns:
-                        base_columns.insert(2, 'tglAktaPendirian')
-                    
-                    # Tambahkan kolom 'valuta' jika tersedia
-                    if 'valuta' in df_filtered.columns:
-                        base_columns.insert(9, 'valuta')
-
-                    # Siapkan DataFrame untuk disimpan ke database
-                    available_cols = [col for col in base_columns if col in df_filtered.columns]
-                    result_df = df_filtered[available_cols].copy()
-                    result_df = clean_data_for_sql(result_df)
-                
-                    result_df['periodeData'] = json_posisiDataTerakhir
-                    result_df['username'] = username
-                    result_df['namaFileUpload'] = nama_file
-                    result_df['uploadDate'] = current_datetime
-                    
-                    # Insert ke database
-                    if not result_df.empty:
-                        columns = ', '.join(result_df.columns)
-                        placeholders = ', '.join(['?'] * len(result_df.columns))
-                        query = f"INSERT INTO {table_name} ({columns}) VALUES ({placeholders})"
-                        data_insert = list(result_df.itertuples(index=False, name=None))
-                        cur.executemany(query, data_insert)
-                    
-                    # Tambahkan ke tabel summary jika diperlukan
-                    if summary_table and not result_df.empty:
-                        summary_data = result_df.copy()
-                        summary_data = clean_data_for_sql(summary_data)
-                        summary_data['nomorLaporan'] = nomor_laporan
-                        summary_data.rename(columns={
-                            'namaDebitur': 'namaDebitur',
-                            'npwp': 'nomorIdentitas',
-                            'ljkKet': 'kreditur',
-                            'jenisLcKet': 'jenisPembiayaan',
-                            'kualitas': 'kodeKolektibilitas',
-                            'kualitasKet': 'kolektibilitas'
-                        }, inplace=True)
-                        
-                        summary_columns = [
-                            'periodeData', 'username', 'namaFileUpload', 'uploadDate',
-                            'namaDebitur', 'nomorLaporan', 'nomorIdentitas',
-                            'kreditur', 'jenisPembiayaan', 'kodeKolektibilitas', 'kolektibilitas'
-                        ]
-                        
-                        summary_df = summary_data[summary_columns]
-                        summary_query = f"""
-                            INSERT INTO {summary_table} ({', '.join(summary_columns)})
-                            VALUES ({', '.join(['?'] * len(summary_columns))})
-                        """
-                        summary_tuples = list(summary_df.itertuples(index=False, name=None))
-                        cur.executemany(summary_query, summary_tuples)
-                    
-                    # Format data untuk HTML display
-                    column_rename_map = {
-                        'namaDebitur': 'Nama Debitur/Calon Debitur',
-                        'npwp': 'Nomor Identitas',
-                        'tglAktaPendirian': 'Tanggal Lahir/Pendirian',
-                        'alamat': 'Alamat',
-                        'ljkKet': 'Kreditur/Pelapor',
-                        'jenisLcKet': 'Jenis L/C',
-                        'tujuanLcKet': 'Tujuan L/C',
-                        'plafon': 'Plafon',
-                        'nominalLc': 'Oustanding/Baki Debet',
-                        'valuta': 'Valuta',
-                        'tanggalWanPrestasi': 'Tanggal Wan prestasi',
-                        'kualitas': 'Kode Kolektibilitas Saat ini',
-                        'kualitasKet': 'Kolektibilitas Saat ini',
-                        'tahunBulan24': 'Periode Pelaporan Terakhir',
-                        'urutanFile': 'File ke'
-                    }
-                    
-                    display_df = result_df.rename(columns=column_rename_map)
-                    if summary_table:  # Hanya tambahkan nomor laporan jika ini adalah fasilitas aktif
-                        display_df.insert(1, 'Nomor Laporan', nomor_laporan)
-                    display_df.reset_index(drop=True, inplace=True)
-                    display_df.insert(0, 'No', range(1, len(display_df) + 1))
-                    display_df = display_df.drop(columns=['periodeData', 'username', 'namaFileUpload', 'uploadDate'], errors='ignore')
-                    
-                    return display_df.to_html(classes="table table-striped", index=False)
-                
-                # Deduplicate dan gabungkan data
-                uploaded_data_4_dedup = uploaded_data_4.drop_duplicates(subset=['pelapor', 'pelaporKet'])
-                combined_data_7 = pd.concat(list_uploaded_data_7, ignore_index=True)
-                merged_fLC = combined_data_7.merge(
-                    uploaded_data_4_dedup,
-                    left_on=['ljk', 'ljkKet'],
-                    right_on=['pelapor', 'pelaporKet'],
-                    how='left'
-                )
-                
-                if 'npwp' in merged_fLC.columns and 'noIdentitas' in merged_fLC.columns:
-                    if 'individual' in data:
-                        # Untuk individual: prioritas noIdentitas, fallback ke npwp
-                        merged_fLC['npwp'] = merged_fLC.apply(
-                            lambda row: row['noIdentitas'] if pd.notna(row['noIdentitas']) and str(row['noIdentitas']).strip() != '' 
-                                    else (row['npwp'] if pd.notna(row['npwp']) and str(row['npwp']).strip() != '' else None),
-                            axis=1
-                        )
-                    elif 'perusahaan' in data:
-                        # Untuk perusahaan: prioritas npwp, fallback ke noIdentitas
-                        merged_fLC['npwp'] = merged_fLC.apply(
-                            lambda row: row['npwp'] if pd.notna(row['npwp']) and str(row['npwp']).strip() != '' 
-                                    else (row['noIdentitas'] if pd.notna(row['noIdentitas']) and str(row['noIdentitas']).strip() != '' else None),
-                            axis=1
-                        )
-                elif 'noIdentitas' in merged_fLC.columns and 'npwp' not in merged_fLC.columns:
-                    # Jika hanya ada noIdentitas, rename ke npwp
-                    merged_fLC = merged_fLC.rename(columns={'noIdentitas': 'npwp'})
-                
-                # Proses fasilitas aktif
-                active_fLC = merged_fLC[merged_fLC['kondisi'].isin(['00', '03', '13', '16'])]
-                process_data(
-                    active_fLC, 
-                    'slik_fasilitas_aktif_lc', 
-                    'slik_summary_fasilitas_aktif'
-                )
-                
-                # Proses fasilitas lunas
-                closed_fLC = merged_fLC[merged_fLC['kondisi'].isin(['01', '02', '04', '05', '06', '07', '08', '09', '12', '17'])]
-                process_data(
-                    closed_fLC, 
-                    'slik_fasilitas_lunas_lc'
-                )
-                    
-        if len(list_uploaded_data_8) > 0:
-            missing_ljk = [i for i, df in enumerate(list_uploaded_data_8) if 'ljk' not in df.columns]
-            if not missing_ljk:
-                # Fungsi umum untuk memproses dan menyimpan data
-                def process_guarantee_data(df_filtered, table_name, is_active=False):
-                    # Kolom dasar yang dibutuhkan
-                    base_columns = [
-                        'namaDebitur', 'npwp', 'alamat',
-                        'ljkKet', 'jenisGaransiKet', 'tujuanGaransiKet', 'plafon',
-                        'nominalBg', 'tanggalWanPrestasi', 'kualitas',
-                        'kualitasKet', 'tahunBulan24', 'urutanFile'
-                    ]
-                    
-                    if 'tanggalLahir' in df_filtered.columns:
-                        df_filtered = df_filtered.rename(columns={'tanggalLahir': 'tglAktaPendirian'})
-                    elif 'tglAktaPendirian' in df_filtered.columns:
-                        base_columns.insert(2, 'tglAktaPendirian')
-                    
-                    # Tambahkan kolom valuta jika tersedia (dengan penanganan nama kolom yang berbeda)
-                    valuta_column = 'kodeValuta' if 'kodeValuta' in df_filtered.columns else 'valutaKode'
-                    if valuta_column in df_filtered.columns:
-                        base_columns.insert(9, valuta_column)
-                    
-                    # Siapkan DataFrame untuk disimpan ke database
-                    available_cols = [c for c in base_columns if c in df_filtered.columns]
-                    result_df = df_filtered[available_cols].copy()
-                    result_df = clean_data_for_sql(result_df)
-                    
-                    result_df['periodeData'] = json_posisiDataTerakhir
-                    result_df['username'] = username
-                    result_df['namaFileUpload'] = nama_file
-                    result_df['uploadDate'] = current_datetime
-                    
-                    # Insert ke database
-                    if not result_df.empty:
-                        columns = ', '.join(result_df.columns)
-                        placeholders = ', '.join(['?'] * len(result_df.columns))
-                        query = f"INSERT INTO {table_name} ({columns}) VALUES ({placeholders})"
-                        data_insert = list(result_df.itertuples(index=False, name=None))
-                        cur.executemany(query, data_insert)
-                    else:
-                        print("Data kosong!")
-                    
-                    # Jika aktif, tambahkan ke tabel summary
-                    if is_active and not result_df.empty:
-                        summary_data = result_df[[
-                            'namaDebitur', 'npwp', 'ljkKet', 'jenisGaransiKet', 'kualitas', 'kualitasKet'
-                        ]].copy()
-                        summary_data = clean_data_for_sql(summary_data)
-                        
-                        summary_data['periodeData'] = json_posisiDataTerakhir
-                        summary_data['username'] = username
-                        summary_data['namaFileUpload'] = nama_file
-                        summary_data['uploadDate'] = current_datetime
-                        summary_data['nomorLaporan'] = nomor_laporan
-                        
-                        summary_data = summary_data.rename(columns={
-                            'namaDebitur': 'namaDebitur',
-                            'npwp': 'nomorIdentitas',
-                            'ljkKet': 'kreditur',
-                            'jenisGaransiKet': 'jenisPembiayaan',
-                            'kualitas': 'kodeKolektibilitas',
-                            'kualitasKet': 'kolektibilitas'
-                        })
-                        
-                        summary_columns = [
-                            'periodeData', 'username', 'namaFileUpload', 'uploadDate',
-                            'namaDebitur', 'nomorLaporan', 'nomorIdentitas',
-                            'kreditur', 'jenisPembiayaan', 'kodeKolektibilitas', 'kolektibilitas'
-                        ]
-                        
-                        summary_df = summary_data[summary_columns]
-                        summary_query = f"""
-                            INSERT INTO slik_summary_fasilitas_aktif ({', '.join(summary_columns)})
-                            VALUES ({', '.join(['?'] * len(summary_columns))})
-                        """
-                        summary_tuples = list(summary_df.itertuples(index=False, name=None))
-                        
-                        if summary_tuples:
-                            cur.executemany(summary_query, summary_tuples)
-                    
-                    # Format data untuk HTML display
-                    column_rename_map = {
-                        'namaDebitur': 'Nama Debitur/Calon Debitur',
-                        'npwp': 'Nomor Identitas',
-                        'tglAktaPendirian': 'Tanggal Lahir/Pendirian',
-                        'alamat': 'Alamat',
-                        'ljkKet': 'Kreditur/Pelapor',
-                        'jenisGaransiKet': 'Jenis Garansi',
-                        'tujuanGaransiKet': 'Tujuan Garansi',
-                        'plafon': 'Plafon',
-                        'nominalBg': 'Oustanding/Baki Debet',
-                        'kodeValuta': 'Valuta',
-                        'valutaKode': 'Valuta',
-                        'tanggalWanPrestasi': 'Tanggal Wan Prestasi',
-                        'kualitas': 'Kode Kolektibilitas Saat ini',
-                        'kualitasKet': 'Kolektibilitas Saat ini',
-                        'tahunBulan24': 'Periode Pelaporan Terakhir',
-                        'urutanFile': 'File ke'
-                    }
-                    
-                    display_df = result_df.rename(columns=column_rename_map)
-                    display_df.reset_index(drop=True, inplace=True)
-                    
-                    # Tambahkan Nomor Laporan untuk fasilitas aktif
-                    if is_active:
-                        display_df.insert(1, 'Nomor Laporan', nomor_laporan)
-                    
-                    # Tambahkan nomor urut
-                    display_df.insert(0, 'No', range(1, len(display_df) + 1))
-                    
-                    # Hapus kolom internal
-                    display_df = display_df.drop(columns=['periodeData', 'username', 'namaFileUpload', 'uploadDate'], errors='ignore')
-                    
-                    return display_df.to_html(classes="table table-striped", index=False)
-                
-                # Persiapan data
-                uploaded_data_4_dedup = uploaded_data_4.drop_duplicates(subset=['pelapor', 'pelaporKet'])
-                combined_data_8 = pd.concat(list_uploaded_data_8, ignore_index=True)
-                merged_fGar = combined_data_8.merge(
-                    uploaded_data_4_dedup,
-                    left_on=['ljk', 'ljkKet'],
-                    right_on=['pelapor', 'pelaporKet'],
-                    how='left'
-                )
-                
-                if 'npwp' in merged_fGar.columns and 'noIdentitas' in merged_fGar.columns:
-                    if 'individual' in data:
-                        # Untuk individual: prioritas noIdentitas, fallback ke npwp
-                        merged_fGar['npwp'] = merged_fGar.apply(
-                            lambda row: row['noIdentitas'] if pd.notna(row['noIdentitas']) and str(row['noIdentitas']).strip() != '' 
-                                    else (row['npwp'] if pd.notna(row['npwp']) and str(row['npwp']).strip() != '' else None),
-                            axis=1
-                        )
-                    elif 'perusahaan' in data:
-                        # Untuk perusahaan: prioritas npwp, fallback ke noIdentitas
-                        merged_fGar['npwp'] = merged_fGar.apply(
-                            lambda row: row['npwp'] if pd.notna(row['npwp']) and str(row['npwp']).strip() != '' 
-                                    else (row['noIdentitas'] if pd.notna(row['noIdentitas']) and str(row['noIdentitas']).strip() != '' else None),
-                            axis=1
-                        )
-                elif 'noIdentitas' in merged_fGar.columns and 'npwp' not in merged_fGar.columns:
-                    # Jika hanya ada noIdentitas, rename ke npwp
-                    merged_fGar = merged_fGar.rename(columns={'noIdentitas': 'npwp'})
-                
-                # Proses fasilitas aktif
-                active_fGar = merged_fGar[merged_fGar['kodeKondisi'].isin(['00', '03', '13', '16'])]
-                process_guarantee_data(
-                    active_fGar, 
-                    'slik_fasilitas_aktif_bank_garansi',
-                    is_active=True
-                )
-                
-                # Proses fasilitas lunas
-                closed_fGar = merged_fGar[merged_fGar['kodeKondisi'].isin(['01', '02', '04', '05', '06', '07', '08', '09', '12', '17'])]
-                process_guarantee_data(
-                    closed_fGar, 
-                    'slik_fasilitas_lunas_bank_garansi'
-                )
-                    
-        if len(list_uploaded_data_9) > 0:
-            missing_ljk = [i for i, df in enumerate(list_uploaded_data_9) if 'ljk' not in df.columns]
-            if not missing_ljk:
-                # Fungsi umum untuk memproses dan menyimpan data fasilitas lainnya
-                def process_other_facility(df_filtered, table_name, is_active=False):
-                    # Kolom dasar yang dibutuhkan
-                    base_columns = [
-                        'namaDebitur', 'npwp', 'alamat',
-                        'ljkKet', 'jenisFasilitasKet', 'nominalJumlahKwajibanIDR',
-                        'jumlahHariTunggakan', 'kualitas',
-                        'kualitasKet', 'tahunBulan24', 'urutanFile'
-                    ]
-                    
-                    if 'tanggalLahir' in df_filtered.columns:
-                        df_filtered = df_filtered.rename(columns={'tanggalLahir': 'tglAktaPendirian'})
-                    if 'tglAktaPendirian' in df_filtered.columns:
-                        base_columns.insert(2, 'tglAktaPendirian')
-                    
-                    # Tambahkan kolom valuta jika tersedia
-                    if 'kodeValuta' in df_filtered.columns:
-                        base_columns.insert(7, 'kodeValuta')
-                    
-                    # Siapkan DataFrame untuk disimpan ke database
-                    available_cols = [c for c in base_columns if c in df_filtered.columns]
-                    result_df = df_filtered[available_cols].copy()
-                    result_df = clean_data_for_sql(result_df)
-                    
-                    # Tambahkan kolom metadata
-                    metadata_columns = {
-                        'periodeData': json_posisiDataTerakhir,
-                        'username': username,
-                        'namaFileUpload': nama_file,
-                        'uploadDate': current_datetime
-                    }
-                    
-                    for col, val in metadata_columns.items():
-                        result_df[col] = val
-                    
-                    # Insert ke database utama jika ada data
-                    if not result_df.empty:
-                        columns = ', '.join(result_df.columns)
-                        placeholders = ', '.join(['?'] * len(result_df.columns))
-                        query = f"INSERT INTO {table_name} ({columns}) VALUES ({placeholders})"
-                        data_insert = list(result_df.itertuples(index=False, name=None))
-                        cur.executemany(query, data_insert)
-                    else:
-                        print("Data kosong!")
-                    
-                    # Insert ke tabel summary jika fasilitas aktif
-                    if is_active and not result_df.empty:
-                        # Kolom yang dibutuhkan untuk summary
-                        summary_base = [
-                            'namaDebitur', 'npwp', 'ljkKet', 'jenisFasilitasKet', 'kualitas', 'kualitasKet'
-                        ]
-                        
-                        summary_data = result_df[summary_base].copy()
-                        summary_data = clean_data_for_sql(summary_data)
-                        
-                        # Tambah metadata dan nomor laporan
-                        for col, val in metadata_columns.items():
-                            summary_data[col] = val
-                        summary_data['nomorLaporan'] = nomor_laporan
-                        
-                        # Rename kolom sesuai struktur tabel summary
-                        summary_mapping = {
-                            'npwp': 'nomorIdentitas',
-                            'ljkKet': 'kreditur',
-                            'jenisFasilitasKet': 'jenisPembiayaan',
-                            'kualitas': 'kodeKolektibilitas',
-                            'kualitasKet': 'kolektibilitas'
-                        }
-                        summary_data = summary_data.rename(columns=summary_mapping)
-                        
-                        # Tentukan urutan kolom
-                        summary_columns = [
-                            'periodeData', 'username', 'namaFileUpload', 'uploadDate',
-                            'namaDebitur', 'nomorLaporan', 'nomorIdentitas',
-                            'kreditur', 'jenisPembiayaan', 'kodeKolektibilitas', 'kolektibilitas'
-                        ]
-                        
-                        summary_df = summary_data[summary_columns]
-                        
-                        # Buat query insert
-                        summary_query = f"""
-                            INSERT INTO slik_summary_fasilitas_aktif ({', '.join(summary_columns)})
-                            VALUES ({', '.join(['?'] * len(summary_columns))})
-                        """
-                        summary_tuples = list(summary_df.itertuples(index=False, name=None))
-                        
-                        if summary_tuples:
-                            cur.executemany(summary_query, summary_tuples)
-                    
-                    # Format data untuk tampilan HTML
-                    column_rename_map = {
-                        'namaDebitur': 'Nama Debitur/Calon Debitur',
-                        'npwp': 'Nomor Identitas',
-                        'tglAktaPendirian': 'Tanggal Lahir/Pendirian',
-                        'alamat': 'Alamat',
-                        'ljkKet': 'Kreditur/Pelapor',
-                        'jenisFasilitasKet': 'Jenis Fasilitas',
-                        'nominalJumlahKwajibanIDR': 'Oustanding/Baki Debet',
-                        'kodeValuta': 'Valuta',
-                        'jumlahHariTunggakan': 'Hari Keterlambatan',
-                        'kualitas': 'Kode Kolektibilitas Saat ini',
-                        'kualitasKet': 'Kolektibilitas Saat ini',
-                        'tahunBulan24': 'Periode Pelaporan Terakhir',
-                        'urutanFile': 'File ke'
-                    }
-                    
-                    display_df = result_df.rename(columns=column_rename_map)
-                    display_df.reset_index(drop=True, inplace=True)
-                    
-                    # Tambahkan Nomor Laporan jika fasilitas aktif
-                    if is_active:
-                        display_df.insert(1, 'Nomor Laporan', nomor_laporan)
-                    
-                    # Tambahkan nomor urut
-                    display_df.insert(0, 'No', range(1, len(display_df) + 1))
-                    
-                    # Hapus kolom metadata
-                    display_df = display_df.drop(columns=list(metadata_columns.keys()), errors='ignore')
-                    
-                    return display_df.to_html(classes="table table-striped", index=False)
-                
-                # Persiapan data
-                uploaded_data_4_dedup = uploaded_data_4.drop_duplicates(subset=['pelapor', 'pelaporKet'])
-                combined_data_9 = pd.concat(list_uploaded_data_9, ignore_index=True)
-                merged_fLain = combined_data_9.merge(
-                    uploaded_data_4_dedup,
-                    left_on=['ljk', 'ljkKet'],
-                    right_on=['pelapor', 'pelaporKet'],
-                    how='left'
-                )
-                
-                if 'npwp' in merged_fLain.columns and 'noIdentitas' in merged_fLain.columns:
-                    if 'individual' in data:
-                        # Untuk individual: prioritas noIdentitas, fallback ke npwp
-                        merged_fLain['npwp'] = merged_fLain.apply(
-                            lambda row: row['noIdentitas'] if pd.notna(row['noIdentitas']) and str(row['noIdentitas']).strip() != '' 
-                                    else (row['npwp'] if pd.notna(row['npwp']) and str(row['npwp']).strip() != '' else None),
-                            axis=1
-                        )
-                    elif 'perusahaan' in data:
-                        # Untuk perusahaan: prioritas npwp, fallback ke noIdentitas
-                        merged_fLain['npwp'] = merged_fLain.apply(
-                            lambda row: row['npwp'] if pd.notna(row['npwp']) and str(row['npwp']).strip() != '' 
-                                    else (row['noIdentitas'] if pd.notna(row['noIdentitas']) and str(row['noIdentitas']).strip() != '' else None),
-                            axis=1
-                        )
-                elif 'noIdentitas' in merged_fLain.columns and 'npwp' not in merged_fLain.columns:
-                    # Jika hanya ada noIdentitas, rename ke npwp
-                    merged_fLain = merged_fLain.rename(columns={'noIdentitas': 'npwp'})
-                
-                # Proses fasilitas aktif
-                active_fLain = merged_fLain[merged_fLain['kodeKondisi'].isin(['00', '03', '13', '16'])]
-                process_other_facility(
-                    active_fLain, 
-                    'slik_fasilitas_aktif_lainnya',
-                    is_active=True
-                )
-                
-                # Proses fasilitas lunas
-                closed_fLain = merged_fLain[merged_fLain['kodeKondisi'].isin(['01', '02', '04', '05', '06', '07', '08', '09', '12', '17'])]
-                process_other_facility(
-                    closed_fLain, 
-                    'slik_fasilitas_lunas_lainnya'
-                )
-                
-        if len(list_uploaded_data_10) > 0:
-            missing_ljk = [i for i, df in enumerate(list_uploaded_data_10) if 'ljk' not in df.columns]
-            if not missing_ljk:
-                # 1. Data preparation
-                uploaded_data_4_dedup = uploaded_data_4.drop_duplicates(subset=['pelapor', 'pelaporKet'])
-                combined_data_10 = pd.concat(list_uploaded_data_10, ignore_index=True)
-                merged_fSB = combined_data_10.merge(
-                    uploaded_data_4_dedup,
-                    left_on=['ljk', 'ljkKet'],
-                    right_on=['pelapor', 'pelaporKet'],
-                    how='left'
-                )
-                
-                if 'npwp' in merged_fSB.columns and 'noIdentitas' in merged_fSB.columns:
-                    if 'individual' in data:
-                        # Untuk individual: prioritas noIdentitas, fallback ke npwp
-                        merged_fSB['npwp'] = merged_fSB.apply(
-                            lambda row: row['noIdentitas'] if pd.notna(row['noIdentitas']) and str(row['noIdentitas']).strip() != '' 
-                                    else (row['npwp'] if pd.notna(row['npwp']) and str(row['npwp']).strip() != '' else None),
-                            axis=1
-                        )
-                    elif 'perusahaan' in data:
-                        # Untuk perusahaan: prioritas npwp, fallback ke noIdentitas
-                        merged_fSB['npwp'] = merged_fSB.apply(
-                            lambda row: row['npwp'] if pd.notna(row['npwp']) and str(row['npwp']).strip() != '' 
-                                    else (row['noIdentitas'] if pd.notna(row['noIdentitas']) and str(row['noIdentitas']).strip() != '' else None),
-                            axis=1
-                        )
-                elif 'noIdentitas' in merged_fSB.columns and 'npwp' not in merged_fSB.columns:
-                    # Jika hanya ada noIdentitas, rename ke npwp
-                    merged_fSB = merged_fSB.rename(columns={'noIdentitas': 'npwp'})
-                
-                # 2. Definisi pemetaan nama kolom untuk output
-                column_rename_map = {
-                    'namaDebitur': 'Nama Debitur/Calon Debitur',
-                    'npwp': 'Nomor Identitas',
-                    'tglAktaPendirian': 'Tanggal Pendirian',
-                    'tanggalLahir': 'Tanggal Lahir',
-                    'alamat': 'Alamat',
-                    'ljkKet': 'Kreditur/Pelapor',
-                    'jenisSuratBerharga': 'Jenis Surat Berharga',
-                    'nilaiPasar': 'Nilai Pasar',
-                    'nilaiPerolehan': 'Nilai Perolehan',
-                    'nominalSb': 'Outstanding/Baki Debet',
-                    'jumlahHariTunggakan': 'Hari Keterlambatan',
-                    'kodeValuta': 'Valuta',
-                    'kualitas': 'Kode Kolektibilitas Saat ini',
-                    'kualitasKet': 'Kolektibilitas Saat ini',
-                    'tahunBulan24': 'Periode Pelaporan Terakhir',
-                    'urutanFile': 'File ke'
-                }
-                
-                # 3. Pemisahan data berdasarkan kondisi
-                active_fSB = merged_fSB[merged_fSB['kondisi'].isin(['00', '03', '13', '16'])]
-                closed_fSB = merged_fSB[merged_fSB['kondisi'].isin(['01', '02', '04', '05', '06', '07', '08', '09', '12', '17'])]
-                
-                # 4. Map kode jenis surat berharga ke deskripsi
-                data_df = pd.DataFrame(jenis_surat_berharga)
-                kode_to_jenis = data_df.set_index('Kode')['Jenis Surat Berharga'].to_dict()
-                
-                # 5. Definisi kolom dasar untuk kedua jenis data
-                base_columns = [
-                    'namaDebitur', 'npwp', 'alamat', 'ljkKet',
-                    'jenisSuratBerharga', 'nilaiPasar', 'nilaiPerolehan',
-                    'nominalSb', 'jumlahHariTunggakan', 'kualitas',
-                    'kualitasKet', 'tahunBulan24', 'urutanFile'
-                ]
-                
-                # Cek apakah kodeValuta harus ditambahkan ke kolom
-                columns_with_valuta = base_columns.copy()
-                
-                if 'tanggalLahir' in merged_fSB.columns:
-                    merged_fSB = merged_fSB.rename(columns={'tanggalLahir': 'tglAktaPendirian'})
-                if 'tglAktaPendirian' in merged_fSB.columns:
-                    columns_with_valuta.insert(2, 'tglAktaPendirian')
-
-                
-                if 'kodeValuta' in merged_fSB.columns:
-                    columns_with_valuta.insert(9, 'kodeValuta')  # Sisipkan setelah nominalSb
-                
-                # 6. Function untuk memproses dan menyimpan data
-                def process_facility_data(df, columns, table_name):
-                    # Map jenis surat berharga
-                    df['jenisSuratBerharga'] = df['jenisSuratBerharga'].map(
-                        lambda kode: kode_to_jenis.get(kode, kode)
-                    )
-                    
-                    # Ambil data sesuai kolom yang dibutuhkan
-                    available_cols = [c for c in columns if c in df.columns]
-                    facility_data = df[available_cols].copy()
-                    facility_data = clean_data_for_sql(facility_data)
-                    
-                    # Tambahkan kolom informasi
-                    facility_data['periodeData'] = json_posisiDataTerakhir
-                    facility_data['username'] = username
-                    facility_data['namaFileUpload'] = nama_file
-                    facility_data['uploadDate'] = current_datetime
-                    
-                    # Insert ke database
-                    columns_db = ', '.join(facility_data.columns)
-                    placeholders = ', '.join(['?'] * len(facility_data.columns))
-                    
-                    query = f"""
-                        INSERT INTO {table_name} ({columns_db})
-                        VALUES ({placeholders})
-                    """
-                    
-                    data = list(facility_data.itertuples(index=False, name=None))
-                    if data:
-                        cur.executemany(query, data)
-                    
-                    # Format data untuk output HTML
-                    output_data = facility_data.rename(columns=column_rename_map)
-                    output_data = output_data.drop(columns=['periodeData', 'username', 'namaFileUpload', 'uploadDate'], errors='ignore')
-                    
-                    # Tambah nomor
-                    output_data.reset_index(drop=True, inplace=True)
-                    output_data.insert(0, 'No', output_data.index + 1)
-                    
-                    if table_name == 'slik_fasilitas_aktif_surat_berharga':
-                        output_data.insert(1, 'Nomor Laporan', nomor_laporan, allow_duplicates=False)
-                        
-                    return facility_data
-                
-                # 7. Proses data untuk active facilities
-                active_facility_5 = process_facility_data( 
-                    active_fSB, 
-                    columns_with_valuta, 
-                    'slik_fasilitas_aktif_surat_berharga'
-                )
-                
-                # 8. Proses summary data untuk active facilities
-                summary_columns = [
-                    'namaDebitur', 'npwp', 'ljkKet', 'jenisSuratBerharga', 'kualitas', 'kualitasKet'
-                ]
-                
-                if active_facility_5.shape[0] > 0:
-                    summary_data = active_facility_5[summary_columns].copy()
-                    summary_data = clean_data_for_sql(summary_data)
-                    summary_data['periodeData'] = json_posisiDataTerakhir
-                    summary_data['username'] = username
-                    summary_data['namaFileUpload'] = nama_file
-                    summary_data['uploadDate'] = current_datetime
-                    summary_data['nomorLaporan'] = nomor_laporan
-                    
-                    # Rename kolom untuk summary
-                    summary_rename = {
-                        'namaDebitur': 'namaDebitur',
-                        'npwp': 'nomorIdentitas',
-                        'ljkKet': 'kreditur',
-                        'jenisSuratBerharga': 'jenisPembiayaan',
-                        'kualitas': 'kodeKolektibilitas',
-                        'kualitasKet': 'kolektibilitas'
-                    }
-                    summary_data = summary_data.rename(columns=summary_rename)
-                    
-                    # Definisi urutan kolom
-                    summary_columns_ordered = [
-                        'periodeData', 'username', 'namaFileUpload', 'uploadDate',
-                        'namaDebitur', 'nomorLaporan', 'nomorIdentitas',
-                        'kreditur', 'jenisPembiayaan', 'kodeKolektibilitas', 'kolektibilitas'
-                    ]
-                    
-                    summary_data = summary_data[summary_columns_ordered]
-                    
-                    # Insert ke database
-                    summary_query = f"""
-                        INSERT INTO slik_summary_fasilitas_aktif ({', '.join(summary_columns_ordered)})
-                        VALUES ({', '.join(['?'] * len(summary_columns_ordered))})
-                    """
-                    
-                    summary_values = list(summary_data.itertuples(index=False, name=None))
-                    if summary_values:
-                        cur.executemany(summary_query, summary_values)
-                
-                # 9. Proses data untuk closed facilities
-                closed_facility_5 = process_facility_data(
-                    closed_fSB, 
-                    columns_with_valuta, 
-                    'slik_fasilitas_lunas_surat_berharga'
-                )
-            
-        # Update progress to 100% (completed)
+        # Commit all changes
         conn.commit()
-        if task_id in task_progress:
-            task_progress[task_id].update({
-                'progress': 100,
-                'status': 'completed',
-                'completed_at': datetime.now().isoformat(),
-                'message': 'Upload berhasil diproses'
-            })
-        
-        # PERBAIKAN: Store result dengan flag untuk stop polling
-        task_results[task_id] = {
-            "status": "success",
-            "completed": True,
-            "redirect_url": "/upload-success",  # atau URL tujuan setelah selesai
-            "data": list_table_data,
-            "message": "File berhasil diproses"
-        }
-        
-        # Log completion
+        task_progress[task_id]['progress'] = 100
+        task_progress[task_id]['status'] = 'completed'
+
+        # Update task results
+        if task_id in task_results:
+            task_results[task_id] = {
+                "status": "success",
+                "completed": True,
+                "redirect_url": "/upload-success",
+                "data": list_table_data,
+                "message": "File berhasil diproses"
+            }
+
         app.logger.info(f"Task {task_id} completed successfully")
-        
-        # Return all processed data
+
+        # Return success response
         return {
-            "table_data": table_data,
             "list_table_data": list_table_data,
         }
+
     except Exception as e:
-        # PERBAIKAN: Update task progress untuk error state
+        # Update progress on error
         if task_id in task_progress:
             task_progress[task_id].update({
                 'progress': 0,
                 'status': 'error',
-                'completed_at': datetime.now().isoformat(),
                 'error_message': str(e),
                 'message': f'Error processing file: {str(e)}'
             })
-        
-        # PERBAIKAN: Store error result dengan flag untuk stop polling
-        task_results[task_id] = {
-            "status": "error",
-            "completed": True,
+
+        # Update task results
+        if task_id in task_results:
+            task_results[task_id] = {
+                "status": "error",
+                "completed": True,
+                "error": True,
+                "error_type": "system_error",
+                "message": f"Error processing file: {str(e)}",
+                "redirect_url": "/upload-big-size"
+            }
+
+        # Rollback
+        if conn:
+            conn.rollback()
+
+        # Log error
+        app.logger.error(f"[{task_id}] Error processing file: {str(e)}")
+
+        # Return error response
+        return {
             "error": True,
             "error_type": "system_error",
             "message": f"Error processing file: {str(e)}",
             "redirect_url": "/upload-big-size"
         }
-        
-        # Rollback database changes
-        if conn:
-            conn.rollback()
-        
-        # Log error
-        app.logger.error(f"[{task_id}] Error processing file: {str(e)}")
-        
-        # Return error response
-        return {
-            "error": True,
-            "error_type": "system_error", 
-            "message": f"Error processing file: {str(e)}",
-            "redirect_url": "/upload-big-size"
-        }
+
     finally:
-        # PERBAIKAN: Pastikan connection ditutup
+        # Close connection
         if conn:
             conn.close()
+
+
+# Helper functions for refactored process_uploaded_files
+def insert_header_data(cursor, header, extra_columns):
+    """Insert header data into slik_header table"""
+    if not header:
+        return
+
+    try:
+        filtered_item = {k: v for k, v in header.items() if k not in Config.COLUMNS_TO_REMOVE}
+
+        base_columns = ['periodeData', 'username', 'namaFileUpload', 'uploadDate']
+        base_values = [
+            extra_columns['periodeData'],
+            extra_columns['username'],
+            extra_columns['namaFileUpload'],
+            extra_columns['uploadDate']
+        ]
+
+        all_columns = base_columns + list(filtered_item.keys())
+        all_values = tuple(base_values + list(filtered_item.values()))
+
+        columns = ', '.join(all_columns)
+        placeholders = ', '.join(['?'] * len(all_columns))
+        query = f"INSERT INTO slik_header ({columns}) VALUES ({placeholders})"
+
+        cursor.execute(query, all_values)
+    except Exception as e:
+        app.logger.error(f"Error inserting header data: {str(e)}")
+        raise
+
+
+def insert_entity_data(cursor, debtor, extra_columns):
+    """Insert debtor entity data (individual or perusahaan)"""
+    entity_type = debtor['entity_type']
+    entity_data = debtor['entity_data'].copy()
+    search_params = debtor['search_params']
+    debtor_data_list = debtor['debtor_data']
+    facility_summary = debtor['facility_summary']
+    management = debtor.get('management')
+
+    for key in ['dataPokokDebitur', 'parameterPencarian', 'ringkasanFasilitas', 'fasilitas', 'kelompokPengurusPemilik']:
+        entity_data.pop(key, None)
+
+    if entity_data:
+        entity_df = pd.DataFrame([entity_data])
+        entity_clean = clean_data_for_sql(entity_df).to_dict('records')[0]
+
+        if entity_type == 'perusahaan':
+            filtered_entity = {
+                "nomorLaporan": entity_clean.get("nomorLaporan"),
+                "posisiDataTerakhir": entity_clean.get("posisiDataTerakhir"),
+                "tanggalPermintaan": entity_clean.get("tanggalPermintaan")
+            }
+            insert_data(cursor, "slik_perusahaan", filtered_entity, extra_columns=extra_columns)
+        else:
+            insert_data(cursor, "slik_perusahaan", entity_clean, Config.COLUMNS_TO_REMOVE, extra_columns=extra_columns)
+
+    if search_params:
+        search_df = pd.DataFrame([search_params])
+        search_clean = clean_data_for_sql(search_df).to_dict('records')[0]
+        insert_data(cursor, "slik_parameter_pencarian", search_clean, Config.COLUMNS_TO_REMOVE, extra_columns=extra_columns)
+
+    if debtor_data_list:
+        for item in debtor_data_list:
+            item_df = pd.DataFrame([item])
+            item_clean = clean_data_for_sql(item_df).to_dict('records')[0]
+            insert_data(cursor, "slik_data_pokok_debitur", item_clean, Config.COLUMNS_TO_REMOVE, extra_columns=extra_columns)
+
+    if facility_summary:
+        summary_df = pd.DataFrame([facility_summary])
+        summary_clean = clean_data_for_sql(summary_df).to_dict('records')[0]
+        insert_data(cursor, "slik_ringkasan_fasilitas", summary_clean, Config.COLUMNS_TO_REMOVE, extra_columns=extra_columns)
+
+    if management and entity_type == 'perusahaan':
+        for kelompok in management:
+            kelompok_df = pd.DataFrame([kelompok])
+            kelompok_clean = clean_data_for_sql(kelompok_df).to_dict('records')[0]
+
+            for pengurus in kelompok.get("pengurusPemilik", []):
+                pengurus_df = pd.DataFrame([pengurus])
+                pengurus_clean = clean_data_for_sql(pengurus_df).to_dict('records')[0]
+
+                full_item = {
+                    "kodeLJK": kelompok_clean.get("kodeLJK"),
+                    "namaLJK": kelompok_clean.get("namaLJK"),
+                    **pengurus_clean
+                }
+                insert_data(cursor, "slik_kelompok_pengurus_pemilik", full_item, Config.COLUMNS_TO_REMOVE, extra_columns=extra_columns)
+
+
+def process_facilities(cursor, debtor, extra_columns, file_index):
+    """Process all facilities for debtor"""
+    facilities = debtor['facilities']
+    entity_type = debtor['entity_type']
+    debtor_data_list = debtor['debtor_data']
+
+    if debtor_data_list:
+        debtor_df = pd.DataFrame(debtor_data_list).drop_duplicates(subset=['pelapor', 'pelaporKet'])
+    else:
+        debtor_df = pd.DataFrame()
+
+    for facility_type, facility_data in facilities.items():
+        if not facility_data:
+            continue
+
+        try:
+            facility_df = FacilityDataProcessor.process_facility(
+                cursor=cursor,
+                facility_type=facility_type,
+                facility_data=facility_data,
+                extra_columns=extra_columns,
+                columns_to_remove=Config.COLUMNS_TO_REMOVE,
+                urutan_file=file_index
+            )
+
+            if facility_df is None or facility_df.empty:
+                continue
+
+            if not debtor_df.empty and 'ljk' in facility_df.columns:
+                merged_df = facility_df.merge(
+                    debtor_df,
+                    left_on=['ljk', 'ljkKet'],
+                    right_on=['pelapor', 'pelaporKet'],
+                    how='left'
+                )
+                facility_df = merge_npwp_columns(merged_df, entity_type)
+
+            if not facility_df.empty:
+                FacilityStatusProcessor.process(
+                    cursor=cursor,
+                    merged_data=facility_df,
+                    facility_type=facility_type,
+                    status='active',
+                    extra_columns=extra_columns,
+                    nomor_laporan=debtor['nomor_laporan'],
+                    columns_to_remove=Config.COLUMNS_TO_REMOVE
+                )
+
+                FacilityStatusProcessor.process(
+                    cursor=cursor,
+                    merged_data=facility_df,
+                    facility_type=facility_type,
+                    status='closed',
+                    extra_columns=extra_columns,
+                    nomor_laporan=None,
+                    columns_to_remove=Config.COLUMNS_TO_REMOVE
+                )
+
+        except Exception as e:
+            app.logger.error(f"Error processing {facility_type} facilities: {str(e)}")
+            raise
 
 # Daftar tabel yang akan diekspor
 tables = [
