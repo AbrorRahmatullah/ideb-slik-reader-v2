@@ -369,6 +369,124 @@ def save_file_metadata_to_db_flask(periodeData, namaFileUpload, uploadFolderPath
         logger.error(f"Error saving to DB: {e}")
         return False
 
+# --- Helper functions for file validation ---
+def validate_and_prepare_files(task_id, files, upload_folder_path):
+    """
+    Validate uploaded files and prepare FileStorage objects.
+    Returns: (success, uploaded_files, error_msg)
+    """
+    uploaded_files = []
+    try:
+        for file_data in files:
+            filename = secure_filename(file_data['filename'])
+            mimetype = file_data.get('mimetype', 'text/plain')
+
+            if not is_allowed_file(filename, mimetype):
+                error_msg = f"File {filename} bukan .txt atau tipe MIME salah."
+                return False, [], error_msg
+
+            save_file_to_local(file_data['content'], filename, upload_folder_path)
+
+            uploaded_files.append(FileStorage(
+                stream=BytesIO(file_data['content']),
+                filename=filename,
+                name='file',
+                content_type=mimetype
+            ))
+
+        return True, uploaded_files, None
+    except Exception as e:
+        error_msg = f"Error preparing files: {str(e)}"
+        app.logger.error(f"[{task_id}] {error_msg}")
+        return False, [], error_msg
+
+
+def validate_file_metadata(task_id, uploaded_files, upload_folder_path):
+    """
+    Validate file metadata (encoding, JSON parsing, identitas consistency).
+    Returns: (success, periode_data, error_msg)
+    """
+    session_npwp = None
+    session_identitas = None
+    periode_data = None
+
+    try:
+        for idx, uploaded_file in enumerate(uploaded_files):
+            file_progress = 8 + int(7 * ((idx + 1) / len(uploaded_files)))
+            update_task_progress(
+                task_id,
+                file_progress,
+                'processing',
+                f'Memvalidasi file {idx + 1} dari {len(uploaded_files)}...'
+            )
+
+            file_content = uploaded_file.stream.read()
+            file_processed = False
+
+            for encoding in ['utf-8', 'latin-1', 'utf-16', 'ascii']:
+                try:
+                    content = re.sub(r'[^\x20-\x7E\t\r\n]', '', file_content.decode(encoding))
+                    data = json.loads(content)
+
+                    if 'perusahaan' in data:
+                        obj = data['perusahaan']
+                        ident_key = 'npwp'
+                    elif 'individual' in data:
+                        obj = data['individual']
+                        ident_key = 'noIdentitas'
+                    else:
+                        continue
+
+                    posisi = obj.get('posisiDataTerakhir', '')
+                    ident = obj.get('parameterPencarian', {}).get(ident_key, '')
+
+                    if not posisi or not ident:
+                        return False, None, f"File {uploaded_file.filename} tidak memiliki data posisi atau identitas."
+
+                    # Validate NPWP consistency
+                    if ident_key == 'npwp':
+                        if session_npwp is None:
+                            session_npwp = ident
+                        elif session_npwp != ident:
+                            return False, None, f"NPWP file ke-{idx+1} ({ident}) tidak konsisten dengan file pertama ({session_npwp})."
+                    else:
+                        # Validate Identitas consistency
+                        if session_identitas is None:
+                            session_identitas = ident
+                        elif session_identitas != ident:
+                            return False, None, f"Identitas file ke-{idx+1} ({ident}) tidak konsisten dengan file pertama ({session_identitas})."
+
+                    # Parse periode data from posisi
+                    date_obj = datetime.strptime(posisi, "%Y%m")
+                    periode_data = f"{MONTH_NAMES[date_obj.month]} {date_obj.year}"
+
+                    # Update metadata dengan thread-safe
+                    with task_progress_lock:
+                        if task_id in task_progress and 'temp_metadata' in task_progress[task_id]:
+                            task_progress[task_id]['temp_metadata']['periodeData'] = periode_data
+
+                    file_processed = True
+                    break
+
+                except (json.JSONDecodeError, ValueError, Exception):
+                    continue
+
+            # Reset stream position for next file
+            uploaded_file.stream.seek(0)
+
+            if not file_processed:
+                return False, None, f"Gagal memproses file: {uploaded_file.filename}"
+
+        if not periode_data:
+            return False, None, "Tidak dapat mengekstrak periode data dari file."
+
+        return True, periode_data, None
+
+    except Exception as e:
+        error_msg = f"Error validating metadata: {str(e)}"
+        app.logger.error(f"[{task_id}] {error_msg}")
+        return False, None, error_msg
+
 # --- Background Worker ---
 def process_files_worker():
     """
@@ -414,193 +532,41 @@ def process_files_worker():
             session_npwp = None
             session_identitas = None
 
-            # ✅ PERBAIKAN 3: Update progress dengan helper function
+            # ✅ PERBAIKAN 3: Validate and prepare files using helper function
             update_task_progress(task_id, 5, 'processing', 'Memvalidasi file...')
 
-            # Prepare uploaded files
-            for file_data in files:
-                filename = secure_filename(file_data['filename'])
-                mimetype = file_data.get('mimetype', 'text/plain')
-                
-                if not is_allowed_file(filename, mimetype):
-                    error_msg = f"File {filename} bukan .txt atau tipe MIME salah."
-                    
-                    # ✅ PERBAIKAN: Gunakan update_task_progress
-                    update_task_progress(task_id, 0, 'error', error_msg)
-                    
-                    task_results[task_id] = {
-                        'status': 'error',
-                        'message': error_msg,
-                        'error_type': 'validation_error',
-                        'completed': True,
-                        'redirect_url': '/upload-big-size'
-                    }
-                    
-                    # Cleanup dan return
-                    if upload_folder_path and os.path.exists(upload_folder_path):
-                        shutil.rmtree(upload_folder_path)
-                    
-                    mark_task_error(task_id)
-                    task_queue.task_done()
-                    return
+            success, uploaded_files, error_msg = validate_and_prepare_files(task_id, files, upload_folder_path)
+            if not success:
+                update_task_progress(task_id, 0, 'error', error_msg)
+                task_results[task_id] = {
+                    'status': 'error',
+                    'message': error_msg,
+                    'error_type': 'validation_error',
+                    'completed': True,
+                    'redirect_url': '/upload-big-size'
+                }
+                if upload_folder_path and os.path.exists(upload_folder_path):
+                    shutil.rmtree(upload_folder_path)
+                mark_task_error(task_id)
+                task_queue.task_done()
+                return
 
-                save_file_to_local(file_data['content'], filename, upload_folder_path)
-
-                uploaded_files.append(FileStorage(
-                    stream=BytesIO(file_data['content']),
-                    filename=filename,
-                    name='file',
-                    content_type=mimetype
-                ))
-
-            # ✅ PERBAIKAN 4: Update progress per validation stage
+            # ✅ PERBAIKAN 4: Validate file metadata using helper function
             update_task_progress(task_id, 8, 'processing', f'Memvalidasi {len(uploaded_files)} file...')
 
-            # Loop untuk validasi semua file dulu
-            for idx, uploaded_file in enumerate(uploaded_files):
-                # ✅ Update progress per file
-                file_progress = 8 + int(7 * ((idx + 1) / len(uploaded_files)))
-                update_task_progress(
-                    task_id, 
-                    file_progress, 
-                    'processing', 
-                    f'Memvalidasi file {idx + 1} dari {len(uploaded_files)}...'
-                )
-                
-                file_content = uploaded_file.stream.read()
-                file_processed = False
-
-                for encoding in ['utf-8', 'latin-1', 'utf-16', 'ascii']:
-                    try:
-                        content = re.sub(r'[^\x20-\x7E\t\r\n]', '', file_content.decode(encoding))
-                        data = json.loads(content)
-
-                        if 'perusahaan' in data:
-                            obj = data['perusahaan']
-                            ident_key = 'npwp'
-                        elif 'individual' in data:
-                            obj = data['individual']
-                            ident_key = 'noIdentitas'
-                        else:
-                            continue
-
-                        posisi = obj.get('posisiDataTerakhir', '')
-                        ident = obj.get('parameterPencarian', {}).get(ident_key, '')
-
-                        if not posisi or not ident:
-                            error_msg = f"File {uploaded_file.filename} tidak memiliki data posisi atau identitas."
-                            
-                            # ✅ PERBAIKAN: Gunakan update_task_progress
-                            update_task_progress(task_id, 0, 'error', error_msg)
-                            
-                            task_results[task_id] = {
-                                'status': 'error',
-                                'message': error_msg,
-                                'error_type': 'validation_error',
-                                'completed': True,
-                                'redirect_url': '/upload-big-size'
-                            }
-                            
-                            if os.path.exists(upload_folder_path):
-                                shutil.rmtree(upload_folder_path)
-                            
-                            mark_task_error(task_id)
-                            validation_failed = True
-                            break
-
-                        # Validasi NPWP consistency
-                        if ident_key == 'npwp':
-                            if session_npwp is None:
-                                session_npwp = ident
-                            elif session_npwp != ident:
-                                error_msg = f"NPWP file ke-{idx+1} ({ident}) tidak konsisten dengan file pertama ({session_npwp})."
-                                
-                                update_task_progress(task_id, 0, 'error', error_msg)
-                                
-                                task_results[task_id] = {
-                                    'status': 'error',
-                                    'message': error_msg,
-                                    'error_type': 'validation_error',
-                                    'completed': True,
-                                    'redirect_url': '/upload-big-size'
-                                }
-                                
-                                if os.path.exists(upload_folder_path):
-                                    shutil.rmtree(upload_folder_path)
-                                
-                                mark_task_error(task_id)
-                                validation_failed = True
-                                break
-                        
-                        # Validasi Identitas consistency
-                        else:
-                            if session_identitas is None:
-                                session_identitas = ident
-                            elif session_identitas != ident:
-                                error_msg = f"Identitas file ke-{idx+1} ({ident}) tidak konsisten dengan file pertama ({session_identitas})."
-                                
-                                update_task_progress(task_id, 0, 'error', error_msg)
-                                
-                                task_results[task_id] = {
-                                    'status': 'error',
-                                    'message': error_msg,
-                                    'error_type': 'validation_error',
-                                    'completed': True,
-                                    'redirect_url': '/upload-big-size'
-                                }
-                                
-                                if os.path.exists(upload_folder_path):
-                                    shutil.rmtree(upload_folder_path)
-                                
-                                mark_task_error(task_id)
-                                validation_failed = True
-                                break
-
-                        # Parse periode data dari posisi
-                        date_obj = datetime.strptime(posisi, "%Y%m")
-                        periode_data = f"{bulan_dict[date_obj.month]} {date_obj.year}"
-                        
-                        # ✅ PERBAIKAN: Update metadata dengan thread-safe
-                        with task_progress_lock:
-                            if task_id in task_progress and 'temp_metadata' in task_progress[task_id]:
-                                task_progress[task_id]['temp_metadata']['periodeData'] = periode_data
-
-                        file_processed = True
-                        break
-
-                    except (json.JSONDecodeError, ValueError, Exception) as e:
-                        continue
-
-                # Reset stream position untuk file berikutnya
-                uploaded_file.stream.seek(0)
-                
-                if validation_failed:
-                    break
-
-                # Jika tidak ada encoding yang berhasil
-                if not file_processed:
-                    error_msg = f"Gagal memproses file: {uploaded_file.filename}"
-                    
-                    update_task_progress(task_id, 0, 'error', error_msg)
-                    
-                    task_results[task_id] = {
-                        "status": "error",
-                        "message": error_msg,
-                        "error_type": "validation_error",
-                        "completed": True,
-                        "redirect_url": "/upload-big-size"
-                    }
-                    
-                    app.logger.error(f"[{task_id}] {error_msg}")
-                    
-                    if os.path.exists(upload_folder_path):
-                        shutil.rmtree(upload_folder_path)
-                    
-                    mark_task_error(task_id)
-                    validation_failed = True
-                    break
-                
-            if validation_failed:
+            success, periode_data, error_msg = validate_file_metadata(task_id, uploaded_files, upload_folder_path)
+            if not success:
+                update_task_progress(task_id, 0, 'error', error_msg)
+                task_results[task_id] = {
+                    "status": "error",
+                    "message": error_msg,
+                    "error_type": "validation_error",
+                    "completed": True,
+                    "redirect_url": "/upload-big-size"
+                }
+                if os.path.exists(upload_folder_path):
+                    shutil.rmtree(upload_folder_path)
+                mark_task_error(task_id)
                 task_queue.task_done()
                 return
             
