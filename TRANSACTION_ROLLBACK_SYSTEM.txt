@@ -1,0 +1,353 @@
+================================================================================
+                    TRANSACTION ROLLBACK & ERROR RECOVERY
+                         Data Integrity Protection System
+================================================================================
+
+OVERVIEW:
+
+The SLIK reader application implements a complete transaction management system
+that automatically rolls back (undoes) database changes when file upload fails.
+
+This ensures data integrity: if ANY error occurs during upload, ALL changes are
+reversed and no partial data remains in the database.
+
+================================================================================
+
+HOW ROLLBACK WORKS:
+
+1. START: File upload begins
+   ├─ Connection set to: conn.autocommit = False
+   ├─ Reason: Allows batch processing and rollback on errors
+   └─ All database changes are PENDING (not permanent)
+
+2. PROCESS: Data is processed and inserted
+   ├─ Header data inserted
+   ├─ Debtor data inserted
+   ├─ Facility data inserted (across multiple tables)
+   └─ Monthly historical data inserted
+   └─ All changes held in transaction (not yet permanent)
+
+3. SUCCESS: All data processed without errors
+   ├─ conn.commit() called
+   ├─ All pending changes PERMANENTLY written to database
+   └─ Result: Clean, complete upload
+
+4. ERROR: Any error occurs during processing
+   ├─ conn.rollback() called
+   ├─ All pending changes DISCARDED
+   ├─ Database returned to state BEFORE upload started
+   └─ Result: No partial data, clean recovery
+
+================================================================================
+
+ERROR HANDLING WITH ROLLBACK:
+
+The system catches multiple types of errors and rolls back appropriately:
+
+1. VALIDATION ERRORS (File/JSON validation):
+   Location: app.py lines 1651-1663
+   Error Types:
+   - ValidationError: Invalid file format
+   - EncodingError: Cannot decode file content
+   - JSONError: Invalid JSON structure
+   - DataExtractionError: Missing required fields
+
+   Action:
+   - Log warning
+   - Rollback transaction
+   - Return error to user
+   - Result: No data inserted
+
+2. DATABASE ERRORS (SQL/Connection errors):
+   Location: app.py lines 1684-1718
+   Error Types:
+   - Any exception during database operations
+   - Invalid table names
+   - Column mismatch errors
+   - Connection failures
+
+   Action:
+   - Log error
+   - Rollback transaction
+   - Return error to user
+   - Result: No partial data remains
+
+3. CLEANUP (Finally block):
+   Location: app.py lines 1720-1723
+
+   Action:
+   - Close database connection properly
+   - Ensure resources released
+   - Executes regardless of success/error
+   - Result: Clean resource management
+
+================================================================================
+
+CODE IMPLEMENTATION:
+
+File: app.py
+Function: process_uploaded_files (lines 1568-1723)
+
+Key Components:
+
+1. Transaction Setup (line 1608):
+   conn.autocommit = False
+   → Enables transaction mode for rollback capability
+
+2. Validation Error Handling (lines 1651-1663):
+   except (ValidationError, EncodingError, JSONError, DataExtractionError) as e:
+       app.logger.warning(...)
+       if task_id in task_progress:
+           task_progress[task_id]['status'] = 'error'
+       if conn:
+           conn.rollback()  # ADDED: Ensures rollback on validation error
+       return {...error response...}
+
+3. General Error Handling (lines 1684-1718):
+   except Exception as e:
+       app.logger.error(...)
+       if task_id in task_progress:
+           task_progress[task_id].update({...error details...})
+       if task_id in task_results:
+           task_results[task_id] = {...error response...}
+       if conn:
+           conn.rollback()  # Rollback on any unexpected error
+       return {...error response...}
+
+4. Success Path (lines 1665-1682):
+   conn.commit()  # Permanent storage of all changes
+   task_progress[task_id]['progress'] = 100
+   task_progress[task_id]['status'] = 'completed'
+
+5. Cleanup (lines 1720-1723):
+   finally:
+       if conn:
+           conn.close()
+
+================================================================================
+
+TABLES AFFECTED BY ROLLBACK:
+
+When upload fails, ALL changes across multiple tables are rolled back:
+
+1. Header Table:
+   slik_header
+   → Header metadata removed
+
+2. Debtor Tables:
+   slik_debitur
+   slik_pengurusPemilik
+   → All debtor and management data removed
+
+3. Facility Tables (Staging):
+   slik_fasilitas_kredit_pembiayaan
+   slik_fasilitas_lc
+   slik_fasilitas_bank_garansi
+   slik_fasilitas_surat_berharga
+   slik_fasilitas_lainnya
+   → All facility staging data removed
+
+4. Facility Tables (Active/Closed):
+   slik_fasilitas_aktif_kredit_pembiayaan
+   slik_fasilitas_lunas_kredit_pembiayaan
+   slik_fasilitas_aktif_lc
+   slik_fasilitas_lunas_lc
+   slik_fasilitas_aktif_bank_garansi
+   slik_fasilitas_lunas_bank_garansi
+   slik_fasilitas_aktif_surat_berharga
+   slik_fasilitas_lunas_surat_berharga
+   slik_fasilitas_aktif_lainnya
+   slik_fasilitas_lunas_lainnya
+   → All active/closed facility records removed
+
+5. Summary Tables:
+   slik_summary_fasilitas_aktif
+   → Summary data removed
+
+6. Upload Metadata:
+   slik_uploader
+   → Upload record removed
+
+TOTAL: 20+ tables affected by single rollback operation
+
+================================================================================
+
+SCENARIO EXAMPLES:
+
+Scenario 1: Valid file uploads successfully
+─────────────────────────────────────────
+1. Upload starts
+2. File validated ✓
+3. JSON parsed ✓
+4. Data inserted ✓
+5. All checks pass ✓
+6. conn.commit() → All data permanent
+Result: SUCCESS - Complete data stored
+
+Scenario 2: Invalid JSON structure
+───────────────────────────────────
+1. Upload starts
+2. File validated ✓
+3. JSON parsing FAILS ✗
+4. JSONError raised
+5. conn.rollback() called
+6. All pending changes discarded
+Result: FAILURE - No data stored
+
+Scenario 3: Database error on insert
+────────────────────────────────────
+1. Upload starts
+2. File validated ✓
+3. JSON parsed ✓
+4. Header inserted ✓
+5. Debtor insert FAILS ✗ (column mismatch)
+6. Exception caught
+7. conn.rollback() called
+8. All pending changes discarded (even header)
+Result: FAILURE - No data stored (clean recovery)
+
+Scenario 4: File error on specific facility
+──────────────────────────────────────────
+1. Upload starts
+2. File 1 processed ✓ (not committed yet)
+3. File 2: kondisi column missing ✗
+4. Error caught
+5. conn.rollback() called
+6. Both File 1 and File 2 changes discarded
+Result: FAILURE - No data from any file stored
+
+================================================================================
+
+GUARANTEES PROVIDED:
+
+✓ ATOMICITY: All-or-nothing uploads
+  - Either complete upload succeeds, or nothing is stored
+  - No partial data states
+
+✓ CONSISTENCY: Database integrity maintained
+  - Foreign key relationships preserved
+  - All related records inserted together
+  - No orphaned records
+
+✓ ISOLATION: Multi-user safety
+  - Each upload in separate transaction
+  - Multiple uploads don't interfere
+  - Each fails independently
+
+✓ DURABILITY: Changes are permanent after commit
+  - After conn.commit(), changes are permanent
+  - Power failure won't affect committed data
+  - Rollback only works before commit
+
+================================================================================
+
+ERROR RECOVERY FLOW:
+
+Upload Fails
+    ↓
+Error caught in exception handler
+    ↓
+conn.rollback() called
+    ↓
+All pending changes reversed
+    ↓
+Database returns to pre-upload state
+    ↓
+conn.close() called (finally block)
+    ↓
+Connection resources released
+    ↓
+Error response sent to user
+    ↓
+User can try again with corrected file
+
+================================================================================
+
+RECENT FIX (Line 1655-1657):
+
+Added missing rollback in validation error path:
+
+BEFORE:
+except (ValidationError, ...) as e:
+    logger.warning(...)
+    return error_response  # ERROR: No rollback!
+
+AFTER:
+except (ValidationError, ...) as e:
+    logger.warning(...)
+    if conn:
+        conn.rollback()  # FIXED: Rollback added
+    return error_response
+
+Impact: Validation errors now properly roll back changes.
+
+================================================================================
+
+TESTING ROLLBACK BEHAVIOR:
+
+To verify rollback works:
+
+1. Test Successful Upload:
+   - Upload valid file
+   - Check data in database ✓
+   - Verify all tables have records
+
+2. Test Validation Error Rollback:
+   - Upload file with invalid JSON
+   - Observe error message
+   - Check database: should be EMPTY
+   - Verify rollback worked
+
+3. Test Database Error Rollback:
+   - Manually cause database issue (temp table rename)
+   - Try upload
+   - Observe error
+   - Check database: should be unchanged
+   - Restore table and verify recovery
+
+4. Test Multiple Files:
+   - Upload multiple files
+   - Make one file invalid
+   - Batch upload fails
+   - Check database: ALL files rolled back
+
+================================================================================
+
+BEST PRACTICES:
+
+1. Always enable transaction mode:
+   conn.autocommit = False
+
+2. Catch specific errors first:
+   - ValidationError, EncodingError, JSONError
+   - Then general Exception
+
+3. Rollback on every error path:
+   - Validation errors
+   - Database errors
+   - Unexpected errors
+
+4. Commit only when successful:
+   - After all processing complete
+   - After all validations passed
+
+5. Use finally for cleanup:
+   - Close connections
+   - Release resources
+   - Execute regardless of success/error
+
+================================================================================
+
+SUMMARY:
+
+The transaction rollback system provides complete data integrity protection:
+
+✓ Changes are held pending until success confirmed
+✓ Any error triggers rollback to undo all changes
+✓ No partial data remains in database
+✓ Clean recovery for user to retry
+✓ ACID guarantees maintained
+
+This ensures database consistency and user trust, even when uploads fail.
+
+================================================================================

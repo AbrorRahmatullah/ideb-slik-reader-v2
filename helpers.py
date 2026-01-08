@@ -6,8 +6,78 @@ Provides modular, testable components for the process_uploaded_files function.
 import re
 import json
 import pandas as pd
-from typing import Dict, List, Optional, Tuple, Any
+from typing import Dict, List, Optional, Tuple, Any, Set
 from datetime import datetime
+
+
+# ============================================================================
+# SCHEMA VALIDATION - DYNAMIC COLUMN DISCOVERY
+# ============================================================================
+
+_db_column_cache = {}  # Cache for database column lookups
+
+def get_table_columns(cursor, table_name: str) -> Set[str]:
+    """
+    Get actual columns that exist in a database table by querying SQL Server schema.
+    Results are cached to avoid repeated database hits.
+
+    Args:
+        cursor: Database cursor
+        table_name: Name of the table (e.g., 'slik_fasilitas_kredit_pembiayaan')
+
+    Returns:
+        set: Column names that exist in the table
+    """
+    global _db_column_cache
+
+    # Return cached result if available
+    if table_name in _db_column_cache:
+        return _db_column_cache[table_name]
+
+    try:
+        # Query SQL Server schema
+        query = """
+            SELECT COLUMN_NAME
+            FROM INFORMATION_SCHEMA.COLUMNS
+            WHERE TABLE_NAME = ? AND TABLE_SCHEMA = 'dbo'
+        """
+        cursor.execute(query, (table_name,))
+        columns = set(row[0] for row in cursor.fetchall())
+
+        # Cache the result
+        _db_column_cache[table_name] = columns
+        return columns
+    except Exception as e:
+        # On error, return empty set (will skip column filtering)
+        print(f"Warning: Could not query schema for {table_name}: {e}")
+        return set()
+
+
+def filter_columns_by_schema(df: pd.DataFrame, cursor, table_name: str) -> pd.DataFrame:
+    """
+    Filter DataFrame columns to only those that exist in the target table.
+
+    Args:
+        df: DataFrame to filter
+        cursor: Database cursor
+        table_name: Target table name
+
+    Returns:
+        pd.DataFrame: DataFrame with only valid columns
+    """
+    valid_columns = get_table_columns(cursor, table_name)
+
+    if not valid_columns:
+        # If we can't get schema, return original DataFrame
+        return df
+
+    # Keep only columns that exist in the table AND don't have merge suffixes
+    valid_cols = [col for col in df.columns
+                  if col in valid_columns and
+                  not col.endswith('_x') and
+                  not col.endswith('_y')]
+
+    return df[valid_cols] if valid_cols else df[[]]  # Return empty DataFrame if no valid columns
 
 
 # ============================================================================
@@ -107,10 +177,10 @@ class Config:
             'facility_key': 'jenisLcKet'
         },
         'garansi': {
-            'table': 'slik_fasilitas_garansi',
-            'active_table': 'slik_fasilitas_aktif_garansi',
+            'table': 'slik_fasilitas_bank_garansi',
+            'active_table': 'slik_fasilitas_aktif_bank_garansi',
             'active_summary_table': 'slik_summary_fasilitas_aktif',
-            'closed_table': 'slik_fasilitas_lunas_garansi',
+            'closed_table': 'slik_fasilitas_lunas_bank_garansi',
             'json_key': 'garansiYgDiberikan',
             'facility_key': 'jenisGaransiKet'
         },
@@ -458,14 +528,7 @@ class FacilityStatusProcessor:
         if columns_to_remove is None:
             columns_to_remove = Config.COLUMNS_TO_REMOVE
 
-        # Filter by condition status
-        conditions = Config.FACILITY_CONDITIONS.get(status, [])
-        filtered_df = merged_data[merged_data['kondisi'].isin(conditions)]
-
-        if filtered_df.empty:
-            return None
-
-        # Get table names
+        # Get table names first
         config = Config.FACILITY_TYPES.get(facility_type)
         if not config:
             raise ValueError(f"Unknown facility type: {facility_type}")
@@ -473,6 +536,17 @@ class FacilityStatusProcessor:
         table_name = config.get('active_table') if status == 'active' else config.get('closed_table')
         if not table_name:
             raise ValueError(f"No table defined for {facility_type} ({status})")
+
+        # Filter by condition status (must be done BEFORE schema filtering to preserve 'kondisi' column)
+        conditions = Config.FACILITY_CONDITIONS.get(status, [])
+        if 'kondisi' in merged_data.columns:
+            filtered_df = merged_data[merged_data['kondisi'].isin(conditions)]
+        else:
+            # If kondisi column doesn't exist, use all data (will be filtered by schema)
+            filtered_df = merged_data.copy()
+
+        if filtered_df.empty:
+            return None
 
         # Prepare DataFrame
         result_df = filtered_df.copy()
@@ -484,14 +558,13 @@ class FacilityStatusProcessor:
         # Clean for SQL
         result_df = clean_data_for_sql(result_df)
 
-        # Filter columns: Keep only those that are valid for facility tables
-        # This removes:
-        # 1. Columns with _x and _y suffixes (from merge operation)
-        # 2. Columns that don't exist in the target database table
-        valid_cols = [col for col in result_df.columns
-                      if (col in Config.VALID_FACILITY_COLUMNS and
-                          not col.endswith('_x') and not col.endswith('_y'))]
-        result_df = result_df[valid_cols]
+        # IMPORTANT: Save unfiltered copy for summary before schema filtering
+        # Summary table needs columns that may not be in the active facility table
+        result_df_for_summary = result_df.copy() if status == 'active' and nomor_laporan else None
+
+        # Filter columns: Keep only those that exist in the target database table
+        # This uses dynamic schema validation to ensure columns actually exist
+        result_df = filter_columns_by_schema(result_df, cursor, table_name)
 
         # Insert to database - only use valid columns
         if not result_df.empty:
@@ -502,10 +575,12 @@ class FacilityStatusProcessor:
             data_tuples = list(result_df.itertuples(index=False, name=None))
             cursor.executemany(query, data_tuples)
 
-        # Insert summary if active facility
-        if status == 'active' and nomor_laporan:
+        # Insert summary ONLY for active facilities (status == 'active')
+        # Summary table is for ACTIVE facilities only
+        # Closed facilities should NOT be in summary
+        if status == 'active' and nomor_laporan and result_df_for_summary is not None and not result_df_for_summary.empty:
             FacilityStatusProcessor._insert_summary(
-                cursor, result_df, facility_type, nomor_laporan, extra_columns
+                cursor, result_df_for_summary, facility_type, nomor_laporan, extra_columns
             )
 
         return result_df
@@ -526,19 +601,6 @@ class FacilityStatusProcessor:
             'kreditur', 'jenisPembiayaan', 'kodeKolektibilitas', 'kolektibilitas'
         ]
 
-        summary_map = {
-            'namaDebitur': 'namaDebitur',
-            'npwp': 'nomorIdentitas',
-            'ljkKet': 'kreditur',
-            'kualitas': 'kodeKolektibilitas',
-            'kualitasKet': 'kolektibilitas'
-        }
-
-        # Map facility-specific column names
-        config = Config.FACILITY_TYPES.get(facility_type, {})
-        if 'facility_key' in config:
-            summary_map[config['facility_key']] = 'jenisPembiayaan'
-
         # Build summary DataFrame
         summary_data = pd.DataFrame()
 
@@ -547,11 +609,58 @@ class FacilityStatusProcessor:
 
         summary_data['nomorLaporan'] = nomor_laporan
 
-        # Map columns
-        for target_col, source_col in summary_map.items():
-            if source_col in facility_df.columns:
-                summary_data[target_col] = facility_df[source_col]
-            elif target_col not in summary_data.columns:
+        # Map columns - try multiple source columns for each target
+        # Define mapping as target -> [possible source columns]
+        target_mappings = {
+            'nomorIdentitas': ['npwp', 'noIdentitas'],  # Try npwp first, then noIdentitas
+            # Try description first (Ket), then code/alternatives as fallback
+            'kreditur': ['ljkKet', 'ljk', 'namaLJK'],  # Try ljkKet, then ljk, then namaLJK
+            'kodeKolektibilitas': ['kualitas', 'kodeKolektibilitas', 'kodeKolektif'],  # Try multiple variants
+            'kolektibilitas': ['kualitasKet', 'kolektibilitas', 'status'],  # Try description first, then code/status
+            # Try description columns first (Ket), then code columns as fallback
+            # Order matches actual facility tables in database
+            'jenisPembiayaan': [
+                'jenisKreditPembiayaanKet', 'jenisKreditPembiayaan',  # FROM slik_fasilitas_aktif_kredit_pembiayaan
+                'jenisSuratBerharga',  # FROM slik_fasilitas_aktif_surat_berharga
+                'jenisLcKet', 'jenisLc',  # FROM slik_fasilitas_aktif_lc
+                'jenisFasilitasKet', 'jenisFasilitasLainKet', 'jenisFasilitasLain',  # FROM slik_fasilitas_aktif_lainnya (try all variants)
+                'jenisGaransiKet', 'jenisGaransi'  # FROM slik_fasilitas_aktif_bank_garansi
+            ],
+            'namaDebitur': ['namaDebitur']
+        }
+
+        # Also add facility-specific key if available
+        config = Config.FACILITY_TYPES.get(facility_type, {})
+        if 'facility_key' in config:
+            facility_key = config['facility_key']
+            if 'jenisPembiayaan' not in target_mappings:
+                target_mappings['jenisPembiayaan'] = [facility_key]
+            else:
+                # Ensure facility_key is in the list (move it to front for priority)
+                current_list = target_mappings['jenisPembiayaan']
+                if facility_key not in current_list:
+                    target_mappings['jenisPembiayaan'] = [facility_key] + current_list
+
+        # DEBUG: Log available columns for jenisPembiayaan mapping
+        jenis_sources = ['jenisKreditPembiayaanKet', 'jenisKreditPembiayaan', 'jenisLcKet', 'jenisLc',
+                        'jenisGaransiKet', 'jenisGaransi', 'jenisFasilitasLainKet', 'jenisFasilitasLain', 'jenisSuratBerharga']
+        available_jenis = [col for col in jenis_sources if col in facility_df.columns]
+        if not available_jenis:
+            # Log warning if NO jenisPembiayaan columns available
+            print(f"WARNING: Facility type {facility_type} has NO jenisPembiayaan source columns available")
+            print(f"Available columns in facility_df: {list(facility_df.columns)[:20]}")  # Print first 20 columns
+
+        # For each target column, try to find a source column
+        for target_col, source_cols in target_mappings.items():
+            value_found = False
+            # Try each possible source column
+            for source_col in source_cols:
+                if source_col in facility_df.columns:
+                    summary_data[target_col] = facility_df[source_col]
+                    value_found = True
+                    break
+            # If no source found, set to None
+            if not value_found and target_col not in summary_data.columns:
                 summary_data[target_col] = None
 
         # Filter to required columns

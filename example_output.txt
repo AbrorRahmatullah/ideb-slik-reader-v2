@@ -1,0 +1,703 @@
+id	periodeData	username	namaFileUpload	uploadDate	namaDebitur	nomorLaporan	nomorIdentitas	kreditur	jenisPembiayaan	kodeKolektibilitas	kolektibilitas
+38734	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Lainnya (Dengan Perjanjian)	1	Lancar
+38735	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA (PERSERO)	526/IDEB/0206003696/2025	010600039093000	Lembaga Pembiayaan Ekspor Indonesia	Lainnya (Dengan Perjanjian)	1	Lancar
+38736	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA (PERSERO)	526/IDEB/0206003696/2025	010600039093000	Lembaga Pembiayaan Ekspor Indonesia	Lainnya (Dengan Perjanjian)	1	Lancar
+38737	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Lainnya (Dengan Perjanjian)	1	Lancar
+38738	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Lainnya (Dengan Perjanjian)	1	Lancar
+38739	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Lainnya (Dengan Perjanjian)	1	Lancar
+38740	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Lainnya (Dengan Perjanjian)	1	Lancar
+38741	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	Brantas Abipraya	526/IDEB/0206003696/2025	010600039093000	PT Indonesia Infrastructure Finance	Kredit/Pembiayaan Dalam Rangka Pembiayaan Bersama (Sindikasi)	1	Lancar
+38742	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38743	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38744	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38745	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38746	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38747	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38748	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38749	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38750	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38751	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38752	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38753	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38754	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38755	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38756	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38757	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38758	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38759	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38760	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38761	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38762	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38763	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38764	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38765	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38766	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38767	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38768	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38769	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38770	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38771	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38772	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38773	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38774	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38775	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38776	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38777	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38778	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38779	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38780	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38781	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38782	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38783	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38784	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38785	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38786	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38787	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38788	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38789	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38790	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38791	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38792	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38793	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38794	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38795	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38796	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38797	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38798	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38799	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38800	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38801	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38802	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38803	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38804	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38805	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38806	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38807	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38808	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38809	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38810	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38811	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38812	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38813	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38814	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38815	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38816	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38817	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38818	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38819	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38820	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Lainnya (Dengan Perjanjian)	1	Lancar
+38821	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38822	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38823	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38824	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38825	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38826	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38827	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38828	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38829	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38830	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38831	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38832	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38833	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38834	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38835	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38836	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38837	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38838	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38839	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38840	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38841	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38842	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38843	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38844	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38845	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38846	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38847	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38848	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38849	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38850	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38851	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38852	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38853	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38854	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38855	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38856	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38857	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38858	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38859	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38860	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38861	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38862	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38863	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38864	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38865	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38866	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38867	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38868	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38869	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38870	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38871	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38872	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38873	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38874	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38875	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38876	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38877	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38878	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	Lainnya (Dengan Perjanjian)	1	Lancar
+38879	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38880	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38881	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38882	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38883	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38884	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38885	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38886	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38887	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38888	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38889	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38890	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Kredit/Pembiayaan Kepada Pihak Ketiga Melalui Lembaga Lain Secara Channeling	1	Lancar
+38891	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Lainnya (Dengan Perjanjian)	1	Lancar
+38892	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Lainnya (Dengan Perjanjian)	1	Lancar
+38893	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Lainnya (Dengan Perjanjian)	1	Lancar
+38894	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Lainnya (Dengan Perjanjian)	1	Lancar
+38895	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Lainnya (Dengan Perjanjian)	1	Lancar
+38896	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Lainnya (Dengan Perjanjian)	1	Lancar
+38897	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Lainnya (Dengan Perjanjian)	1	Lancar
+38898	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Lainnya (Dengan Perjanjian)	1	Lancar
+38899	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Lainnya (Dengan Perjanjian)	1	Lancar
+38900	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Lainnya (Dengan Perjanjian)	1	Lancar
+38901	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Lainnya (Dengan Perjanjian)	1	Lancar
+38902	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Lainnya (Dengan Perjanjian)	1	Lancar
+38903	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Lainnya (Dengan Perjanjian)	1	Lancar
+38904	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Lainnya (Dengan Perjanjian)	1	Lancar
+38905	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Lainnya (Dengan Perjanjian)	1	Lancar
+38906	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Lainnya (Dengan Perjanjian)	1	Lancar
+38907	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Usance L/C	1	Lancar
+38908	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Usance L/C	1	Lancar
+38909	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Usance L/C	1	Lancar
+38910	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Usance L/C	1	Lancar
+38911	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Usance L/C	1	Lancar
+38912	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Usance L/C	1	Lancar
+38913	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Usance L/C	1	Lancar
+38914	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Usance L/C	1	Lancar
+38915	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	Usance L/C	1	Lancar
+38916	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	Usance L/C	1	Lancar
+38917	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	Usance L/C	1	Lancar
+38918	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	Usance L/C	1	Lancar
+38919	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	Usance L/C	1	Lancar
+38920	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	Usance L/C	1	Lancar
+38921	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	Usance L/C	1	Lancar
+38922	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	Usance L/C	1	Lancar
+38923	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	Usance L/C	1	Lancar
+38924	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	Usance L/C	1	Lancar
+38925	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Usance L/C	1	Lancar
+38926	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	Usance L/C	1	Lancar
+38927	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	Usance L/C	1	Lancar
+38928	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	Usance L/C	1	Lancar
+38929	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	Usance L/C	1	Lancar
+38930	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	Usance L/C	1	Lancar
+38931	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Usance L/C	1	Lancar
+38932	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Usance L/C	1	Lancar
+38933	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	Usance L/C	1	Lancar
+38934	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Usance L/C	1	Lancar
+38935	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Usance L/C	1	Lancar
+38936	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	Usance L/C	1	Lancar
+38937	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Performance Bonds	1	Lancar
+38938	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+38939	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Performance Bonds	1	Lancar
+38940	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+38941	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Performance Bonds	1	Lancar
+38942	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Performance Bonds	1	Lancar
+38943	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+38944	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Bid Bonds	1	Lancar
+38945	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+38946	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Performance Bonds	1	Lancar
+38947	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Standby L/C	1	Lancar
+38948	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Performance Bonds	1	Lancar
+38949	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+38950	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Performance Bonds	1	Lancar
+38951	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Performance Bonds	1	Lancar
+38952	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Performance Bonds	1	Lancar
+38953	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Performance Bonds	1	Lancar
+38954	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+38955	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+38956	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA (PERSERO)	526/IDEB/0206003696/2025	010600039093000	PT Asuransi Jasaraharja Putera	Garansi - Lainnya	1	Lancar
+38957	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA (PERSERO)	526/IDEB/0206003696/2025	010600039093000	PT Asuransi Jasaraharja Putera	Bid Bonds	1	Lancar
+38958	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA (PERSERO)	526/IDEB/0206003696/2025	010600039093000	PT Asuransi Jasaraharja Putera	Advanced Payment Bonds	1	Lancar
+38959	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+38960	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Performance Bonds	1	Lancar
+38961	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+38962	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+38963	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Performance Bonds	1	Lancar
+38964	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+38965	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+38966	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+38967	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Bid Bonds	1	Lancar
+38968	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+38969	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Performance Bonds	1	Lancar
+38970	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Performance Bonds	1	Lancar
+38971	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+38972	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Bid Bonds	1	Lancar
+38973	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Bid Bonds	1	Lancar
+38974	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Bid Bonds	1	Lancar
+38975	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Bid Bonds	1	Lancar
+38976	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Bid Bonds	1	Lancar
+38977	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Bid Bonds	1	Lancar
+38978	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Bid Bonds	1	Lancar
+38979	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Bid Bonds	1	Lancar
+38980	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Bid Bonds	1	Lancar
+38981	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Bid Bonds	1	Lancar
+38982	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+38983	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Bid Bonds	1	Lancar
+38984	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Bid Bonds	1	Lancar
+38985	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Bid Bonds	1	Lancar
+38986	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Bid Bonds	1	Lancar
+38987	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+38988	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Bid Bonds	1	Lancar
+38989	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Performance Bonds	1	Lancar
+38990	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Bid Bonds	1	Lancar
+38991	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Bid Bonds	1	Lancar
+38992	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+38993	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Performance Bonds	1	Lancar
+38994	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Bid Bonds	1	Lancar
+38995	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Performance Bonds	1	Lancar
+38996	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Bid Bonds	1	Lancar
+38997	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Garansi - Lainnya	1	Lancar
+38998	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+38999	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+39000	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+39001	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Performance Bonds	1	Lancar
+39002	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+39003	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Performance Bonds	1	Lancar
+39004	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Garansi - Lainnya	1	Lancar
+39005	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Garansi - Lainnya	1	Lancar
+39006	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Performance Bonds	1	Lancar
+39007	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Performance Bonds	1	Lancar
+39008	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+39009	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+39010	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Performance Bonds	1	Lancar
+39011	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Standby L/C	1	Lancar
+39012	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Performance Bonds	1	Lancar
+39013	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Performance Bonds	1	Lancar
+39014	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Performance Bonds	1	Lancar
+39015	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+39016	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Performance Bonds	1	Lancar
+39017	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Bid Bonds	1	Lancar
+39018	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+39019	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Performance Bonds	1	Lancar
+39020	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Bid Bonds	1	Lancar
+39021	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Bid Bonds	1	Lancar
+39022	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Bid Bonds	1	Lancar
+39023	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Bid Bonds	1	Lancar
+39024	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Bid Bonds	1	Lancar
+39025	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Bid Bonds	1	Lancar
+39026	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Performance Bonds	1	Lancar
+39027	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Bid Bonds	1	Lancar
+39028	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Performance Bonds	1	Lancar
+39029	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+39030	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Bid Bonds	1	Lancar
+39031	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Bid Bonds	1	Lancar
+39032	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Performance Bonds	1	Lancar
+39033	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Bid Bonds	1	Lancar
+39034	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Bid Bonds	1	Lancar
+39035	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Bid Bonds	1	Lancar
+39036	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Bid Bonds	1	Lancar
+39037	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Performance Bonds	1	Lancar
+39038	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+39039	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Performance Bonds	1	Lancar
+39040	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+39041	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+39042	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Performance Bonds	1	Lancar
+39043	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+39044	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Performance Bonds	1	Lancar
+39045	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Performance Bonds	1	Lancar
+39046	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Bid Bonds	1	Lancar
+39047	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+39048	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Bid Bonds	1	Lancar
+39049	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+39050	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Performance Bonds	1	Lancar
+39051	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+39052	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Performance Bonds	1	Lancar
+39053	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+39054	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+39055	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+39056	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+39057	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Bid Bonds	1	Lancar
+39058	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Performance Bonds	1	Lancar
+39059	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	Garansi - Lainnya	1	Lancar
+39060	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+39061	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Performance Bonds	1	Lancar
+39062	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Performance Bonds	1	Lancar
+39063	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Performance Bonds	1	Lancar
+39064	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Performance Bonds	1	Lancar
+39065	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Performance Bonds	1	Lancar
+39066	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Performance Bonds	1	Lancar
+39067	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Garansi - Lainnya	1	Lancar
+39068	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Performance Bonds	1	Lancar
+39069	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Performance Bonds	1	Lancar
+39070	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+39071	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Bid Bonds	1	Lancar
+39072	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Performance Bonds	1	Lancar
+39073	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Bid Bonds	1	Lancar
+39074	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Performance Bonds	1	Lancar
+39075	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Performance Bonds	1	Lancar
+39076	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Garansi - Lainnya	1	Lancar
+39077	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Garansi - Lainnya	1	Lancar
+39078	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Performance Bonds	1	Lancar
+39079	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Performance Bonds	1	Lancar
+39080	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+39081	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Performance Bonds	1	Lancar
+39082	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Garansi - Lainnya	1	Lancar
+39083	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Performance Bonds	1	Lancar
+39084	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Performance Bonds	1	Lancar
+39085	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+39086	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Performance Bonds	1	Lancar
+39087	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Performance Bonds	1	Lancar
+39088	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Performance Bonds	1	Lancar
+39089	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Performance Bonds	1	Lancar
+39090	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Performance Bonds	1	Lancar
+39091	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Performance Bonds	1	Lancar
+39092	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Performance Bonds	1	Lancar
+39093	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Performance Bonds	1	Lancar
+39094	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Performance Bonds	1	Lancar
+39095	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Bid Bonds	1	Lancar
+39096	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Performance Bonds	1	Lancar
+39097	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Performance Bonds	1	Lancar
+39098	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Negara Indonesia (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+39099	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Performance Bonds	1	Lancar
+39100	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Performance Bonds	1	Lancar
+39101	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+39102	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Performance Bonds	1	Lancar
+39103	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Performance Bonds	1	Lancar
+39104	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Performance Bonds	1	Lancar
+39105	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+39106	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Performance Bonds	1	Lancar
+39107	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Advanced Payment Bonds	1	Lancar
+39108	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Performance Bonds	1	Lancar
+39109	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Performance Bonds	1	Lancar
+39110	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	Performance Bonds	1	Lancar
+39111	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39112	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39113	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39114	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39115	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39116	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39117	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39118	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39119	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39120	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39121	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39122	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39123	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39124	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39125	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39126	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39127	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39128	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39129	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39130	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39131	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39132	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39133	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39134	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39135	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39136	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39137	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39138	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39139	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39140	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39141	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39142	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39143	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39144	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39145	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39146	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39147	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39148	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39149	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39150	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39151	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39152	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39153	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39154	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39155	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39156	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39157	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39158	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39159	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39160	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39161	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39162	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39163	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39164	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39165	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39166	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39167	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39168	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39169	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39170	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39171	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39172	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39173	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39174	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39175	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39176	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39177	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39178	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39179	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39180	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39181	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39182	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39183	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39184	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39185	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39186	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39187	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39188	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39189	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39190	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39191	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39192	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39193	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39194	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39195	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39196	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39197	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39198	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39199	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39200	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39201	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39202	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39203	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39204	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39205	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39206	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39207	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39208	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39209	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39210	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39211	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39212	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39213	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39214	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39215	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39216	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39217	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39218	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39219	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39220	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39221	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39222	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39223	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39224	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39225	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39226	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39227	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39228	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39229	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39230	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39231	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39232	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39233	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39234	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39235	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39236	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39237	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39238	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39239	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39240	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39241	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39242	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39243	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39244	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39245	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39246	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39247	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39248	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39249	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39250	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39251	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39252	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39253	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39254	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39255	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39256	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39257	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39258	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39259	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39260	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39261	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39262	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39263	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39264	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39265	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39266	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39267	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39268	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39269	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39270	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39271	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39272	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39273	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39274	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39275	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39276	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39277	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39278	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39279	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39280	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39281	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39282	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39283	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39284	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39285	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39286	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39287	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39288	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39289	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39290	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39291	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39292	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39293	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39294	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39295	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39296	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39297	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39298	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39299	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39300	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39301	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39302	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39303	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39304	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39305	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39306	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39307	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39308	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39309	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39310	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39311	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39312	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39313	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39314	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39315	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39316	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39317	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39318	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39319	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39320	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39321	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39322	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39323	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39324	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39325	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39326	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39327	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39328	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39329	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39330	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39331	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39332	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39333	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39334	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39335	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39336	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39337	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39338	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39339	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39340	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39341	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39342	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39343	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39344	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39345	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39346	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39347	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39348	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39349	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39350	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39351	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39352	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39353	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39354	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39355	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39356	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39357	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39358	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39359	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39360	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39361	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39362	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39363	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39364	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39365	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39366	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39367	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39368	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39369	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39370	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39371	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39372	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39373	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39374	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39375	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39376	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39377	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39378	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39379	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39380	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39381	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39382	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39383	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39384	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39385	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39386	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39387	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39388	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39389	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39390	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39391	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39392	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39393	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39394	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39395	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39396	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39397	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39398	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39399	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39400	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Mandiri (Persero) Tbk	NULL	1	Lancar
+39401	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39402	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39403	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39404	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39405	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39406	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39407	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39408	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39409	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39410	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39411	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39412	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39413	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39414	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39415	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39416	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39417	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39418	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39419	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39420	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39421	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39422	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39423	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39424	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39425	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39426	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39427	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39428	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39429	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39430	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39431	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39432	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39433	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39434	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar
+39435	November 2025	user_dwh	brantas-v2-12	2026-01-08 14:53:34.547	BRANTAS ABIPRAYA	526/IDEB/0206003696/2025	010600039093000	PT Bank Tabungan Negara (Persero) Tbk	NULL	1	Lancar

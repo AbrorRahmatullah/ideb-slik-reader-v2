@@ -1,0 +1,63 @@
+================================================================================
+                    COLUMN VALIDATION FIX - SUMMARY
+================================================================================
+
+PROBLEM:
+--------
+Error 42S22: Invalid column name 'ljk', 'cabang', 'bulan', 'tahun', etc.
+when uploading SLIK facility data.
+
+The application tried to insert data with 50+ columns that don't exist in the
+database table 'slik_fasilitas_kredit_pembiayaan'.
+
+ROOT CAUSE:
+-----------
+File: helpers.py (lines 31-83)
+Class: Config
+Attribute: VALID_FACILITY_COLUMNS
+
+Problem: Hardcoded list of columns that SHOULD exist, but don't actually
+exist in the database table schema.
+
+SOLUTION:
+---------
+✓ Added dynamic schema discovery in helpers.py (lines 13-80)
+  - get_table_columns(): Queries database schema via INFORMATION_SCHEMA
+  - filter_columns_by_schema(): Filters DataFrame columns based on actual DB
+
+✓ Updated FacilityStatusProcessor.process() (line 559)
+  - Changed from hardcoded column validation
+  - Now uses dynamic schema validation
+
+HOW IT WORKS:
+-------------
+1. Before inserting facility data, query actual database columns
+2. Keep only columns that exist in BOTH the DataFrame AND database
+3. Insert with correct column set
+4. No more 42S22 errors!
+
+BENEFITS:
+---------
+✓ No hardcoding needed
+✓ Adapts to any database schema automatically
+✓ Works with all facility table types
+✓ Caches results for performance
+✓ Gracefully handles errors
+
+FILES CHANGED:
+--------------
+helpers.py:
+  + Lines 13-80: Schema discovery functions
+  ~ Line 559: Updated column filtering logic
+
+TESTING:
+--------
+To verify the fix:
+1. Upload a SLIK JSON file with kreditPembiayaan facilities
+2. Check application logs for successful processing
+3. Verify no SQL 42S22 errors
+4. Data should be inserted into database correctly
+
+NO DATABASE CHANGES REQUIRED - Fix reads existing schema!
+
+================================================================================

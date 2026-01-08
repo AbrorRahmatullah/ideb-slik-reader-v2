@@ -1,0 +1,223 @@
+================================================================================
+HOW TO TEST: NULL VALUES IN SUMMARY TABLE FIX
+================================================================================
+
+ISSUE FIXED:
+  Summary table (slik_summary_fasilitas_aktif) had NULL values in:
+    - nomorIdentitas
+    - kreditur
+    - jenisPembiayaan
+    - kodeKolektibilitas
+    - kolektibilitas
+
+FIX APPLIED:
+  Changed column mapping to try multiple source column names
+  Now finds data even if column names vary
+
+TEST INSTRUCTIONS:
+================================================================================
+
+STEP 1: UPLOAD DATA
+-----------
+
+1. Go to: http://your-app/upload-big-size
+2. Select your test file (PT Brantas Abipraya_0010600039093000_241225.txt)
+3. Upload the file
+4. Wait for upload to complete
+5. Note: "November 2025" should show (not "Processing")
+
+STEP 2: GO TO DASHBOARD
+-----------
+
+1. Navigate to Dashboard
+2. Find the uploaded file in the list
+3. Click Download button
+
+STEP 3: OPEN EXCEL FILE
+-----------
+
+1. File should download as: "November 2025_adhi-v2-01.xlsx"
+2. Open the file in Excel
+
+STEP 4: CHECK SUMMARY SHEET
+-----------
+
+1. Go to sheet: "Rangkuman Fasilitas Aktif"
+2. Look at the column headers (row 1):
+   - No
+   - Nama Debitur
+   - Nomor Laporan
+   - Nomor Identitas      ← CHECK THIS
+   - Kreditur/Pelapor     ← CHECK THIS
+   - Plafon
+   - Kode Kolektibilitas  ← CHECK THIS
+   - Kolektibilitas       ← CHECK THIS
+   - ... (other columns)
+
+STEP 5: VERIFY DATA (CRITICAL TEST)
+-----------
+
+For each row (starting with row 2):
+
+BEFORE FIX (WRONG):
+┌─────────────────────┬──────────────┬────────────────┐
+│ Nomor Identitas     │ Kreditur     │ Kolektibilitas │
+├─────────────────────┼──────────────┼────────────────┤
+│ NULL                │ NULL         │ NULL           │
+└─────────────────────┴──────────────┴────────────────┘
+
+AFTER FIX (CORRECT):
+┌─────────────────────┬──────────────┬────────────────┐
+│ Nomor Identitas     │ Kreditur     │ Kolektibilitas │
+├─────────────────────┼──────────────┼────────────────┤
+│ 1234567890123       │ BANK MANDIRI  │ 1              │
+└─────────────────────┴──────────────┴────────────────┘
+
+VERIFICATION CHECKLIST:
+
+[ ] Column: Nomor Identitas
+    Should have: 10-digit number (identity/NPWP)
+    Status: HAS DATA or NULL?
+
+[ ] Column: Kreditur/Pelapor
+    Should have: Bank name or institution
+    Status: HAS DATA or NULL?
+
+[ ] Column: Jenis Pembiayaan (check on first sheet)
+    Should have: Type of financing (Kredit, LC, Garansi, etc)
+    Status: HAS DATA or NULL?
+
+[ ] Column: Kode Kolektibilitas
+    Should have: 1 (current) or higher number
+    Status: HAS DATA or NULL?
+
+[ ] Column: Kolektibilitas
+    Should have: Status text
+    Status: HAS DATA or NULL?
+
+EXPECTED RESULT:
+  All columns should have data (not NULL)
+  If any column shows NULL: FIX NOT WORKING
+
+================================================================================
+DETAILED VALIDATION
+================================================================================
+
+CHECK EACH ROW:
+
+Row 2 (First data row):
+  Nama Debitur:          [SHOULD HAVE NAME]
+  Nomor Laporan:         [SHOULD HAVE NUMBER]
+  Nomor Identitas:       [SHOULD HAVE NUMBER, NOT NULL]
+  Kreditur:              [SHOULD HAVE BANK NAME, NOT NULL]
+  Jenis Pembiayaan:      [SHOULD HAVE TYPE, NOT NULL]
+  Kode Kolektibilitas:   [SHOULD HAVE CODE, NOT NULL]
+  Kolektibilitas:        [SHOULD HAVE VALUE, NOT NULL]
+
+If ALL of these have data (not NULL): ✅ FIX WORKS
+
+If ANY of these show NULL: ❌ FIX NOT WORKING
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+If you still see NULL values:
+
+1. CHECK: Is the new file uploaded AFTER the fix?
+   - Old uploads won't change
+   - You need to upload a NEW file
+   - Upload with this fix active
+
+2. CHECK: Did the app restart?
+   - Fix requires app restart
+   - Restart Flask/Python app
+   - Try upload again
+
+3. CHECK: Is the data in the input file?
+   - Check your .txt file
+   - Look for: nomorIdentitas, kreditur, jenisPembiayaan fields
+   - If missing from input: will be NULL in output (expected)
+
+4. CHECK: Are you looking at the right sheet?
+   - Must check: "Rangkuman Fasilitas Aktif"
+   - NOT another sheet
+   - Should be first or second sheet
+
+5. CHECK: Is there data in other columns?
+   - If ALL columns are NULL: upload might have failed
+   - If ONLY these 5 are NULL: column mapping issue
+   - Check logs for errors
+
+================================================================================
+SUCCESS CONFIRMATION
+================================================================================
+
+SUCCESS when you see:
+
+Sheet: "Rangkuman Fasilitas Aktif"
+
+Row 1 (Headers):
+Nomor Identitas | Kreditur | Jenis Pembiayaan | Kode Kolektibilitas | Kolektibilitas
+
+Row 2 (Data):
+1234567890123  | BANK ABC | Kredit Modal Kerja | 1 | Current
+
+If you see actual values instead of NULL: ✅ FIX WORKS!
+
+Report back: "NULL VALUES FIX WORKS!"
+
+================================================================================
+FAILURE INDICATION
+================================================================================
+
+If you see:
+
+Row 2 (Data):
+NULL | NULL | NULL | NULL | NULL
+
+Then: ❌ FIX NOT WORKING
+
+Report back with:
+  - What you see in those columns
+  - Any error messages
+  - Upload date/time
+  - File name
+
+================================================================================
+QUICK CHECKLIST
+================================================================================
+
+[ ] Upload new file
+[ ] Go to Dashboard
+[ ] Download Excel
+[ ] Open file
+[ ] Go to "Rangkuman Fasilitas Aktif" sheet
+[ ] Check Nomor Identitas column: Has data or NULL?
+[ ] Check Kreditur column: Has data or NULL?
+[ ] Check Kolektibilitas column: Has data or NULL?
+[ ] All have data? = FIX WORKS ✓
+[ ] Any show NULL? = FIX NOT WORKING ✗
+
+================================================================================
+REPORT RESULTS
+================================================================================
+
+After testing, please report:
+
+Option A (Fix Works):
+  "NULL values fix works! Summary table now has:"
+  - nomorIdentitas: populated
+  - kreditur: populated
+  - jenisPembiayaan: populated
+  - kodeKolektibilitas: populated
+  - kolektibilitas: populated
+
+Option B (Fix Not Working):
+  "NULL values still present in summary table:"
+  - nomorIdentitas: NULL
+  - kreditur: NULL
+  - etc.
+  "Error message: [if any]"
+
+================================================================================

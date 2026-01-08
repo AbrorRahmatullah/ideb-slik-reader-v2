@@ -1,0 +1,216 @@
+================================================================================
+HOW TO TEST: PERIOD DATA BUG FIX
+================================================================================
+
+ISSUE FIXED:
+  Period field was showing "Processing" instead of "November 2025"
+  Now it should show the actual month and year
+
+TEST SCENARIO: Upload and Verify Period
+================================================================================
+
+STEP 1: PREPARE A TEST FILE
+-----------
+
+Use your existing file or create a test file with:
+  {
+    "header": { ... },
+    "individual": {
+      "posisiDataTerakhir": "202511",  ← KEY: This format will be converted
+      ... other fields ...
+    }
+  }
+
+The "posisiDataTerakhir" field should be in YYYYMM format:
+  "202511" = November 2025
+  "202501" = January 2025
+  "202412" = December 2024
+
+Your existing file has this format ✓
+
+STEP 2: UPLOAD THE FILE
+-----------
+
+1. Go to: http://your-app/upload-big-size
+2. Select your test file
+3. Click Upload
+4. Wait for upload to complete
+5. Note the upload details:
+   - Filename
+   - Period (what displays now)
+   - Upload date/time
+
+STEP 3: CHECK DASHBOARD
+-----------
+
+1. Go to Dashboard / Data Grid
+2. Find the uploaded file in the list
+3. Look at the "Period" or "Period Data" column
+4. VERIFY:
+
+   BEFORE FIX (WRONG):
+   Period = "Processing"
+
+   AFTER FIX (CORRECT):
+   Period = "November 2025"
+
+5. If you see "November 2025" (or appropriate month) → FIX WORKS ✓
+6. If you still see "Processing" → FIX DIDN'T WORK ❌
+
+STEP 4: CHECK EXCEL EXPORT (OPTIONAL)
+-----------
+
+1. Go to Dashboard
+2. Find your uploaded file
+3. Click Download
+4. Open the Excel file
+5. For each sheet, check:
+
+   BEFORE FIX (WRONG):
+   - Period column shows "Processing"
+
+   AFTER FIX (CORRECT):
+   - Period column shows "November 2025"
+
+6. All sheets should have the same period ✓
+
+STEP 5: CHECK LOGS (OPTIONAL)
+-----------
+
+If you have access to Flask logs, look for:
+
+SUCCESS MESSAGE:
+  "Found X rows for table..."
+  "Wrote data to sheet..."
+
+ERROR MESSAGE (if any):
+  "Could not parse posisiDataTerakhir: ..."
+
+If you see error message, it means:
+  - Period extraction failed
+  - "Processing" was kept as fallback
+  - Period might not update in future uploads
+
+STEP 6: TEST WITH DIFFERENT PERIODS
+-----------
+
+To be thorough, upload files with different period values:
+
+  "posisiDataTerakhir": "202501"
+  → Dashboard should show: "Januari 2025"
+
+  "posisiDataTerakhir": "202412"
+  → Dashboard should show: "Desember 2024"
+
+  "posisiDataTerakhir": "202406"
+  → Dashboard should show: "Juni 2024"
+
+STEP 7: VERIFY ALL FACILITIES
+-----------
+
+Check that period is extracted correctly for all facility tables:
+  - Rangkuman Fasilitas Aktif
+  - Fasilitas Aktif Kredit Pembiayaan
+  - Fasilitas Aktif Bank Garansi
+  - ... (all other facility types)
+
+All should show the correct month/year (not "Processing")
+
+================================================================================
+EXPECTED RESULTS
+================================================================================
+
+BEFORE FIX (What was broken):
+  Dashboard period column → "Processing"
+  Excel export period column → "Processing"
+  All uploads showed "Processing" regardless of actual month/year
+
+AFTER FIX (What should happen):
+  Dashboard period column → "November 2025"
+  Excel export period column → "November 2025"
+  Different uploads show different periods (January, February, etc.)
+
+SUCCESS CRITERIA:
+  [✓] Period shows month name + year
+  [✓] Not "Processing"
+  [✓] Matches the uploaded data period
+  [✓] Consistent across all sheets
+  [✓] No error messages in logs
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+If period still shows "Processing":
+
+1. CHECK: Did you upload a NEW file after the fix?
+   - Old uploads won't change
+   - Upload a new file to test the fix
+
+2. CHECK: Is your data in YYYYMM format?
+   - Should be 6 digits: "202511"
+   - If different format, fix still applies but uses different parsing
+
+3. CHECK: Are there error messages in logs?
+   - Error parsing might keep "Processing"
+   - Report error messages to support
+
+4. CHECK: Did the app restart after the fix?
+   - Fix requires app restart
+   - Restart Flask/Python app
+   - Try upload again
+
+5. CHECK: Is the posisiDataTerakhir field present?
+   - Must be in JSON data
+   - In header or entity data
+   - If missing, period stays "Processing"
+
+If you see error messages:
+  "Could not parse posisiDataTerakhir"
+  → Data format not recognized
+  → Try different format or contact support
+
+================================================================================
+SUCCESS CONFIRMATION
+================================================================================
+
+If you've verified:
+  [✓] Period shows "November 2025" (or appropriate month)
+  [✓] Not "Processing"
+  [✓] Consistent across dashboard and Excel
+  [✓] No error messages
+
+Then report back: "PERIOD BUG FIX WORKS!"
+
+If you see "Processing" still:
+  [✓] Note the exact value you see
+  [✓] Check logs for error messages
+  [✓] Report: "PERIOD BUG NOT FIXED" with details
+
+================================================================================
+QUICK CHECKLIST
+================================================================================
+
+[ ] Upload new file with posisiDataTerakhir field
+[ ] Go to Dashboard
+[ ] Find uploaded file in list
+[ ] Check Period column
+[ ] Does it show month/year (not "Processing")?
+[ ] YES = FIX WORKS ✓
+[ ] NO = FIX NEEDS INVESTIGATION
+[ ] Download Excel to verify period there too
+[ ] Test with different periods (Jan, Dec, etc.)
+[ ] Check logs for errors
+
+================================================================================
+DONE?
+================================================================================
+
+Report your findings:
+  "Period bug is FIXED - shows November 2025"  ✓
+  OR
+  "Period bug still present - shows Processing" ❌
+
+Thank you for testing!
+
+================================================================================

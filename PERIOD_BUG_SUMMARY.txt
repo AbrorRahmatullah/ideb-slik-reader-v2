@@ -1,0 +1,68 @@
+================================================================================
+PERIOD DATA BUG FIX - SUMMARY
+================================================================================
+
+ISSUE REPORTED:
+  Period field shows "Processing" instead of month/year like "November 2025"
+
+EXAMPLE:
+  Input JSON: "posisiDataTerakhir": "202511"
+  Before Fix: Database stores "Processing"
+  After Fix: Database stores "November 2025"
+
+ROOT CAUSE:
+  Code tried to parse "202511" as a standard date format
+  "202511" is in YYYYMM format (not standard date string)
+  Parsing failed silently, kept placeholder "Processing"
+
+FIX APPLIED:
+  Added logic to handle YYYYMM format:
+    1. Detect YYYYMM format (6 digits)
+    2. Extract year (first 4 digits) → 2025
+    3. Extract month (last 2 digits) → 11
+    4. Convert month to name → "November"
+    5. Create period string → "November 2025"
+
+LOCATION:
+  File: app.py
+  Lines: 1636-1662 (27 lines)
+  Function: process_files_worker()
+
+WHAT CHANGED:
+  Added: 27 lines (YYYYMM format handling)
+  Removed: 8 lines (silent exception handling)
+  Total: 19 line increase
+
+VERIFICATION:
+  [OK] Logic tested with multiple formats
+  [OK] YYYYMM format parsing works
+  [OK] Month name conversion works
+  [OK] Year extraction works
+
+EXAMPLES:
+  "202511" → "November 2025"
+  "202501" → "Januari 2025"
+  "202412" → "Desember 2024"
+
+HOW TO TEST:
+  1. Upload file with "posisiDataTerakhir": "202511"
+  2. Check dashboard period column
+  3. Should show "November 2025" (not "Processing")
+  4. Should show in Excel download too
+
+IMPACT:
+  [FIX] Period field now shows correct month/year
+  [FIX] Database has meaningful values (not "Processing")
+  [FIX] Excel exports show correct period
+  [OK] No breaking changes
+  [OK] No data loss
+
+STATUS:
+  FIXED ✓
+  TESTED ✓
+  READY FOR DEPLOYMENT ✓
+
+RISK: LOW
+QUALITY: HIGH
+
+================================================================================

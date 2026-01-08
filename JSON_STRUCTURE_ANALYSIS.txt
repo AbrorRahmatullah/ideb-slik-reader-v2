@@ -1,0 +1,299 @@
+================================================================================
+                    SLIK JSON DATA STRUCTURE ANALYSIS
+                 Based on sample_file_upload.txt (Perusahaan)
+================================================================================
+
+FILE FORMAT & STRUCTURE:
+
+Sample File: sample_file_upload.txt
+Type: JSON (perusahaan/company entity)
+Status: Production data from PT Brantas Abipraya
+
+================================================================================
+
+JSON STRUCTURE OVERVIEW:
+
+{
+  "header": { metadata about the request },
+  "perusahaan": {
+    "nomorLaporan": "527/IDEB/0206003696/2025",
+    "posisiDataTerakhir": "202511",
+    "parameterPencarian": { search parameters },
+    "dataPokokDebitur": [ debtor records ],
+    "kelompokPengurusPemilik": [ management/ownership ],
+    "ringkasanFasilitas": { facility summary },
+    "fasilitas": {
+      "suratBerharga": [],
+      "kreditPembiayan": [ credit facilities ],
+      "lc": [],
+      "garansiYgDiberikan": [],
+      "fasilitasLain": []
+    }
+  }
+}
+
+================================================================================
+
+SECTION 1: HEADER (Request Metadata)
+
+kodeReferensiPengguna: "SLIK-1151/DPOP/2025"
+tanggalHasil: "20251224104405" (timestamp)
+idPermintaan: "742446968"
+idPenggunaPermintaan: "4054056"
+dibuatOleh: "Alfianto Yosua Zagoto"
+kodeLJKPermintaan: "003696" (requesting bank code)
+kodeCabangPermintaan: "000"
+tanggalPermintaan: "20251224104405"
+totalBagian: "1"
+nomorBagian: "1"
+
+Purpose: Request tracking and metadata
+
+================================================================================
+
+SECTION 2: PERUSAHAAN (Company Data)
+
+2.1 Report Identification:
+  nomorLaporan: "527/IDEB/0206003696/2025"
+  posisiDataTerakhir: "202511" (November 2025)
+
+2.2 Search Parameters:
+  namaBadanUsaha: (empty if searching by NPWP)
+  npwp: "0010600039093000"
+  tempatPendirian: (optional)
+  tanggalAktaPendirian: (optional)
+
+2.3 Debtor Data (dataPokokDebitur):
+  Array of debtor records for the same NPWP
+  Multiple records possible with different business forms
+
+  Fields per debtor:
+  - namaDebitur: "PT BRANTAS ABIPRAYA PERSERO"
+  - npwp: "0010600039093000"
+  - bentukBu: "14" (business form code)
+  - bentukBuKet: "Persero"
+  - tempatPendirian: "JAKARTA PUSAT"
+  - noAktaPendirian: "88"
+  - tglAktaPendirian: "19801112"
+  - pelapor: "252600" (reporting bank code)
+  - pelaporKet: "PT Mandiri Tunas Finance"
+  - alamat: (address)
+  - kelurahan, kecamatan, kabKota, kodePos
+  - sektorEkonomi: "421101" (economic sector)
+  - sektorEkonomiKet: "Konstruksi Jalan Tol"
+
+2.4 Management/Ownership (kelompokPengurusPemilik):
+  Array grouped by bank (kodeLJK)
+
+  Each entry has:
+  - kodeLJK: creditor code
+  - namaLJK: creditor name
+  - pengurusPemilik: array of people
+    * namaSesuaiIdentitas
+    * nomorIdentitas (ID number)
+    * kodeJenisKelamin (L/P/B for Laki/Perempuan/Badan)
+    * jenisKelamin
+    * kodePosisiPekerjaan (position code)
+    * posisiPekerjaan (position name)
+    * prosentaseKepemilikan
+    * kodeStatusPengurusPemilik
+    * statusPengurusPemilik
+    * alamat, kelurahan, kecamatan, kota
+
+2.5 Facility Summary (ringkasanFasilitas):
+  plafonEfektifKreditPembiayaan: "6780940948"
+  plafonEfektifLc: "0"
+  plafonEfektifGyd: "43692687960" (guarantee)
+  plafonEfektifTotal: "50473628908"
+
+  bakiDebetKreditPembiayaan: "5471850040"
+  bakiDebetTotal: "49164538000"
+
+  krediturBankUmum: "0"
+  krediturBPR/S: "0"
+  krediturLp: "2" (finance companies)
+  krediturLainnya: "1"
+
+  kualitasTerburuk: "1" (worst quality code)
+  kualitasBulanDataTerburuk: "202312"
+
+================================================================================
+
+SECTION 3: FACILITY TYPES
+
+Each facility type has array of records:
+
+3.1 Credit/Financing (kreditPembiayan):
+  Sample fields:
+  - ljk: "250440" (creditor bank)
+  - ljkKet: "PT Orix Indonesia Finance"
+  - cabang: "000"
+  - cabangKet: "Branch name"
+  - bakiDebet: "0" (outstanding principal)
+  - bulan: "11", tahun: "2025" (month/year)
+  - sifatKreditPembiayaan: "9" (nature code)
+  - jenisKreditPembiayaan: "P99" (type code)
+  - akadKreditPembiayaan: "000" (agreement type)
+  - noRekening: "" (account number if available)
+  - noAkadAwal: "L14J04080A" (initial agreement)
+  - tanggalAkadAwal: "20150220"
+  - noAkadAkhir: "L14J04080A" (final agreement)
+  - tanggalAkadAkhir: "20150220"
+  - tanggalAwalKredit: "20150220"
+  - tanggalMulai: "20150220"
+  - tanggalJatuhTempo: "20180120" (maturity date)
+  - kategoriDebiturKode: "NU" (debtor category)
+  - kategoriDebiturKet: "Bukan Debitur UMKM"
+  - jenisPenggunaan: "2" (use of credit)
+  - jenisPenggunaanKet: "Investasi"
+  - sektorEkonomi: "429190" (economic sector)
+  - sektorEkonomiKet: "Konstruksi Bangunan Sipil Lainnya"
+  - kreditProgramPemerintah: "10" (government program)
+  - lokasiProyek: "2391" (project location)
+  - lokasiProyekKet: "Kota Bengkulu"
+  - valutaKode: "IDR"
+  - sukuBungaImbalan: "5.6756" (interest rate)
+  - jenisSukuBungaImbalan: "1" (rate type)
+  - jenisSukuBungaImbalanKet: "Suku Bunga Fixed"
+  - kualitas: "1" (quality/collectibility code)
+  - kualitasKet: "Lancar" (quality description)
+  - jumlahHariTunggakan: "0" (days in arrears)
+  - nilaiProyek: "1636363636" (project value)
+  - plafonAwal: "1309090908" (initial plafond)
+  - plafon: "1309090908" (current plafond)
+  - realisasiBulanBerjalan: "0" (current month realization)
+  - kodeSebabMacet: "" (reason for default if applicable)
+  - tanggalMacet: "" (default date if applicable)
+  - tunggakanPokok: "0" (principal arrears)
+  - tunggakanBunga: "0" (interest arrears)
+  - frekuensiTunggakan: "0" (number of arrear periods)
+  - denda: "0" (penalties)
+  - frekuensiRestrukturisasi: "0" (restructuring count)
+  - kondisi: "00" (facility condition code)
+  - kondisiKet: "Fasilitas Aktif" (condition description)
+  - tahunBulan01-24: Monthly history (24 months)
+    * tahunBulanXX: "202312" (YYYYMM format)
+    * tahunBulanXXHt: indicator
+    * tahunBulanXXKol: collectibility code
+  - agunan: [] (collateral - empty array)
+  - penjamin: [] (guarantor - empty array)
+
+3.2 LC (Letter of Credit):
+  Similar structure to credit/financing
+  Specific fields: nominalLc, jenisLc, bankBeneficiary, etc.
+
+3.3 Bank Guarantee (garansiYgDiberikan):
+  Similar structure
+  Specific fields: nominalBg, jenisGaransi, etc.
+
+3.4 Securities (suratBerharga):
+  Similar structure
+  Specific fields: nominalSb, jenisSuratBerharga, nilaiPasar, etc.
+
+3.5 Other Facilities (fasilitasLain):
+  Similar structure with facility-specific fields
+
+================================================================================
+
+DATA FLOW TO DATABASE:
+
+1. Parse JSON file
+2. Extract header, perusahaan entity
+3. Extract and process:
+   - dataPokokDebitur → slik_debitur table
+   - kelompokPengurusPemilik → slik_pengurusPemilik table
+   - ringkasanFasilitas → summary tables
+   - fasilitas.kreditPembiayan → slik_fasilitas_kredit_pembiayaan
+   - fasilitas.lc → slik_fasilitas_lc
+   - fasilitas.garansiYgDiberikan → slik_fasilitas_bank_garansi
+   - fasilitas.suratBerharga → slik_fasilitas_surat_berharga
+   - fasilitas.fasilitasLain → slik_fasilitas_lainnya
+
+4. Filter and split by condition:
+   - kondisi = active codes → slik_fasilitas_aktif_*
+   - kondisi = closed codes → slik_fasilitas_lunas_*
+
+================================================================================
+
+MONTHLY HISTORICAL DATA:
+
+Each facility includes 24 months of historical data:
+  tahunBulan01: "202312" (Dec 2023)
+  tahunBulan02: "202401" (Jan 2024)
+  ... through ...
+  tahunBulan24: "202511" (Nov 2025)
+
+This creates time-series tracking for portfolio monitoring and
+historical analysis of facility performance.
+
+================================================================================
+
+KEY CODES USED:
+
+Facility Conditions:
+  00: Active
+  01-09: Various closed statuses
+  12: Other
+  13: Active variant
+  16: Active variant
+  17: Closed
+
+Quality Codes:
+  1: Lancar (Current - no arrears)
+  2: DPK (1-30 days arrears)
+  3: Diragukan (31-120 days arrears)
+  4: Macet (120+ days arrears)
+
+Debtor Categories:
+  NU: Non-UMKM
+  UM: UMKM
+
+Credit Use:
+  1: Working Capital
+  2: Investment
+
+================================================================================
+
+PROCESSING IMPLICATIONS:
+
+Volume:
+- Single JSON file can produce 100+ database rows
+- Multiple debtors per NPWP
+- Multiple facilities per debtor
+- 24 months history per facility
+- Multiple creditors per facility
+
+Column Requirements:
+- Staging tables: 50-138 columns for complete data
+- Output tables: 18-25 columns for summarized data
+- This is why dynamic filtering is essential
+
+Data Relationships:
+- Debtor → multiple facilities
+- Facility → multiple monthly records
+- Facility → multiple creditor entries
+- Complex normalization needed
+
+================================================================================
+
+SUMMARY:
+
+The SLIK JSON structure is hierarchical and complex:
+1. Single header for the request
+2. Multiple debtors for the same NPWP
+3. Multiple facilities per debtor
+4. Multiple creditors per facility
+5. 24-month history per facility
+6. Mix of active and closed records
+
+The application correctly:
+- Parses this complex structure
+- Extracts data to appropriate tables
+- Filters by facility type and status
+- Uses dynamic schema discovery to handle 50-138 column variations
+- Maintains referential integrity across multiple tables
+
+All 138 JSON columns from kreditPembiayan facilities are correctly
+stored in staging table, then filtered to 25 columns for summary tables.
+
+================================================================================

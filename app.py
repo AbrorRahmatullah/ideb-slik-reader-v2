@@ -28,7 +28,12 @@ from devtools import debug
 from collections import defaultdict
 
 from config.database import get_db_connection
+from config.database_pool import initialize_pool, get_db_connection_context, get_pool_stats, health_check as pool_health_check, close_pool
+from config.settings import Config as AppConfig, DevelopmentConfig, ProductionConfig
 from functions.popup_notification import render_alert
+from utils.security import login_required, admin_required, sanitize_input, SecurityTokenManager, PasswordValidator
+from utils.rate_limiter import get_upload_rate_limiter, get_api_rate_limiter
+from utils.error_handler import ErrorHandler, AppError, ValidationError as AppValidationError, DatabaseError, FileError, NotFoundError, ConflictError, RateLimitError
 from helpers import (
     FileValidator, DebtorDataExtractor, FacilityDataProcessor,
     FacilityStatusProcessor, Config, format_date, merge_npwp_columns,
@@ -36,11 +41,15 @@ from helpers import (
 )
 
 app = Flask(__name__)
-app.secret_key = 'supersecretkey'
+
+# Load configuration based on environment
+app_config = AppConfig()
+app.config.from_object(app_config)
+app.secret_key = app_config.SECRET_KEY
 bcrypt = Bcrypt(app)
 
-# Configure session timeout to 10 minutes
-app.permanent_session_lifetime = timedelta(minutes=30)
+# Configure session timeout
+app.permanent_session_lifetime = app_config.PERMANENT_SESSION_LIFETIME
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -94,8 +103,30 @@ task_id_registry = {}  # Format: {task_id: {'created_at': timestamp, 'username':
 active_uploads = defaultdict(set)  # Format: {username: set(task_ids)}
 
 served_final_status = {}
-conn = get_db_connection()
-cur = conn.cursor()
+
+# Initialize database connection pool
+try:
+    db_pool = initialize_pool(
+        min_size=app_config.DB_CONNECTION_POOL_SIZE,
+        max_size=app_config.DB_CONNECTION_POOL_SIZE + app_config.DB_CONNECTION_MAX_OVERFLOW,
+        timeout=app_config.DB_CONNECTION_POOL_TIMEOUT
+    )
+    logger.info("✅ Database connection pool initialized")
+except Exception as e:
+    logger.error(f"❌ Failed to initialize database pool: {e}")
+    raise
+
+# Initialize security token manager for download tokens
+security_token_manager = SecurityTokenManager(
+    secret_key=app_config.SECRET_KEY,
+    token_lifetime=3600  # 1 hour token lifetime
+)
+
+# Initialize rate limiters
+upload_rate_limiter = get_upload_rate_limiter()
+api_rate_limiter = get_api_rate_limiter()
+
+logger.info("✅ All infrastructure initialized successfully")
 
 def cleanup_old_tasks():
     """Remove old completed tasks from memory with proper validation"""
@@ -822,6 +853,7 @@ def create_zip_from_folder(folder_path, zip_name=None):
 
 # Route untuk mengecek nama file
 @app.route('/check-filename', methods=['POST'])
+@login_required
 def check_filename():
     try:
         data = request.get_json()
@@ -843,11 +875,13 @@ def check_filename():
         return jsonify({'exists': False, 'message': 'Error checking filename'}), 500
 
 @app.route('/list_files')
+@login_required
 def list_files():
     return render_template('list_file_uploads.html')
 
 # --- Get Upload List ---
 @app.route('/list_uploads')
+@login_required
 def list_uploads():
     """List semua upload dengan info folder path dan tanggal"""
     try:
@@ -916,6 +950,7 @@ def list_uploads():
 
 # --- Flask Routes untuk Download ---
 @app.route('/download_upload')
+@login_required
 def download_upload_zip():
     """Download semua file dalam satu upload session sebagai ZIP"""
     periodeData = request.args.get('periodeData')
@@ -1012,6 +1047,7 @@ def validate_email(email):
     return re.match(pattern, email) is not None
 
 @app.route('/user-management')
+@login_required
 def user_management():
     """Render user management page"""
     username = session.get('username')
@@ -1027,6 +1063,7 @@ def user_management():
         )
     
 @app.route('/api/users', methods=['GET'])
+@login_required
 def get_users():
     """Get all users"""
     try:
@@ -1063,6 +1100,7 @@ def get_users():
         return jsonify({'success': False, 'message': str(e)}), 500
 
 @app.route('/api/users/<int:user_id>', methods=['GET'])
+@login_required
 def get_user(user_id):
     """Get single user by ID"""
     try:
@@ -1102,6 +1140,7 @@ def get_user(user_id):
         return jsonify({'success': False, 'message': str(e)}), 500
 
 @app.route('/api/users', methods=['POST'])
+@login_required
 def create_user():
     """Create new user"""
     try:
@@ -1171,6 +1210,7 @@ def create_user():
         return jsonify({'success': False, 'message': str(e)}), 500
 
 @app.route('/api/users/<int:user_id>', methods=['PUT'])
+@login_required
 def update_user(user_id):
     """Update existing user"""
     try:
@@ -1235,6 +1275,7 @@ def update_user(user_id):
         return jsonify({'success': False, 'message': str(e)}), 500
 
 @app.route('/api/users/<int:user_id>', methods=['DELETE'])
+@login_required
 def delete_user(user_id):
     """Delete user"""
     try:
@@ -1313,6 +1354,7 @@ def login():
     return render_template('login.html')
 
 @app.route('/api/users/<int:user_id>/change-password', methods=['PUT'])
+@login_required
 def change_password(user_id):
     """Change user password"""
     try:
@@ -1358,6 +1400,7 @@ def change_password(user_id):
         return jsonify({'success': False, 'message': str(e)}), 500
 
 @app.route('/api/users/<int:user_id>/reset-password', methods=['POST'])
+@login_required
 def reset_password_user(user_id):
     """Reset user password (admin functionality)"""
     try:
@@ -1637,10 +1680,29 @@ def process_uploaded_files(task_id, files, uploaded_files, user_info, uploaded_a
                 entity = debtor['entity_data']
                 if 'posisiDataTerakhir' in entity:
                     try:
-                        date_obj = parser.parse(entity['posisiDataTerakhir'])
-                        metadata['periodeData'] = format_date(date_obj)
-                    except:
-                        pass
+                        posisi_value = str(entity['posisiDataTerakhir']).strip()
+
+                        # Handle YYYYMM format (e.g., "202511" for November 2025)
+                        if len(posisi_value) == 6 and posisi_value.isdigit():
+                            year = int(posisi_value[:4])
+                            month = int(posisi_value[4:6])
+                            # Convert to month name + year format (e.g., "November 2025")
+                            bulan_dict = {
+                                1: "Januari", 2: "Februari", 3: "Maret", 4: "April",
+                                5: "Mei", 6: "Juni", 7: "Juli", 8: "Agustus",
+                                9: "September", 10: "Oktober", 11: "November", 12: "Desember"
+                            }
+                            if 1 <= month <= 12:
+                                metadata['periodeData'] = f"{bulan_dict[month]} {year}"
+                            else:
+                                metadata['periodeData'] = posisi_value
+                        else:
+                            # Try parsing as date string
+                            date_obj = parser.parse(posisi_value)
+                            metadata['periodeData'] = format_date(date_obj)
+                    except Exception as e:
+                        app.logger.warning(f"[{task_id}] Could not parse posisiDataTerakhir: {str(e)}")
+                        # Keep "Processing" if unable to parse
 
                 # Insert entity and related data
                 insert_entity_data(cur, debtor, metadata)
@@ -1652,6 +1714,9 @@ def process_uploaded_files(task_id, files, uploaded_files, user_info, uploaded_a
                 app.logger.warning(f"[{task_id}] File processing error: {str(e)}")
                 if task_id in task_progress:
                     task_progress[task_id]['status'] = 'error'
+                # Rollback on validation error
+                if conn:
+                    conn.rollback()
                 return {
                     "error": True,
                     "error_type": "validation_error",
@@ -1999,12 +2064,27 @@ def get_progress_status(task_id):
         
 # Fungsi untuk mengekspor data tabel ke Excel (versi sederhana)
 def export_to_excel(periodeData, username, namaFileUpload, uploadDate):
-        
+
     # Format tanggal untuk query
     uploadDate_str = uploadDate
     if 'T' in uploadDate:
         uploadDate_str = uploadDate.replace('T', ' ')
-    
+
+    # Get database connection
+    conn = None
+    cur = None
+    try:
+        conn = get_db_connection()
+        cur = conn.cursor()
+    except Exception as e:
+        print(f"Error connecting to database: {e}")
+        # Return empty workbook on connection error
+        output = BytesIO()
+        with pd.ExcelWriter(output, engine='xlsxwriter') as writer:
+            pd.DataFrame({'Error': [f'Database connection failed: {e}']}).to_excel(writer, sheet_name='Error', index=False)
+        output.seek(0)
+        return output
+
     # Definisikan tabel dan nama sheet
     tables = [
         'slik_summary_fasilitas_aktif',
@@ -2192,7 +2272,16 @@ def export_to_excel(periodeData, username, namaFileUpload, uploadDate):
         if not data_found:
             pd.DataFrame({'Message': ['No data found for the specified criteria']}).to_excel(
                 writer, sheet_name='No Data', index=False)
-    
+
+    # Close database connection
+    try:
+        if cur:
+            cur.close()
+        if conn:
+            conn.close()
+    except Exception as e:
+        print(f"Error closing database connection: {e}")
+
     output.seek(0)
     return output
 
@@ -2261,6 +2350,16 @@ def upload_big_size_file():
 
     elif request.method == 'POST':
         try:
+            # Check rate limiting before processing
+            allowed, rate_limit_info = upload_rate_limiter.check_upload_allowed(username)
+            if not allowed:
+                error_msg = f"Upload limit exceeded. Reasons: {', '.join(rate_limit_info['reasons'])}"
+                app.logger.warning(f"⚠️ Rate limit exceeded for user {username}: {rate_limit_info['reasons']}")
+                if request.is_json or request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+                    return jsonify({'success': False, 'error': error_msg, 'rate_limit_info': rate_limit_info}), 429
+                flash(error_msg, 'error')
+                return redirect(url_for('upload_big_size_file'))
+
             flag = request.form.get('flag')
             nama_file = request.form.get('nama_file')
             uploaded_files = request.files.getlist('file')
@@ -2420,6 +2519,7 @@ def upload_big_size_file():
 cleanup_old_tasks()
 
 @app.route('/api/upload-data')
+@login_required
 def api_upload_data():
     """
     Endpoint untuk load data upload dengan:
@@ -2731,13 +2831,62 @@ def api_upload_data():
             "error": str(e)
         }), 500
                 
+@app.route('/api/generate-download-token', methods=['POST'])
+@login_required
+def generate_download_token():
+    """Generate a secure token for downloading file - replaces direct URL parameters"""
+    try:
+        data = request.get_json()
+        periodeData = data.get('periodeData', '')
+        namaFileUpload = data.get('namaFileUpload', '')
+        uploadDate = data.get('uploadDate', '')
+
+        if not all([periodeData, namaFileUpload, uploadDate]):
+            return jsonify({'success': False, 'error': 'Missing required parameters'}), 400
+
+        # Generate secure token with parameters
+        token = security_token_manager.generate_token({
+            'periodeData': periodeData,
+            'namaFileUpload': namaFileUpload,
+            'uploadDate': uploadDate,
+            'username': session.get('username'),
+            'operation': 'download_excel'
+        })
+
+        logger.info(f"✅ Download token generated for user {session.get('username')}")
+        return jsonify({'success': True, 'token': token, 'expires_in': 3600}), 200
+
+    except Exception as e:
+        logger.error(f"❌ Error generating download token: {e}")
+        return jsonify({'success': False, 'error': str(e)}), 500
+
+
 @app.route('/download-big-size', methods=['GET'])
+@login_required
 def download_big_size():
     try:
-        periodeData = urllib.parse.unquote(request.args.get("periodeData", ""))
-        username = session.get('username')
-        namaFileUpload = urllib.parse.unquote(request.args.get("namaFileUpload", ""))
-        uploadDate = urllib.parse.unquote(request.args.get("uploadDate", ""))
+        # Check if using new token-based approach or legacy query params
+        token = request.args.get('token')
+
+        if token:
+            # Validate and consume token
+            token_data = security_token_manager.validate_token(token, consume=True)
+            if not token_data:
+                logger.warning(f"⚠️ Invalid or expired download token used by {session.get('username')}")
+                return jsonify({'error': 'Invalid or expired download token'}), 401
+
+            periodeData = token_data.get('periodeData')
+            namaFileUpload = token_data.get('namaFileUpload')
+            uploadDate = token_data.get('uploadDate')
+            username = token_data.get('username')
+        else:
+            # Legacy approach - still supported but logs warning
+            logger.warning(f"⚠️ Legacy download method used (direct query params) by {session.get('username')}")
+            periodeData = urllib.parse.unquote(request.args.get("periodeData", ""))
+            username = session.get('username')
+            namaFileUpload = urllib.parse.unquote(request.args.get("namaFileUpload", ""))
+            uploadDate = urllib.parse.unquote(request.args.get("uploadDate", ""))
+
         downloadType = "Output Excel"
         downloadDate = datetime.now()
 
@@ -2839,6 +2988,7 @@ def daftar_fasilitas_debitur_page():
     )
             
 @app.route('/api/data-fasilitas-debitur', methods=['GET'])
+@login_required
 def api_fasilitas_debitur_page():
     """
     Endpoint untuk data fasilitas debitur dengan filter periode (YYYYMM), pagination, dan limit.
@@ -2952,6 +3102,7 @@ def api_fasilitas_debitur_page():
         conn.close()        
 
 @app.route('/api/download-data-fasilitas-debitur', methods=['GET'])
+@login_required
 def api_download_fasilitas_debitur_page():
     """
     Download data Excel berdasarkan filter periode (YYYYMM).
@@ -3066,6 +3217,7 @@ def data_kualitas_terburuk_page():
     )
 
 @app.route('/api/data-kualitas-terburuk', methods=['GET'])
+@login_required
 def api_data_kualitas_terburuk_page():
     """
     Endpoint untuk data kualitas terburuk dengan filter periode (YYYYMM), pagination, dan limit.
@@ -3247,6 +3399,7 @@ def api_data_kualitas_terburuk_page():
         if conn: conn.close()
         
 @app.route('/api/download-data-kualitas-terburuk', methods=['GET'])
+@login_required
 def api_download_data_kualitas_terburuk_page():
     """
     Download data kualitas terburuk (Excel) berdasarkan filter periode (YYYYMM).
@@ -3497,6 +3650,7 @@ def get_tax_cte() -> str:
     """
 
 @app.route('/api/maxslik', methods=['GET'])
+@login_required
 def api_maxslik():
     try:
         with get_db_connection() as conn, conn.cursor() as cursor:
@@ -3521,6 +3675,7 @@ def data_debitur_aktif_page():
     )
             
 @app.route('/api/data-debitur-aktif', methods=['GET'])
+@login_required
 def api_data_debitur_aktif_page():
     try:
         periode = request.args.get('periode')  # contoh: 202510
@@ -3594,12 +3749,11 @@ def api_data_debitur_aktif_page():
         return jsonify({'success': False, 'message': str(e)})
 
 @app.route('/api/download-data-debitur-aktif', methods=['POST'])
+@login_required
 def api_download_data_debitur_aktif_page():
     """
     Download data Debitur Aktif ke Excel (identik dengan hasil /api/data-debitur-aktif)
     """
-    if 'username' not in session:
-        return jsonify({'success': False, 'message': 'Please log in first.'})
 
     try:
         periode = request.json.get('periode')  # contoh: "202511" atau None

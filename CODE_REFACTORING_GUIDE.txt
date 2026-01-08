@@ -1,0 +1,675 @@
+================================================================================
+                    CODE REFACTORING GUIDE FOR app.py
+                   Making Code Cleaner, More Organized
+================================================================================
+
+FILE SIZE: 3693 lines - Too large!
+FUNCTIONS: 50+ functions
+CLASSES: 0 in app.py
+ORGANIZATION: Mixed concerns (utils, auth, upload, exports all in one file)
+
+PRIORITY ISSUES & SOLUTIONS:
+
+================================================================================
+1. SPLIT app.py INTO MULTIPLE MODULES
+================================================================================
+
+Current Problem:
+  - 3693 lines with all concerns mixed together
+  - Difficult to navigate and maintain
+  - Hard to test individual functionality
+
+Solution: Create modular structure
+
+Create new files:
+
+routes/
+├── auth.py              (authentication routes)
+├── upload.py            (file upload routes)
+├── download.py          (download/export routes)
+├── user_management.py   (user management routes)
+└── api.py               (API endpoints)
+
+utils/
+├── validators.py        (password, email, file validators)
+├── file_operations.py   (file handling, zip operations)
+├── task_manager.py      (task queue, progress tracking)
+└── helpers.py           (general utilities - already exists)
+
+services/
+├── upload_service.py    (file processing logic)
+├── export_service.py    (Excel export logic)
+└── user_service.py      (user operations)
+
+New app.py will only contain:
+- Flask app initialization
+- Configuration
+- Route imports
+- Error handlers
+- About 100 lines instead of 3693
+
+================================================================================
+2. FIX GLOBAL VARIABLES - USE BETTER ORGANIZATION
+================================================================================
+
+Current Problem (Lines 49-74):
+  uploaded_data = None
+  uploaded_data_2 = None
+  uploaded_data_3 = None
+  uploaded_data_4 = None
+  ... (11 variables for same purpose!)
+
+  active_facility_1 = None
+  active_facility_2 = None
+  ... (5 more)
+
+  closed_facility_1 = None
+  closed_facility_2 = None
+  ... (5 more)
+
+Issues:
+  - Poor naming convention
+  - Duplicate purpose variables
+  - Difficult to scale
+  - No clear data structure
+  - Memory leaks possible
+
+Solution 1: Use dictionaries
+
+# BEFORE (Bad):
+uploaded_data = None
+uploaded_data_2 = None
+active_facility_1 = None
+
+# AFTER (Good):
+class SessionDataManager:
+    def __init__(self):
+        self.uploaded_files = {}
+        self.active_facilities = {}
+        self.closed_facilities = {}
+
+    def store_file(self, key, data):
+        self.uploaded_files[key] = data
+
+    def get_file(self, key):
+        return self.uploaded_files.get(key)
+
+    def clear_session(self):
+        self.uploaded_files.clear()
+        self.active_facilities.clear()
+        self.closed_facilities.clear()
+
+# Usage:
+session_manager = SessionDataManager()
+session_manager.store_file('file_1', data)
+
+================================================================================
+3. MOVE CONFIGURATION TO A CONFIG FILE
+================================================================================
+
+Current Problem (Lines 76-81):
+  ALLOWED_EXTENSIONS = {'.txt'}
+  FLAGS = ["Individual", "Perusahaan"]
+  MAX_FILE_SIZE = 10 * 1024 * 1024
+  MAX_FILE_BIG_SIZE = 200 * 1024 * 1024
+  UPLOAD_BASE_DIR = "uploads"
+
+Issues:
+  - Hardcoded in app.py
+  - Difficult to change without code modification
+  - Not environment-specific
+
+Solution: Create config.py
+
+# config/app_config.py
+
+class Config:
+    """Base configuration"""
+    ALLOWED_EXTENSIONS = {'.txt'}
+    SUPPORTED_FLAGS = ["Individual", "Perusahaan"]
+    MAX_FILE_SIZE = 10 * 1024 * 1024
+    MAX_FILE_BIG_SIZE = 200 * 1024 * 1024
+    UPLOAD_BASE_DIR = "uploads"
+    SESSION_TIMEOUT = 30  # minutes
+    LOG_LEVEL = "INFO"
+    SECRET_KEY = os.environ.get('SECRET_KEY', 'dev-key')
+
+class DevelopmentConfig(Config):
+    DEBUG = True
+    LOG_LEVEL = "DEBUG"
+
+class ProductionConfig(Config):
+    DEBUG = False
+    LOG_LEVEL = "INFO"
+
+# app.py usage:
+from config.app_config import DevelopmentConfig
+app.config.from_object(DevelopmentConfig)
+
+================================================================================
+4. CONSOLIDATE DUPLICATE FUNCTIONS
+================================================================================
+
+Current Problem:
+  Line 278: is_allowed_file(filename, mimetype)
+  Line 285: is_txt_file(filename)
+
+  Line 326: check_filename_exists(namaFileUpload)
+  Line 345: get_existing_filenames()
+  Line 354: (duplicate query in function)
+
+  Line 1009: validate_email(email)
+  Line 997: validate_password(password)
+  (Similar validation scattered)
+
+Solution: Create validator class
+
+# utils/validators.py
+
+class FileValidator:
+    ALLOWED_EXTENSIONS = {'.txt'}
+
+    @staticmethod
+    def is_allowed_file(filename):
+        return any(filename.endswith(ext) for ext in FileValidator.ALLOWED_EXTENSIONS)
+
+    @staticmethod
+    def validate_size(file_size, max_size):
+        if file_size > max_size:
+            raise ValueError(f"File too large: {file_size} > {max_size}")
+        return True
+
+class InputValidator:
+    @staticmethod
+    def validate_email(email):
+        pattern = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'
+        if not re.match(pattern, email):
+            raise ValueError("Invalid email format")
+        return True
+
+    @staticmethod
+    def validate_password(password):
+        if len(password) < 8:
+            raise ValueError("Password must be at least 8 characters")
+        return True
+
+================================================================================
+5. CREATE PROPER CLASS STRUCTURE FOR TASK MANAGEMENT
+================================================================================
+
+Current Problem (Lines 83-94):
+  task_queue = queue.Queue()
+  task_results = {}
+  task_progress = {}
+  task_progress_lock = threading.Lock()
+  task_id_registry_lock = threading.Lock()
+  task_id_registry = {}
+  active_uploads = defaultdict(set)
+  served_final_status = {}
+
+Issues:
+  - Scattered global state
+  - No encapsulation
+  - Difficult to track
+  - Thread safety unclear
+
+Solution: Create TaskManager class
+
+# services/task_manager.py
+
+class TaskManager:
+    def __init__(self):
+        self._queue = queue.Queue()
+        self._results = {}
+        self._progress = {}
+        self._registry = {}
+        self._active = defaultdict(set)
+        self._lock = threading.RLock()
+
+    def create_task(self, task_id, username, filename):
+        with self._lock:
+            self._registry[task_id] = {
+                'created_at': datetime.now(),
+                'username': username,
+                'filename': filename,
+                'status': 'pending'
+            }
+            self._active[username].add(task_id)
+
+    def update_progress(self, task_id, progress, status='processing'):
+        with self._lock:
+            self._progress[task_id] = {
+                'progress': progress,
+                'status': status,
+                'updated_at': datetime.now()
+            }
+
+    def get_progress(self, task_id):
+        with self._lock:
+            return self._progress.get(task_id)
+
+    def mark_complete(self, task_id, result):
+        with self._lock:
+            self._results[task_id] = result
+            if task_id in self._registry:
+                self._registry[task_id]['status'] = 'completed'
+
+# Usage in app.py:
+task_manager = TaskManager()
+task_manager.create_task(task_id, username, filename)
+task_manager.update_progress(task_id, 50, 'processing')
+
+================================================================================
+6. SEPARATE ROUTE HANDLERS FROM BUSINESS LOGIC
+================================================================================
+
+Current Problem (Example: Lines 2203+):
+  @app.route('/upload-big-size', methods=['GET', 'POST'])
+  def upload_big_size_file():
+      ... (contains 220+ lines of mixed concerns)
+      - Request validation
+      - File handling
+      - Database operations
+      - Progress tracking
+      - Error handling
+      - Response formatting
+
+Solution: Separate concerns
+
+# routes/upload.py
+
+@upload_bp.route('/upload-big-size', methods=['GET', 'POST'])
+def upload_big_size_file():
+    """Route handler - ONLY handles HTTP concerns"""
+    try:
+        if request.method == 'GET':
+            return render_template('upload_template.html')
+
+        # Delegate to service
+        files = request.files.getlist('files')
+        user_info = extract_user_info(session)
+        result = upload_service.process_files(files, user_info)
+
+        return jsonify(result)
+    except Exception as e:
+        logger.error(f"Upload error: {e}")
+        return jsonify({"error": str(e)}), 400
+
+# services/upload_service.py
+
+class UploadService:
+    def __init__(self, db_connection, config):
+        self.db = db_connection
+        self.config = config
+
+    def process_files(self, files, user_info):
+        """Business logic - ONLY handles data processing"""
+        validated_files = self.validate_files(files)
+        results = self.insert_to_database(validated_files, user_info)
+        return results
+
+    def validate_files(self, files):
+        """Validation logic"""
+        for file in files:
+            if not self.is_valid_file(file):
+                raise ValueError(f"Invalid file: {file}")
+        return files
+
+    def insert_to_database(self, files, user_info):
+        """Database logic"""
+        try:
+            for file in files:
+                self.db.insert_file_data(file, user_info)
+            self.db.commit()
+            return {"success": True}
+        except Exception as e:
+            self.db.rollback()
+            raise
+
+================================================================================
+7. CREATE PROPER ERROR HANDLING & LOGGING
+================================================================================
+
+Current Problem:
+  - Error handling scattered throughout
+  - Inconsistent error responses
+  - Difficult to trace issues
+  - No centralized error definitions
+
+Solution: Create error handler module
+
+# utils/exceptions.py
+
+class SLIKException(Exception):
+    """Base exception for SLIK reader"""
+    def __init__(self, message, error_code=None, status_code=500):
+        self.message = message
+        self.error_code = error_code
+        self.status_code = status_code
+        super().__init__(self.message)
+
+class FileValidationError(SLIKException):
+    def __init__(self, message):
+        super().__init__(message, error_code="FILE_INVALID", status_code=400)
+
+class DatabaseError(SLIKException):
+    def __init__(self, message):
+        super().__init__(message, error_code="DB_ERROR", status_code=500)
+
+class AuthenticationError(SLIKException):
+    def __init__(self, message):
+        super().__init__(message, error_code="AUTH_ERROR", status_code=401)
+
+# app.py error handlers
+
+@app.errorhandler(FileValidationError)
+def handle_file_error(error):
+    logger.warning(f"File validation error: {error.message}")
+    return jsonify({
+        "error": True,
+        "error_code": error.error_code,
+        "message": error.message
+    }), error.status_code
+
+@app.errorhandler(DatabaseError)
+def handle_db_error(error):
+    logger.error(f"Database error: {error.message}")
+    return jsonify({
+        "error": True,
+        "error_code": error.error_code,
+        "message": "Database operation failed"
+    }), error.status_code
+
+================================================================================
+8. ORGANIZE ROUTES BY BLUEPRINT
+================================================================================
+
+Current app.py structure:
+
+@app.route('/upload')
+@app.route('/download')
+@app.route('/export')
+@app.route('/user-management')
+@app.route('/login')
+... (all mixed together)
+
+Solution: Use Flask Blueprints
+
+# routes/__init__.py
+
+from flask import Blueprint
+
+auth_bp = Blueprint('auth', __name__, url_prefix='/auth')
+upload_bp = Blueprint('upload', __name__, url_prefix='/upload')
+download_bp = Blueprint('download', __name__, url_prefix='/download')
+export_bp = Blueprint('export', __name__, url_prefix='/export')
+user_bp = Blueprint('user', __name__, url_prefix='/user')
+
+# routes/auth.py
+
+from . import auth_bp
+
+@auth_bp.route('/login', methods=['POST'])
+def login():
+    ...
+
+@auth_bp.route('/logout', methods=['POST'])
+def logout():
+    ...
+
+# routes/upload.py
+
+from . import upload_bp
+
+@upload_bp.route('/big-size', methods=['POST'])
+def upload_big_size():
+    ...
+
+# New minimal app.py
+
+from flask import Flask
+from routes import auth_bp, upload_bp, download_bp, export_bp, user_bp
+
+def create_app():
+    app = Flask(__name__)
+
+    # Register blueprints
+    app.register_blueprint(auth_bp)
+    app.register_blueprint(upload_bp)
+    app.register_blueprint(download_bp)
+    app.register_blueprint(export_bp)
+    app.register_blueprint(user_bp)
+
+    # Register error handlers
+    register_error_handlers(app)
+
+    return app
+
+if __name__ == '__main__':
+    app = create_app()
+    app.run()
+
+================================================================================
+9. ADD TYPE HINTS & DOCSTRINGS
+================================================================================
+
+Current Problem:
+  def insert_data(cursor, table_name, data_item, columns_to_remove=None, extra_columns=None):
+      # No type hints, unclear what types are expected
+      # Missing docstring describing parameters
+
+Solution: Add type hints and docstrings
+
+# BEFORE:
+def insert_data(cursor, table_name, data_item, columns_to_remove=None, extra_columns=None):
+    # Some code...
+
+# AFTER:
+def insert_data(
+    cursor: pyodbc.Cursor,
+    table_name: str,
+    data_item: dict,
+    columns_to_remove: Optional[List[str]] = None,
+    extra_columns: Optional[dict] = None
+) -> int:
+    """
+    Insert a single data item into the database.
+
+    Args:
+        cursor: Database cursor for executing queries
+        table_name: Name of the target table
+        data_item: Dictionary containing data to insert
+        columns_to_remove: List of column names to exclude from insert
+        extra_columns: Additional columns to add to the data
+
+    Returns:
+        int: Number of rows affected
+
+    Raises:
+        ValueError: If table_name is empty or data_item is not a dict
+        DatabaseError: If database operation fails
+
+    Example:
+        >>> cursor = get_db_connection().cursor()
+        >>> data = {'name': 'John', 'email': 'john@example.com'}
+        >>> rows = insert_data(cursor, 'users', data)
+    """
+    if not isinstance(data_item, dict):
+        raise ValueError("data_item must be a dictionary")
+
+    if not table_name:
+        raise ValueError("table_name cannot be empty")
+
+    # Implementation...
+
+================================================================================
+10. CREATE UTILITY MODULES FOR REPEATED PATTERNS
+================================================================================
+
+Current Pattern Repeated:
+  try:
+      cursor.execute(query, params)
+      conn.commit()
+  except Exception as e:
+      conn.rollback()
+      raise
+
+Solution: Create database utility class
+
+# utils/database.py
+
+class DatabaseTransaction:
+    def __init__(self, connection):
+        self.conn = connection
+        self.cursor = connection.cursor()
+
+    def __enter__(self):
+        return self.cursor
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        if exc_type is None:
+            self.conn.commit()
+        else:
+            self.conn.rollback()
+        self.cursor.close()
+        return False
+
+# Usage:
+with DatabaseTransaction(connection) as cursor:
+    cursor.execute(query, params)
+    # Auto-commits on success, auto-rollbacks on error
+
+================================================================================
+11. DEPENDENCY INJECTION PATTERN
+================================================================================
+
+Current Problem:
+  global conn
+  conn = get_db_connection()  # Global dependency
+
+  def some_function():
+      cursor = conn.cursor()  # Implicit dependency
+
+Solution: Use dependency injection
+
+# Instead of globals, pass dependencies
+
+def create_app(config):
+    app = Flask(__name__)
+    db = DatabaseManager(config.DATABASE_URL)
+
+    @app.route('/upload', methods=['POST'])
+    def upload():
+        upload_service = UploadService(db)
+        return upload_service.process_upload(request.files)
+
+    return app
+
+Benefits:
+  - Easier to test (inject mock database)
+  - Clearer dependencies
+  - No global state pollution
+  - Easier to manage lifecycle
+
+================================================================================
+REFACTORING CHECKLIST:
+
+Step 1: Create directory structure
+  ☐ Create routes/ directory
+  ☐ Create services/ directory
+  ☐ Create utils/ directory
+  ☐ Create models/ directory (for data models)
+
+Step 2: Extract modules
+  ☐ Extract auth routes to routes/auth.py
+  ☐ Extract upload routes to routes/upload.py
+  ☐ Extract validators to utils/validators.py
+  ☐ Extract file operations to utils/file_operations.py
+  ☐ Extract task manager to services/task_manager.py
+  ☐ Extract upload logic to services/upload_service.py
+  ☐ Extract export logic to services/export_service.py
+
+Step 3: Improve code organization
+  ☐ Remove duplicate globals, use classes
+  ☐ Move config to config file
+  ☐ Create error handler module
+  ☐ Use Flask blueprints
+  ☐ Add type hints to functions
+  ☐ Add docstrings to functions
+
+Step 4: Improve patterns
+  ☐ Use dependency injection
+  ☐ Use context managers for transactions
+  ☐ Use decorators for common patterns
+  ☐ Consolidate duplicate functions
+  ☐ Extract constants to config
+
+Step 5: Add tests
+  ☐ Unit tests for validators
+  ☐ Unit tests for services
+  ☐ Integration tests for routes
+  ☐ Mock database for testing
+
+Step 6: Documentation
+  ☐ Add README for new structure
+  ☐ Add docstrings to all functions
+  ☐ Add inline comments for complex logic
+  ☐ Create architecture documentation
+
+================================================================================
+ESTIMATED IMPROVEMENTS:
+
+After refactoring:
+
+Code Organization:
+  ☐ app.py: 3693 lines → 150 lines
+  ☐ Split into 15+ focused modules
+  ☐ Each file <300 lines (easier to maintain)
+
+Maintainability:
+  ☐ Each function has single responsibility
+  ☐ Dependencies clear and explicit
+  ☐ Easier to locate functionality
+  ☐ Easier to modify without side effects
+
+Testability:
+  ☐ Can test services independently
+  ☐ Can mock dependencies easily
+  ☐ Can run unit tests without Flask app
+  ☐ Better code coverage
+
+Scalability:
+  ☐ Adding new features easier
+  ☐ Can reuse services across routes
+  ☐ Can scale services independently
+  ☐ Easier for team development
+
+Performance:
+  ☐ Lazy loading of modules
+  ☐ Better memory management
+  ☐ Clearer execution flow
+  ☐ Easier profiling
+
+================================================================================
+SUGGESTED TIMELINE:
+
+Week 1:
+  - Create directory structure
+  - Extract auth routes and validators
+
+Week 2:
+  - Extract upload functionality
+  - Create services
+
+Week 3:
+  - Extract download/export
+  - Add blueprints
+
+Week 4:
+  - Add type hints and docstrings
+  - Add tests
+
+Total effort: 3-4 weeks for complete refactor
+Benefits: Permanent improvement in maintainability
+
+================================================================================
